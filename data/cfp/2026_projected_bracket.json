@@ -3,17 +3,19 @@
   "label": "Projected",
   "status": "projected",
   "selection_day": "2026-12-06",
-  "as_of": "2026-11-17T08:00:00Z",
+  "as_of": "2026-11-24T08:00:00Z",
   "notre_dame_auto": true,
   "at_large_spots": 6,
-  "field_size": 12,
-  "missing_automatic_bids": [],
+  "field_size": 11,
+  "missing_automatic_bids": [
+    "Group of 6"
+  ],
   "seeds": [
     {
       "school": "Georgia",
       "rank": 1,
       "conference": "SEC",
-      "record": "9-1",
+      "record": "10-1",
       "team_id": 61,
       "bid": "SEC auto",
       "seed": 1,
@@ -23,49 +25,49 @@
       "school": "Utah",
       "rank": 2,
       "conference": "Big 12",
-      "record": "10-0",
+      "record": "11-0",
       "team_id": 254,
       "bid": "Big 12 auto",
       "seed": 2,
       "bye": true
     },
     {
-      "school": "Alabama",
+      "school": "Texas",
       "rank": 3,
       "conference": "SEC",
-      "record": "8-2",
-      "team_id": 333,
+      "record": "9-2",
+      "team_id": 251,
       "bid": "at-large",
       "seed": 3,
       "bye": true
     },
     {
-      "school": "UCLA",
+      "school": "Notre Dame",
       "rank": 4,
-      "conference": "Big Ten",
-      "record": "10-0",
-      "team_id": 26,
-      "bid": "Big Ten auto",
+      "conference": "FBS Independents",
+      "record": "10-1",
+      "team_id": 87,
+      "bid": "Notre Dame auto",
       "seed": 4,
       "bye": true
     },
     {
-      "school": "Texas",
+      "school": "Tennessee",
       "rank": 5,
       "conference": "SEC",
-      "record": "8-2",
-      "team_id": 251,
+      "record": "9-2",
+      "team_id": 2633,
       "bid": "at-large",
       "seed": 5,
       "bye": false
     },
     {
-      "school": "Notre Dame",
+      "school": "Alabama",
       "rank": 6,
-      "conference": "FBS Independents",
-      "record": "9-1",
-      "team_id": 87,
-      "bid": "Notre Dame auto",
+      "conference": "SEC",
+      "record": "9-2",
+      "team_id": 333,
+      "bid": "at-large",
       "seed": 6,
       "bye": false
     },
@@ -73,29 +75,29 @@
       "school": "Miami",
       "rank": 7,
       "conference": "ACC",
-      "record": "9-1",
+      "record": "10-1",
       "team_id": 2390,
       "bid": "ACC auto",
       "seed": 7,
       "bye": false
     },
     {
-      "school": "Indiana",
+      "school": "Wake Forest",
       "rank": 8,
-      "conference": "Big Ten",
-      "record": "9-1",
-      "team_id": 84,
+      "conference": "ACC",
+      "record": "10-1",
+      "team_id": 154,
       "bid": "at-large",
       "seed": 8,
       "bye": false
     },
     {
-      "school": "Tennessee",
+      "school": "UCLA",
       "rank": 9,
-      "conference": "SEC",
-      "record": "8-2",
-      "team_id": 2633,
-      "bid": "at-large",
+      "conference": "Big Ten",
+      "record": "10-1",
+      "team_id": 26,
+      "bid": "Big Ten auto",
       "seed": 9,
       "bye": false
     },
@@ -103,30 +105,20 @@
       "school": "BYU",
       "rank": 10,
       "conference": "Big 12",
-      "record": "8-2",
+      "record": "9-2",
       "team_id": 252,
       "bid": "at-large",
       "seed": 10,
       "bye": false
     },
     {
-      "school": "Wake Forest",
+      "school": "Texas Tech",
       "rank": 11,
-      "conference": "ACC",
-      "record": "9-1",
-      "team_id": 154,
+      "conference": "Big 12",
+      "record": "10-1",
+      "team_id": 2641,
       "bid": "at-large",
       "seed": 11,
-      "bye": false
-    },
-    {
-      "school": "Boise State",
-      "rank": 17,
-      "conference": "Pac-12",
-      "record": "9-1",
-      "team_id": 68,
-      "bid": "Group of 6 auto",
-      "seed": 12,
       "bye": false
     }
   ],
@@ -142,22 +134,14 @@
       "lower_seed": 12,
       "home": {
         "seed": 5,
-        "school": "Texas",
+        "school": "Tennessee",
         "rank": 5,
         "conference": "SEC",
-        "record": "8-2",
-        "team_id": 251,
+        "record": "9-2",
+        "team_id": 2633,
         "bid": "at-large"
       },
-      "away": {
-        "seed": 12,
-        "school": "Boise State",
-        "rank": 17,
-        "conference": "Pac-12",
-        "record": "9-1",
-        "team_id": 68,
-        "bid": "Group of 6 auto"
-      },
+      "away": null,
       "site": "Campus of the higher seed",
       "date": "2026-12-18",
       "time_et": "8:00 p.m.",
@@ -168,20 +152,20 @@
       "lower_seed": 11,
       "home": {
         "seed": 6,
-        "school": "Notre Dame",
+        "school": "Alabama",
         "rank": 6,
-        "conference": "FBS Independents",
-        "record": "9-1",
-        "team_id": 87,
-        "bid": "Notre Dame auto"
+        "conference": "SEC",
+        "record": "9-2",
+        "team_id": 333,
+        "bid": "at-large"
       },
       "away": {
         "seed": 11,
-        "school": "Wake Forest",
+        "school": "Texas Tech",
         "rank": 11,
-        "conference": "ACC",
-        "record": "9-1",
-        "team_id": 154,
+        "conference": "Big 12",
+        "record": "10-1",
+        "team_id": 2641,
         "bid": "at-large"
       },
       "site": "Campus of the higher seed",
@@ -197,7 +181,7 @@
         "school": "Miami",
         "rank": 7,
         "conference": "ACC",
-        "record": "9-1",
+        "record": "10-1",
         "team_id": 2390,
         "bid": "ACC auto"
       },
@@ -206,7 +190,7 @@
         "school": "BYU",
         "rank": 10,
         "conference": "Big 12",
-        "record": "8-2",
+        "record": "9-2",
         "team_id": 252,
         "bid": "at-large"
       },
@@ -220,21 +204,21 @@
       "lower_seed": 9,
       "home": {
         "seed": 8,
-        "school": "Indiana",
+        "school": "Wake Forest",
         "rank": 8,
-        "conference": "Big Ten",
-        "record": "9-1",
-        "team_id": 84,
+        "conference": "ACC",
+        "record": "10-1",
+        "team_id": 154,
         "bid": "at-large"
       },
       "away": {
         "seed": 9,
-        "school": "Tennessee",
+        "school": "UCLA",
         "rank": 9,
-        "conference": "SEC",
-        "record": "8-2",
-        "team_id": 2633,
-        "bid": "at-large"
+        "conference": "Big Ten",
+        "record": "10-1",
+        "team_id": 26,
+        "bid": "Big Ten auto"
       },
       "site": "Campus of the higher seed",
       "date": "2026-12-19",
@@ -250,7 +234,7 @@
         "school": "Georgia",
         "rank": 1,
         "conference": "SEC",
-        "record": "9-1",
+        "record": "10-1",
         "team_id": 61,
         "bid": "SEC auto"
       },
@@ -265,12 +249,12 @@
       "bye_seed": 4,
       "bye": {
         "seed": 4,
-        "school": "UCLA",
+        "school": "Notre Dame",
         "rank": 4,
-        "conference": "Big Ten",
-        "record": "10-0",
-        "team_id": 26,
-        "bid": "Big Ten auto"
+        "conference": "FBS Independents",
+        "record": "10-1",
+        "team_id": 87,
+        "bid": "Notre Dame auto"
       },
       "opponent": "Winner of 5 vs 12",
       "first_round_seeds": [
@@ -286,7 +270,7 @@
         "school": "Utah",
         "rank": 2,
         "conference": "Big 12",
-        "record": "10-0",
+        "record": "11-0",
         "team_id": 254,
         "bid": "Big 12 auto"
       },
@@ -301,11 +285,11 @@
       "bye_seed": 3,
       "bye": {
         "seed": 3,
-        "school": "Alabama",
+        "school": "Texas",
         "rank": 3,
         "conference": "SEC",
-        "record": "8-2",
-        "team_id": 333,
+        "record": "9-2",
+        "team_id": 251,
         "bid": "at-large"
       },
       "opponent": "Winner of 6 vs 11",
@@ -396,32 +380,32 @@
   },
   "first_four_out": [
     {
-      "school": "Texas Tech",
-      "rank": 12,
-      "conference": "Big 12",
-      "record": "9-1",
-      "team_id": 2641
-    },
-    {
       "school": "Oregon",
-      "rank": 13,
+      "rank": 12,
       "conference": "Big Ten",
-      "record": "7-3",
+      "record": "8-3",
       "team_id": 2483
     },
     {
-      "school": "Ohio State",
-      "rank": 14,
+      "school": "Iowa",
+      "rank": 13,
       "conference": "Big Ten",
-      "record": "7-3",
-      "team_id": 194
+      "record": "9-2",
+      "team_id": 2294
     },
     {
-      "school": "Iowa",
+      "school": "Indiana",
+      "rank": 14,
+      "conference": "Big Ten",
+      "record": "9-2",
+      "team_id": 84
+    },
+    {
+      "school": "USC",
       "rank": 15,
       "conference": "Big Ten",
-      "record": "8-2",
-      "team_id": 2294
+      "record": "8-3",
+      "team_id": 30
     }
   ],
   "rules": {
@@ -444,6 +428,6 @@
   "source": "cfp_rankings",
   "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings",
   "official_rankings_url": null,
-  "week": 12,
+  "week": 13,
   "note": "Projected from the latest CFP rankings. Conference champions are the highest-ranked team in each Power conference. Quarterfinal and semifinal bowl sites are chosen by seeds 1\u20133 on Dec. 6 and are not assigned here."
 }
