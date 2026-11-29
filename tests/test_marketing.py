@@ -218,7 +218,7 @@ def test_api_refuses_2020_and_serves_the_in_progress_season():
     assert current.status_code == 200
     body = current.json()
     assert body["year"] == 2026
-    assert body["season_partial"] is True
+    assert body["season_partial"] is False
     assert body["approaches"]
     assert body["what_has_worked"]
     assert all(row["win_pct"] > 0.5 and row["residual_z"] <= -RESIDUAL_Z for row in body["approaches"])

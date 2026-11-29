@@ -3,7 +3,7 @@
   "synthetic": false,
   "notice": null,
   "season": 2026,
-  "fetched_at": "2026-11-22T23:56:49Z",
+  "fetched_at": "2026-11-29T23:57:52Z",
   "warnings": [
     "CFBD_API_KEY was not available on 2026-10-11, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards for weeks 1-15 matched all 888 stored games: 58 week-6 games (2026-10-07T00:00:00Z through 2026-10-11T02:30:00Z) were newly final, with no earlier-week score changes. 61 incomplete TBD events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 57 completed non-neutral home games. 0 stayed null. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 441. With a reported attendance: 440. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (116 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 7 is dated 2026-10-11T07:00Z. Weeks 1-6 of the stored AP Top 25 were left as they were.",
     "Official attendance overrides replaced the feed figure for Purdue vs Indiana State (49,019), Oklahoma vs UTEP (84,315), UL Monroe vs SE Louisiana (13,211), Sam Houston vs Tulsa (not reported). Published crowds were used where one was reported. No attendance was estimated.",
@@ -12,7 +12,8 @@
     "CFBD_API_KEY was not available on 2026-11-01, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 56 week-9 games (2026-10-27T23:00:00.000Z through 2026-11-01T02:30:00.000Z) were newly final. No earlier-week score changes. 62 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 53 newly final non-neutral home games. ESPN also filled California vs Wake Forest (34,850), which had been left null. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 613. With a reported attendance: 611. Still null: 2. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. New Mexico State vs Jacksonville State remains not reported because ESPN attendance is 0. FBS records were recalculated from completed games (112 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 10 is dated 2026-11-01T07:00Z. Weeks 1-9 of the stored AP Top 25 were left as they were.",
     "CFBD_API_KEY was not available on 2026-11-08, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 63 week-10 games (2026-11-04T00:00:00.000Z through 2026-11-08T03:30:00.000Z) were newly final. No earlier-week score changes. 62 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 62 newly final non-neutral home games. ESPN also filled New Mexico State vs Jacksonville State (6,511), which had been left null. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 675. With a reported attendance: 674. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (125 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (1 changed). ESPN AP Top 25 week 11 is dated 2026-11-08T08:00Z. Weeks 1-10 of the stored AP Top 25 were left as they were.",
     "CFBD_API_KEY was not available on 2026-11-15, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 67 week-11 games (2026-11-11T00:00:00.000Z through 2026-11-15T04:59:00.000Z) were newly final. No earlier-week score changes. 82 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 67 newly final non-neutral home games. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 742. With a reported attendance: 741. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. New ESPN zero-attendance games: South Florida vs Memphis and Air Force vs San Jos\u00e9 State. FBS records were recalculated from completed games (134 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN has not published an AP Top 25 for week 12. The stored week 11 AP Top 25 dated 2026-11-08T08:00Z was left as it was.",
-    "CFBD_API_KEY was not available on 2026-11-22, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 70 week-12 games (2026-11-18T00:00:00.000Z through 2026-11-22T03:30:00.000Z) were newly final. No earlier-week score changes. 7 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 70 newly final non-neutral home games. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 812. With a reported attendance: 811. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (136 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (4 changed). ESPN AP Top 25 week 13 is dated 2026-11-22T08:00Z. Week 12, dated 2026-11-16T08:00Z, was also stored. Weeks 1-11 of the stored AP Top 25 were left as they were."
+    "CFBD_API_KEY was not available on 2026-11-22, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 70 week-12 games (2026-11-18T00:00:00.000Z through 2026-11-22T03:30:00.000Z) were newly final. No earlier-week score changes. 7 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 70 newly final non-neutral home games. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 812. With a reported attendance: 811. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (136 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (4 changed). ESPN AP Top 25 week 13 is dated 2026-11-22T08:00Z. Week 12, dated 2026-11-16T08:00Z, was also stored. Weeks 1-11 of the stored AP Top 25 were left as they were.",
+    "CFBD_API_KEY was not available on 2026-11-29, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 65 week-13 games (2026-11-24T05:00:00.000Z through 2026-11-29T04:00:00.000Z) were newly final. No earlier-week score changes. 58 incomplete events on ESPN are not in the stored schedule and were not added. 4 completed ESPN events are not in the stored schedule and were not added. ESPN summaries filled attendance for 65 newly final non-neutral home games. 0 stayed without a reported crowd. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 877. With a reported attendance: 876. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (130 changed) and matched ESPN overall records except 8 teams. ESPN has a completed game that is not on the stored schedule for Boise State at Colorado State, San Diego State at Washington State, Texas State at Utah State, and Oregon State at Fresno State. Those four games were not added, and the eight teams' records stay the totals from the stored schedule. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 14 is dated 2026-11-29T08:00Z. Weeks 1-13 of the stored AP Top 25 were left as they were."
   ],
   "calls_this_run": 0,
   "teams": [
@@ -27140,20 +27141,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-24T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 16512,
       "venue_id": 3980,
       "venue": "Waldo Stadium",
       "home_id": 2711,
       "home_team": "Western Michigan",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 24,
       "away_id": 193,
       "away_team": "Miami (OH)",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 28,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401866470,
@@ -27161,20 +27163,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-25T00:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 4739,
       "venue_id": 3912,
       "venue": "Rynearson Stadium",
       "home_id": 2199,
       "home_team": "Eastern Michigan",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 17,
       "away_id": 2309,
       "away_team": "Kent State",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 12,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856879,
@@ -27182,20 +27185,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T01:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 60229,
       "venue_id": 3784,
       "venue": "Jones AT&T Stadium",
       "home_id": 2641,
       "home_team": "Texas Tech",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 48,
       "away_id": 2628,
       "away_team": "TCU",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 27,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862837,
@@ -27203,20 +27207,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 28213,
       "venue_id": 3699,
       "venue": "Dowdy-Ficklen Stadium",
       "home_id": 151,
       "home_team": "East Carolina",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 16,
       "away_id": 2226,
       "away_team": "Florida Atlantic",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 42,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862838,
@@ -27224,20 +27229,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 30610,
       "venue_id": 3805,
       "venue": "Simmons Bank Liberty Stadium",
       "home_id": 235,
       "home_team": "Memphis",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 218,
       "away_team": "Temple",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 35,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862839,
@@ -27245,20 +27251,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 26908,
       "venue_id": 3886,
       "venue": "Raymond James Stadium",
       "home_id": 58,
       "home_team": "South Florida",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 34,
       "away_id": 2655,
       "away_team": "Tulane",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 24,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401866472,
@@ -27266,20 +27273,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 4270,
       "venue_id": 3768,
       "venue": "InfoCision Stadium",
       "home_id": 2006,
       "home_team": "Akron",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 9,
       "away_id": 2084,
       "away_team": "Buffalo",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858536,
@@ -27287,20 +27295,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 69250,
       "venue_id": 3793,
       "venue": "Kinnick Stadium",
       "home_id": 2294,
       "home_team": "Iowa",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 158,
       "away_team": "Nebraska",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 7,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401866473,
@@ -27308,20 +27317,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 11385,
       "venue_id": 3876,
       "venue": "Peden Stadium",
       "home_id": 195,
       "home_team": "Ohio",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 2649,
       "away_team": "Toledo",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 34,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856762,
@@ -27329,20 +27339,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 67000,
       "venue_id": 3974,
       "venue": "Vaught-Hemingway Stadium",
       "home_id": 145,
       "home_team": "Ole Miss",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 41,
       "away_id": 344,
       "away_team": "Mississippi State",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401869930,
@@ -27350,20 +27361,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T20:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 11352,
       "venue_id": 6526,
       "venue": "Hancock Whitney Stadium",
       "home_id": 6,
       "home_team": "South Alabama",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 20,
       "away_id": 2026,
       "away_team": "App State",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 13,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401864549,
@@ -27371,20 +27383,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T20:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 14012,
       "venue_id": 3935,
       "venue": "CEFCU Stadium",
       "home_id": 23,
       "home_team": "San Jos\u00e9 State",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 2449,
       "away_team": "North Dakota State",
       "away_conference": "Mountain West",
-      "away_points": null
+      "away_points": 38,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856759,
@@ -27392,20 +27405,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-27T20:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 67277,
       "venue_id": 3697,
       "venue": "Doak Campbell Stadium",
       "home_id": 52,
       "home_team": "Florida State",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 57,
       "away_team": "Florida",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 26,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856756,
@@ -27413,20 +27427,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T00:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 109570,
       "venue_id": 3795,
       "venue": "Kyle Field",
       "home_id": 245,
       "home_team": "Texas A&M",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 6,
       "away_id": 251,
       "away_team": "Texas",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 16,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858544,
@@ -27434,20 +27449,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T00:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 72651,
       "venue_id": 347,
       "venue": "Camp Randall Stadium",
       "home_id": 275,
       "home_team": "Wisconsin",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 28,
       "away_id": 135,
       "away_team": "Minnesota",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 5,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856880,
@@ -27455,20 +27471,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T02:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 51544,
       "venue_id": 587,
       "venue": "Rice-Eccles Stadium",
       "home_id": 254,
       "home_team": "Utah",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 52,
       "away_id": 277,
       "away_team": "West Virginia",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 28,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871103,
@@ -27476,20 +27493,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 17140,
       "venue_id": 3918,
       "venue": "S.B. Ballard Stadium",
       "home_id": 295,
       "home_team": "Old Dominion",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 2572,
       "away_team": "Southern Miss",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 27,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862842,
@@ -27497,20 +27515,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 8262,
       "venue_id": 4418,
       "venue": "Jerry Richardson Stadium",
       "home_id": 2429,
       "home_team": "Charlotte",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 26,
       "away_id": 2426,
       "away_team": "Navy",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 28,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858315,
@@ -27518,20 +27537,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 23480,
       "venue_id": 3831,
       "venue": "California Memorial Stadium",
       "home_id": 25,
       "home_team": "California",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 41,
       "away_id": 221,
       "away_team": "Pittsburgh",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858316,
@@ -27539,20 +27559,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 16795,
       "venue_id": 3940,
       "venue": "Stanford Stadium",
       "home_id": 24,
       "home_team": "Stanford",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 35,
       "away_id": 2567,
       "away_team": "SMU",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 34,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858541,
@@ -27560,20 +27581,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 58727,
       "venue_id": 3626,
       "venue": "Autzen Stadium",
       "home_id": 2483,
       "home_team": "Oregon",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 27,
       "away_id": 264,
       "away_team": "Washington",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 33,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401869959,
@@ -27581,20 +27603,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 13982,
       "venue_id": 4246,
       "venue": "Center Parc Stadium",
       "home_id": 2247,
       "home_team": "Georgia State",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 38,
       "away_id": 309,
       "away_team": "Louisiana",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 40,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871102,
@@ -27602,20 +27625,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 8462,
       "venue_id": 3817,
       "venue": "Malone Stadium",
       "home_id": 2433,
       "home_team": "UL Monroe",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 17,
       "away_id": 276,
       "away_team": "Marshall",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 27,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858314,
@@ -27623,20 +27647,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 44693,
       "venue_id": 1964,
       "venue": "JMA Wireless Dome",
       "home_id": 183,
       "home_team": "Syracuse",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 17,
       "away_id": 87,
       "away_team": "Notre Dame",
       "away_conference": "FBS Independents",
-      "away_points": null
+      "away_points": 52,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856875,
@@ -27644,20 +27669,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 44292,
       "venue_id": 3726,
       "venue": "Folsom Field",
       "home_id": 38,
       "home_team": "Colorado",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 47,
       "away_id": 2116,
       "away_team": "UCF",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 28,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856876,
@@ -27665,20 +27691,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 64522,
       "venue_id": 3801,
       "venue": "LaVell Edwards Stadium",
       "home_id": 252,
       "home_team": "BYU",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 42,
       "away_id": 2132,
       "away_team": "Cincinnati",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 10,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858542,
@@ -27686,20 +27713,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 34388,
       "venue_id": 6577,
       "venue": "SHI Stadium",
       "home_id": 164,
       "home_team": "Rutgers",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 21,
       "away_id": 127,
       "away_team": "Michigan State",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 25,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856763,
@@ -27707,20 +27735,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 63609,
       "venue_id": 3838,
       "venue": "Memorial Stadium",
       "home_id": 142,
       "home_team": "Missouri",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 201,
       "away_team": "Oklahoma",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 34,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856760,
@@ -27728,20 +27757,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 93033,
       "venue_id": 3917,
       "venue": "Sanford Stadium",
       "home_id": 61,
       "home_team": "Georgia",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 63,
       "away_id": 59,
       "away_team": "Georgia Tech",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 0,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862841,
@@ -27749,20 +27779,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 19437,
       "venue_id": 3895,
       "venue": "Rice Stadium",
       "home_id": 242,
       "home_team": "Rice",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 17,
       "away_id": 349,
       "away_team": "Army",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 35,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858537,
@@ -27770,20 +27801,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 29018,
       "venue_id": 11823,
       "venue": "Ryan Field",
       "home_id": 77,
       "home_team": "Northwestern",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 356,
       "away_team": "Illinois",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856877,
@@ -27791,20 +27823,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 52168,
       "venue_id": 3646,
       "venue": "Boone Pickens Stadium",
       "home_id": 197,
       "home_team": "Oklahoma State",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 49,
       "away_id": 2305,
       "away_team": "Kansas",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 47,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856878,
@@ -27812,20 +27845,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 50320,
       "venue_id": 3772,
       "venue": "Jack Trice Stadium",
       "home_id": 66,
       "home_team": "Iowa State",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 38,
       "away_id": 2306,
       "away_team": "Kansas State",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 20,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858313,
@@ -27833,20 +27867,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 45138,
       "venue_id": 3787,
       "venue": "Kenan Stadium",
       "home_id": 153,
       "home_team": "North Carolina",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 35,
       "away_id": 152,
       "away_team": "NC State",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 6,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862840,
@@ -27854,20 +27889,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 17302,
       "venue_id": 3604,
       "venue": "Alamodome",
       "home_id": 2636,
       "home_team": "UTSA",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 28,
       "away_id": 202,
       "away_team": "Tulsa",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 22,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862843,
@@ -27875,20 +27911,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 21351,
       "venue_id": 3825,
       "venue": "DATCU Stadium",
       "home_id": 249,
       "home_team": "North Texas",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 23,
       "away_id": 5,
       "away_team": "UAB",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 8,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401864550,
@@ -27896,20 +27933,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 6292,
       "venue_id": 3764,
       "venue": "Huskie Stadium",
       "home_id": 2459,
       "home_team": "Northern Illinois",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 2638,
       "away_team": "UTEP",
       "away_conference": "Mountain West",
-      "away_points": null
+      "away_points": 24,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401869954,
@@ -27917,20 +27955,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 21514,
       "venue_id": 3608,
       "venue": "Allen E. Paulson Stadium",
       "home_id": 290,
       "home_team": "Georgia Southern",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 41,
       "away_id": 2348,
       "away_team": "Louisiana Tech",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 3,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856757,
@@ -27938,20 +27977,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 100077,
       "venue_id": 3657,
       "venue": "Bryant-Denny Stadium",
       "home_id": 333,
       "home_team": "Alabama",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 23,
       "away_id": 2,
       "away_team": "Auburn",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 30,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856758,
@@ -27959,20 +27999,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 65104,
       "venue_id": 3887,
       "venue": "Razorback Stadium",
       "home_id": 8,
       "home_team": "Arkansas",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 99,
       "away_team": "LSU",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 25,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856765,
@@ -27980,20 +28021,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 35000,
       "venue_id": 3973,
       "venue": "FirstBank Stadium",
       "home_id": 238,
       "home_team": "Vanderbilt",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 12,
       "away_id": 2633,
       "away_team": "Tennessee",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 26,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858539,
@@ -28001,20 +28043,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 31142,
       "venue_id": 3665,
       "venue": "SECU Stadium",
       "home_id": 120,
       "home_team": "Maryland",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 26,
       "away_id": 213,
       "away_team": "Penn State",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 27,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856873,
@@ -28022,20 +28065,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 49820,
       "venue_id": 3619,
       "venue": "Arizona Stadium",
       "home_id": 12,
       "home_team": "Arizona",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 42,
       "away_id": 9,
       "away_team": "Arizona State",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 21,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401869947,
@@ -28043,20 +28087,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 19557,
       "venue_id": 3651,
       "venue": "Bridgeforth Stadium",
       "home_id": 256,
       "home_team": "James Madison",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 66,
       "away_id": 324,
       "away_team": "Coastal Carolina",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 10,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858317,
@@ -28064,20 +28109,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 65632,
       "venue_id": 3799,
       "venue": "Lane Stadium",
       "home_id": 259,
       "home_team": "Virginia Tech",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 13,
       "away_id": 258,
       "away_team": "Virginia",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 37,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856764,
@@ -28085,20 +28131,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 81500,
       "venue_id": 3836,
       "venue": "Memorial Stadium (Clemson, SC)",
       "home_id": 228,
       "home_team": "Clemson",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 21,
       "away_id": 2579,
       "away_team": "South Carolina",
       "away_conference": "SEC",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858312,
@@ -28106,20 +28153,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 34952,
       "venue_id": 3630,
       "venue": "Allegacy Federal Credit Union Stadium",
       "home_id": 154,
       "home_team": "Wake Forest",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 150,
       "away_team": "Duke",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 7,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858538,
@@ -28127,20 +28175,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 55313,
       "venue_id": 3830,
       "venue": "Memorial Stadium (Bloomington, IN)",
       "home_id": 84,
       "home_team": "Indiana",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 41,
       "away_id": 2509,
       "away_team": "Purdue",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 14,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856761,
@@ -28148,20 +28197,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 61847,
       "venue_id": 3683,
       "venue": "Kroger Field",
       "home_id": 96,
       "home_team": "Kentucky",
       "home_conference": "SEC",
-      "home_points": null,
+      "home_points": 24,
       "away_id": 97,
       "away_team": "Louisville",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 21,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858543,
@@ -28169,20 +28219,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 81258,
       "venue_id": 1056,
       "venue": "Rose Bowl",
       "home_id": 26,
       "home_team": "UCLA",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 30,
       "away_team": "USC",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 45,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401856874,
@@ -28190,20 +28241,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 35889,
       "venue_id": 4728,
       "venue": "TDECU Stadium",
       "home_id": 248,
       "home_team": "Houston",
       "home_conference": "Big 12",
-      "home_points": null,
+      "home_points": 30,
       "away_id": 239,
       "away_team": "Baylor",
       "away_conference": "Big 12",
-      "away_points": null
+      "away_points": 27,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401861969,
@@ -28211,20 +28263,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 13385,
       "venue_id": 3984,
       "venue": "War Memorial Stadium",
       "home_id": 2751,
       "home_team": "Wyoming",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 41,
       "away_team": "UConn",
       "away_conference": "FBS Independents",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858311,
@@ -28232,20 +28285,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T05:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 64641,
       "venue_id": 3948,
       "venue": "Hard Rock Stadium",
       "home_id": 2390,
       "home_team": "Miami",
       "home_conference": "ACC",
-      "home_points": null,
+      "home_points": 45,
       "away_id": 103,
       "away_team": "Boston College",
       "away_conference": "ACC",
-      "away_points": null
+      "away_points": 11,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401866475,
@@ -28253,20 +28307,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 9353,
       "venue_id": 3700,
       "venue": "Doyt L. Perry Stadium",
       "home_id": 189,
       "home_team": "Bowling Green",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 13,
       "away_id": 113,
       "away_team": "Massachusetts",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 16,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401858540,
@@ -28274,20 +28329,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 105708,
       "venue_id": 3861,
       "venue": "Ohio Stadium",
       "home_id": 194,
       "home_team": "Ohio State",
       "home_conference": "Big Ten",
-      "home_points": null,
+      "home_points": 45,
       "away_id": 130,
       "away_team": "Michigan",
       "away_conference": "Big Ten",
-      "away_points": null
+      "away_points": 0,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401866474,
@@ -28295,20 +28351,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T17:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 8173,
       "venue_id": 3919,
       "venue": "Scheumann Stadium",
       "home_id": 2050,
       "home_team": "Ball State",
       "home_conference": "Mid-American",
-      "home_points": null,
+      "home_points": 10,
       "away_id": 2117,
       "away_team": "Central Michigan",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 17,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401870804,
@@ -28316,20 +28373,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T18:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 6712,
       "venue_id": 3796,
       "venue": "Houchens Industries-L.T. Smith Stadium",
       "home_id": 98,
       "home_team": "Western Kentucky",
       "home_conference": "Conference USA",
-      "home_points": null,
+      "home_points": 31,
       "away_id": 338,
       "away_team": "Kennesaw State",
       "away_conference": "Conference USA",
-      "away_points": null
+      "away_points": 35,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871083,
@@ -28337,20 +28395,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T19:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 8952,
       "venue_id": 3725,
       "venue": "Johnny \"Red\" Floyd Stadium",
       "home_id": 2393,
       "home_team": "Middle Tennessee",
       "home_conference": "Conference USA",
-      "home_points": null,
+      "home_points": 49,
       "away_id": 166,
       "away_team": "New Mexico State",
       "away_conference": "Conference USA",
-      "away_points": null
+      "away_points": 35,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871082,
@@ -28358,20 +28417,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T19:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 7292,
       "venue_id": 2031,
       "venue": "Pitbull Stadium",
       "home_id": 2229,
       "home_team": "Florida International",
       "home_conference": "Conference USA",
-      "home_points": null,
+      "home_points": 28,
       "away_id": 2534,
       "away_team": "Sam Houston",
       "away_conference": "Conference USA",
-      "away_points": null
+      "away_points": 16,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871063,
@@ -28379,20 +28439,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T19:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 8013,
       "venue_id": 3878,
       "venue": "Plaster Sports Complex",
       "home_id": 2623,
       "home_team": "Missouri State",
       "home_conference": "Conference USA",
-      "home_points": null,
+      "home_points": 29,
       "away_id": 2335,
       "away_team": "Liberty",
       "away_conference": "Conference USA",
-      "away_points": null
+      "away_points": 52,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401869939,
@@ -28400,20 +28461,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T20:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 11729,
       "venue_id": 3625,
       "venue": "Centennial Bank Stadium",
       "home_id": 2032,
       "home_team": "Arkansas State",
       "home_conference": "Sun Belt",
-      "home_points": null,
+      "home_points": 21,
       "away_id": 2653,
       "away_team": "Troy",
       "away_conference": "Sun Belt",
-      "away_points": null
+      "away_points": 7,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401871062,
@@ -28421,20 +28483,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T20:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 14278,
       "venue_id": 3695,
       "venue": "Delaware Stadium",
       "home_id": 48,
       "home_team": "Delaware",
       "home_conference": "Conference USA",
-      "home_points": null,
+      "home_points": 14,
       "away_id": 55,
       "away_team": "Jacksonville State",
       "away_conference": "Conference USA",
-      "away_points": null
+      "away_points": 28,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401864546,
@@ -28442,20 +28505,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-28T21:30:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 29261,
       "venue_id": 3971,
       "venue": "University Stadium (NM)",
       "home_id": 167,
       "home_team": "New Mexico",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 42,
       "away_id": 2005,
       "away_team": "Air Force",
       "away_conference": "Mountain West",
-      "away_points": null
+      "away_points": 19,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401864548,
@@ -28463,20 +28527,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-29T02:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": true,
-      "attendance": null,
+      "attendance": 33894,
       "venue_id": 6501,
       "venue": "Allegiant Stadium",
       "home_id": 2439,
       "home_team": "UNLV",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 34,
       "away_id": 2440,
       "away_team": "Nevada",
       "away_conference": "Mountain West",
-      "away_points": null
+      "away_points": 14,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401864547,
@@ -28484,20 +28549,21 @@
       "week": 13,
       "season_type": "regular",
       "start_date": "2026-11-29T04:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": false,
       "conference_game": false,
-      "attendance": null,
+      "attendance": 11829,
       "venue_id": 7220,
       "venue": "Clarence T.C. Ching Athletics Complex",
       "home_id": 62,
       "home_team": "Hawai'i",
       "home_conference": "Mountain West",
-      "home_points": null,
+      "home_points": 16,
       "away_id": 16,
       "away_team": "Sacramento State",
       "away_conference": "Mid-American",
-      "away_points": null
+      "away_points": 13,
+      "attendance_source": "espn_summary"
     },
     {
       "id": 401862844,
@@ -28527,10 +28593,10 @@
       "team_id": 2,
       "team": "Auburn",
       "conference": "SEC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28548,19 +28614,19 @@
       "team": "UAB",
       "conference": "American Athletic",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 6,
       "team": "South Alabama",
       "conference": "Sun Belt",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28578,9 +28644,9 @@
       "team": "Arkansas",
       "conference": "SEC",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28588,9 +28654,9 @@
       "team": "Arizona State",
       "conference": "Big 12",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28607,10 +28673,10 @@
       "team_id": 12,
       "team": "Arizona",
       "conference": "Big 12",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28628,9 +28694,9 @@
       "team": "Sacramento State",
       "conference": "Mid-American",
       "wins": 2,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28668,29 +28734,29 @@
       "team": "San Jos\u00e9 State",
       "conference": "Mountain West",
       "wins": 5,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
       "team_id": 24,
       "team": "Stanford",
       "conference": "ACC",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 25,
       "team": "California",
       "conference": "ACC",
-      "wins": 3,
+      "wins": 4,
       "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28698,9 +28764,9 @@
       "team": "UCLA",
       "conference": "Big Ten",
       "wins": 10,
-      "losses": 1,
+      "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28717,10 +28783,10 @@
       "team_id": 30,
       "team": "USC",
       "conference": "Big Ten",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28757,10 +28823,10 @@
       "team_id": 38,
       "team": "Colorado",
       "conference": "Big 12",
-      "wins": 4,
+      "wins": 5,
       "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28777,10 +28843,10 @@
       "team_id": 41,
       "team": "UConn",
       "conference": "FBS Independents",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28818,9 +28884,9 @@
       "team": "Delaware",
       "conference": "Conference USA",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28848,19 +28914,19 @@
       "team": "Florida State",
       "conference": "ACC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 55,
       "team": "Jacksonville State",
       "conference": "Conference USA",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28877,20 +28943,20 @@
       "team_id": 57,
       "team": "Florida",
       "conference": "SEC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 58,
       "team": "South Florida",
       "conference": "American Athletic",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28898,9 +28964,9 @@
       "team": "Georgia Tech",
       "conference": "ACC",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28917,20 +28983,20 @@
       "team_id": 61,
       "team": "Georgia",
       "conference": "SEC",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 62,
       "team": "Hawai'i",
       "conference": "Mountain West",
-      "wins": 3,
+      "wins": 4,
       "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28957,10 +29023,10 @@
       "team_id": 66,
       "team": "Iowa State",
       "conference": "Big 12",
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29027,10 +29093,10 @@
       "team_id": 77,
       "team": "Northwestern",
       "conference": "Big Ten",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29077,10 +29143,10 @@
       "team_id": 84,
       "team": "Indiana",
       "conference": "Big Ten",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29097,10 +29163,10 @@
       "team_id": 87,
       "team": "Notre Dame",
       "conference": "FBS Independents",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29137,10 +29203,10 @@
       "team_id": 96,
       "team": "Kentucky",
       "conference": "SEC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29148,9 +29214,9 @@
       "team": "Louisville",
       "conference": "ACC",
       "wins": 8,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29158,19 +29224,19 @@
       "team": "Western Kentucky",
       "conference": "Conference USA",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 99,
       "team": "LSU",
       "conference": "SEC",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29188,9 +29254,9 @@
       "team": "Boston College",
       "conference": "ACC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29247,10 +29313,10 @@
       "team_id": 113,
       "team": "Massachusetts",
       "conference": "Mid-American",
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29288,9 +29354,9 @@
       "team": "Maryland",
       "conference": "Big Ten",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29337,10 +29403,10 @@
       "team_id": 127,
       "team": "Michigan State",
       "conference": "Big Ten",
-      "wins": 3,
+      "wins": 4,
       "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29368,9 +29434,9 @@
       "team": "Michigan",
       "conference": "Big Ten",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29418,9 +29484,9 @@
       "team": "Minnesota",
       "conference": "Big Ten",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29448,9 +29514,9 @@
       "team": "Missouri",
       "conference": "SEC",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29467,10 +29533,10 @@
       "team_id": 145,
       "team": "Ole Miss",
       "conference": "SEC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29508,9 +29574,9 @@
       "team": "Duke",
       "conference": "ACC",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29518,9 +29584,9 @@
       "team": "East Carolina",
       "conference": "American Athletic",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29528,29 +29594,29 @@
       "team": "NC State",
       "conference": "ACC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 153,
       "team": "North Carolina",
       "conference": "ACC",
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 154,
       "team": "Wake Forest",
       "conference": "ACC",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29568,9 +29634,9 @@
       "team": "Nebraska",
       "conference": "Big Ten",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29618,9 +29684,9 @@
       "team": "Rutgers",
       "conference": "Big Ten",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29628,19 +29694,19 @@
       "team": "New Mexico State",
       "conference": "Conference USA",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 167,
       "team": "New Mexico",
       "conference": "Mountain West",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29698,9 +29764,9 @@
       "team": "Syracuse",
       "conference": "ACC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29728,9 +29794,9 @@
       "team": "Bowling Green",
       "conference": "Mid-American",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29747,20 +29813,20 @@
       "team_id": 193,
       "team": "Miami (OH)",
       "conference": "Mid-American",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 194,
       "team": "Ohio State",
       "conference": "Big Ten",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29768,9 +29834,9 @@
       "team": "Ohio",
       "conference": "Mid-American",
       "wins": 8,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29787,10 +29853,10 @@
       "team_id": 197,
       "team": "Oklahoma State",
       "conference": "Big 12",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29817,10 +29883,10 @@
       "team_id": 201,
       "team": "Oklahoma",
       "conference": "SEC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29828,9 +29894,9 @@
       "team": "Tulsa",
       "conference": "American Athletic",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29887,10 +29953,10 @@
       "team_id": 213,
       "team": "Penn State",
       "conference": "Big Ten",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29917,10 +29983,10 @@
       "team_id": 218,
       "team": "Temple",
       "conference": "American Athletic",
-      "wins": 2,
+      "wins": 3,
       "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29938,9 +30004,9 @@
       "team": "Pittsburgh",
       "conference": "ACC",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29987,10 +30053,10 @@
       "team_id": 228,
       "team": "Clemson",
       "conference": "ACC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30018,9 +30084,9 @@
       "team": "Memphis",
       "conference": "American Athletic",
       "wins": 8,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30048,9 +30114,9 @@
       "team": "Vanderbilt",
       "conference": "SEC",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30058,9 +30124,9 @@
       "team": "Baylor",
       "conference": "Big 12",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30078,9 +30144,9 @@
       "team": "Rice",
       "conference": "American Athletic",
       "wins": 2,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30088,9 +30154,9 @@
       "team": "Texas A&M",
       "conference": "SEC",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30117,40 +30183,40 @@
       "team_id": 248,
       "team": "Houston",
       "conference": "Big 12",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 249,
       "team": "North Texas",
       "conference": "American Athletic",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 251,
       "team": "Texas",
       "conference": "SEC",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 252,
       "team": "BYU",
       "conference": "Big 12",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30167,10 +30233,10 @@
       "team_id": 254,
       "team": "Utah",
       "conference": "Big 12",
-      "wins": 11,
+      "wins": 12,
       "losses": 0,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30187,10 +30253,10 @@
       "team_id": 256,
       "team": "James Madison",
       "conference": "Sun Belt",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30207,10 +30273,10 @@
       "team_id": 258,
       "team": "Virginia",
       "conference": "ACC",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30218,9 +30284,9 @@
       "team": "Virginia Tech",
       "conference": "ACC",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30247,10 +30313,10 @@
       "team_id": 264,
       "team": "Washington",
       "conference": "Big Ten",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30317,20 +30383,20 @@
       "team_id": 275,
       "team": "Wisconsin",
       "conference": "Big Ten",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 276,
       "team": "Marshall",
       "conference": "Sun Belt",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30338,9 +30404,9 @@
       "team": "West Virginia",
       "conference": "Big 12",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30387,10 +30453,10 @@
       "team_id": 290,
       "team": "Georgia Southern",
       "conference": "Sun Belt",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30428,9 +30494,9 @@
       "team": "Old Dominion",
       "conference": "Sun Belt",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30497,10 +30563,10 @@
       "team_id": 309,
       "team": "Louisiana",
       "conference": "Sun Belt",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30558,9 +30624,9 @@
       "team": "Coastal Carolina",
       "conference": "Sun Belt",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30618,9 +30684,9 @@
       "team": "Alabama",
       "conference": "SEC",
       "wins": 9,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30637,10 +30703,10 @@
       "team_id": 338,
       "team": "Kennesaw State",
       "conference": "Conference USA",
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30668,9 +30734,9 @@
       "team": "Mississippi State",
       "conference": "SEC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -30687,10 +30753,10 @@
       "team_id": 349,
       "team": "Army",
       "conference": "American Athletic",
-      "wins": 5,
+      "wins": 6,
       "losses": 5,
       "ties": 0,
-      "games": 10
+      "games": 11
     },
     {
       "year": 2026,
@@ -30728,9 +30794,9 @@
       "team": "Illinois",
       "conference": "Big Ten",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31188,9 +31254,9 @@
       "team": "Air Force",
       "conference": "Mountain West",
       "wins": 9,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31198,9 +31264,9 @@
       "team": "Akron",
       "conference": "Mid-American",
       "wins": 2,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31318,9 +31384,9 @@
       "team": "App State",
       "conference": "Sun Belt",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31347,10 +31413,10 @@
       "team_id": 2032,
       "team": "Arkansas State",
       "conference": "Sun Belt",
-      "wins": 4,
+      "wins": 5,
       "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31448,9 +31514,9 @@
       "team": "Ball State",
       "conference": "Mid-American",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31557,10 +31623,10 @@
       "team_id": 2084,
       "team": "Buffalo",
       "conference": "Mid-American",
-      "wins": 8,
+      "wins": 9,
       "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31688,19 +31754,19 @@
       "team": "UCF",
       "conference": "Big 12",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 2117,
       "team": "Central Michigan",
       "conference": "Mid-American",
-      "wins": 5,
+      "wins": 6,
       "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31808,9 +31874,9 @@
       "team": "Cincinnati",
       "conference": "Big 12",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32037,10 +32103,10 @@
       "team_id": 2199,
       "team": "Eastern Michigan",
       "conference": "Mid-American",
-      "wins": 4,
+      "wins": 5,
       "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32157,20 +32223,20 @@
       "team_id": 2226,
       "team": "Florida Atlantic",
       "conference": "American Athletic",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
       "team_id": 2229,
       "team": "Florida International",
       "conference": "Conference USA",
-      "wins": 4,
+      "wins": 5,
       "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32258,9 +32324,9 @@
       "team": "Georgia State",
       "conference": "Sun Belt",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32447,10 +32513,10 @@
       "team_id": 2294,
       "team": "Iowa",
       "conference": "Big Ten",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32488,9 +32554,9 @@
       "team": "Kansas",
       "conference": "Big 12",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32498,9 +32564,9 @@
       "team": "Kansas State",
       "conference": "Big 12",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32508,9 +32574,9 @@
       "team": "Kent State",
       "conference": "Mid-American",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32607,10 +32673,10 @@
       "team_id": 2335,
       "team": "Liberty",
       "conference": "Conference USA",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32648,9 +32714,9 @@
       "team": "Louisiana Tech",
       "conference": "Sun Belt",
       "wins": 9,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32777,10 +32843,10 @@
       "team_id": 2390,
       "team": "Miami",
       "conference": "ACC",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32797,10 +32863,10 @@
       "team_id": 2393,
       "team": "Middle Tennessee",
       "conference": "Conference USA",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32957,10 +33023,10 @@
       "team_id": 2426,
       "team": "Navy",
       "conference": "American Athletic",
-      "wins": 4,
+      "wins": 5,
       "losses": 6,
       "ties": 0,
-      "games": 10
+      "games": 11
     },
     {
       "year": 2026,
@@ -32978,9 +33044,9 @@
       "team": "Charlotte",
       "conference": "American Athletic",
       "wins": 1,
-      "losses": 10,
+      "losses": 11,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -32988,9 +33054,9 @@
       "team": "UL Monroe",
       "conference": "Sun Belt",
       "wins": 2,
-      "losses": 9,
+      "losses": 10,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33007,10 +33073,10 @@
       "team_id": 2439,
       "team": "UNLV",
       "conference": "Mountain West",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33018,9 +33084,9 @@
       "team": "Nevada",
       "conference": "Mountain West",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33077,10 +33143,10 @@
       "team_id": 2449,
       "team": "North Dakota State",
       "conference": "Mountain West",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33117,10 +33183,10 @@
       "team_id": 2459,
       "team": "Northern Illinois",
       "conference": "Mountain West",
-      "wins": 0,
+      "wins": 1,
       "losses": 11,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33188,9 +33254,9 @@
       "team": "Oregon",
       "conference": "Big Ten",
       "wins": 8,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33258,9 +33324,9 @@
       "team": "Purdue",
       "conference": "Big Ten",
       "wins": 3,
-      "losses": 8,
+      "losses": 9,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33338,9 +33404,9 @@
       "team": "Sam Houston",
       "conference": "Conference USA",
       "wins": 1,
-      "losses": 10,
+      "losses": 11,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33448,9 +33514,9 @@
       "team": "SMU",
       "conference": "ACC",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33497,10 +33563,10 @@
       "team_id": 2572,
       "team": "Southern Miss",
       "conference": "Sun Belt",
-      "wins": 3,
+      "wins": 4,
       "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33508,9 +33574,9 @@
       "team": "South Carolina",
       "conference": "SEC",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33628,9 +33694,9 @@
       "team": "Missouri State",
       "conference": "Conference USA",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33648,9 +33714,9 @@
       "team": "TCU",
       "conference": "Big 12",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33667,10 +33733,10 @@
       "team_id": 2633,
       "team": "Tennessee",
       "conference": "SEC",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33697,10 +33763,10 @@
       "team_id": 2636,
       "team": "UTSA",
       "conference": "American Athletic",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33708,9 +33774,9 @@
       "team": "UTEP",
       "conference": "Mountain West",
       "wins": 1,
-      "losses": 10,
+      "losses": 11,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33737,10 +33803,10 @@
       "team_id": 2641,
       "team": "Texas Tech",
       "conference": "Big 12",
-      "wins": 10,
+      "wins": 11,
       "losses": 1,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33777,10 +33843,10 @@
       "team_id": 2649,
       "team": "Toledo",
       "conference": "Mid-American",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33798,9 +33864,9 @@
       "team": "Troy",
       "conference": "Sun Belt",
       "wins": 4,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33818,9 +33884,9 @@
       "team": "Tulane",
       "conference": "American Athletic",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -34058,9 +34124,9 @@
       "team": "Western Michigan",
       "conference": "Mid-American",
       "wins": 8,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -34258,9 +34324,9 @@
       "team": "Wyoming",
       "conference": "Mountain West",
       "wins": 7,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -37395,6 +37461,164 @@
           "team_id": 194,
           "school": "Ohio State",
           "conference": "Big Ten"
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "season_type": "regular",
+      "week": 14,
+      "poll": "AP Top 25",
+      "ranks": [
+        {
+          "rank": 1,
+          "team_id": 61,
+          "school": "Georgia",
+          "conference": "SEC"
+        },
+        {
+          "rank": 2,
+          "team_id": 254,
+          "school": "Utah",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 3,
+          "team_id": 87,
+          "school": "Notre Dame",
+          "conference": "FBS Independents"
+        },
+        {
+          "rank": 4,
+          "team_id": 2390,
+          "school": "Miami",
+          "conference": "ACC"
+        },
+        {
+          "rank": 5,
+          "team_id": 251,
+          "school": "Texas",
+          "conference": "SEC"
+        },
+        {
+          "rank": 6,
+          "team_id": 2633,
+          "school": "Tennessee",
+          "conference": "SEC"
+        },
+        {
+          "rank": 7,
+          "team_id": 154,
+          "school": "Wake Forest",
+          "conference": "ACC"
+        },
+        {
+          "rank": 8,
+          "team_id": 2641,
+          "school": "Texas Tech",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 9,
+          "team_id": 252,
+          "school": "BYU",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 10,
+          "team_id": 84,
+          "school": "Indiana",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 11,
+          "team_id": 2294,
+          "school": "Iowa",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 12,
+          "team_id": 30,
+          "school": "USC",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 13,
+          "team_id": 333,
+          "school": "Alabama",
+          "conference": "SEC"
+        },
+        {
+          "rank": 14,
+          "team_id": 12,
+          "school": "Arizona",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 15,
+          "team_id": 26,
+          "school": "UCLA",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 16,
+          "team_id": 248,
+          "school": "Houston",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 17,
+          "team_id": 201,
+          "school": "Oklahoma",
+          "conference": "SEC"
+        },
+        {
+          "rank": 18,
+          "team_id": 57,
+          "school": "Florida",
+          "conference": "SEC"
+        },
+        {
+          "rank": 19,
+          "team_id": 264,
+          "school": "Washington",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 20,
+          "team_id": 194,
+          "school": "Ohio State",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 21,
+          "team_id": 2483,
+          "school": "Oregon",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 22,
+          "team_id": 2335,
+          "school": "Liberty",
+          "conference": "Conference USA"
+        },
+        {
+          "rank": 23,
+          "team_id": 68,
+          "school": "Boise State",
+          "conference": "Pac-12"
+        },
+        {
+          "rank": 24,
+          "team_id": 145,
+          "school": "Ole Miss",
+          "conference": "SEC"
+        },
+        {
+          "rank": 25,
+          "team_id": 2,
+          "school": "Auburn",
+          "conference": "SEC"
         }
       ]
     }
