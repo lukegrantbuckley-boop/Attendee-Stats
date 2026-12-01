@@ -86,7 +86,7 @@ python -m attendee_tracker.refresh_current --force
 
 It uses the same 18-hour freshness window as ingest unless you pass `--force`. ESPN is consulted only for completed non-neutral home games whose CFBD attendance is null: the FBS scoreboard, then each summary's `gameInfo.attendance`. A number CFBD already has is kept. If ESPN has no figure, the game stays null. Nothing is invented. A filled game records `attendance_source` of `espn_summary`. A CFBD crowd is recorded as `cfbd`. The command requires `CFBD_API_KEY`, writes `data/live/{year}.json`, and will not commit `.env` or the key.
 
-The same command then refreshes the CFP rankings from ESPN into `data/cfp/{year}.json` and, for 2026, rewrites the projected bracket. That fetch does not need the CFBD key. Tuesday nights can run it on its own:
+The same command then refreshes the CFP rankings from ESPN into `data/cfp/{year}.json`. That fetch does not need the CFBD key. Tuesday nights can run it on its own:
 
 ```bash
 python -m attendee_tracker.refresh_cfp
@@ -112,15 +112,6 @@ CRON_TZ=America/New_York
 
 For the current season, the same cron line can call `python -m attendee_tracker.refresh_current` instead of ingest. That still pulls CFBD first, then fills null attendance from ESPN. Keep a year range off the cron.
 
-Football campaigns are a separate weekly pass. On Sunday it can append newly published items and bump `checked_at`:
-
-```cron
-CRON_TZ=America/New_York
-15 11 * * 0 cd /path/to/attendee-tracker && . .venv/bin/activate && python scripts/campaigns_refresh.py --since 7d >> data/ingest.log 2>&1
-```
-
-That command reads public athletics pages. It does not use `CFBD_API_KEY`.
-
 ## Run the site
 
 ```bash
@@ -135,7 +126,6 @@ Open <http://127.0.0.1:8742>. The process binds `0.0.0.0` and uses `PORT` from t
 - `/api/season?year=` is still one season, used by the home grid.
 - `/api/school/{slug}?from=2021&to=2025` is that school's home-attendance series. `/api/history?from=2021&to=2025` is the same window for every school, without per-game rows. Years with no `data/live/{year}.json` are listed in `missing_years` and are not given a crowd. Teams are matched by team id, then by school name when an older file uses a different id. Conference is stored on each season, so a realignment does not merge two programs or drop the move.
 - `/api/valuations` reads the committed file `data/valuations/power_2026.json`. `?sort=valuation` (the default) orders by The Athletic rank. `?sort=nil` orders by the NIL estimate. No key is required, and a missing file is an error rather than a filled-in number.
-- `/api/marketing?year=2025` is the Marketing Approaches tab. The default year is 2025. `year=2026` is the in-progress season. `year=2020` is refused.
 
 Regenerate the committed fixture after changing the generator:
 
@@ -175,12 +165,6 @@ Schools whose listed home stadium is an NFL building are kept out of those lists
 The valuations tab lists the 68 Power football programs (SEC, Big Ten, Big 12, ACC, and Notre Dame). Each row is the published rank, the same logo used on the school card, the school and conference, The Athletic valuation, and the NIL estimate. Valuation is the default sort. NIL budget is the other sort, and in that order the year-over-year arrows are left off, since there is no prior NIL ranking. A green arrow is spots moved up from The Athletic's July 2025 ranking, a red arrow is spots moved down, and a dash is no change. Those spots are `rank_change_spots` in the file (the same figure as prior rank minus current rank). Conference chips filter the list. A school row opens that program's existing page when the season cache has the same school name.
 
 The dollars are not computed here. Valuations are The Athletic's July 28, 2026 hypothetical football-program sale prices. Movement is against their July 21, 2025 list. NIL is nil-ncaa.com's estimated football roster cost for 2026-27 (school revenue share to football plus third-party NIL), marked as an estimate, not a school-audited budget. The page links those sources. There is no in-season estimate.
-
-Each school page has a **Campaigns** tab after Home Attendance and Revenue. It lists football marketing and fan-engagement items for 2025 or 2026. The default season is 2026. The files are `data/campaigns/2025.json` and `data/campaigns/2026.json`, keyed by school slug. A school with no review says "Not yet reviewed". A reviewed school with nothing in that season says "No football campaigns found for" that season and the last checked date. Theme nights are labeled Announced. Descriptions are written for this site. Article text is not copied. `python scripts/campaigns_refresh.py --since 7d` appends new items and updates `checked_at`.
-
-**Marketing Approaches** sits on the tab after Valuations. It uses the same capacity-versus-record line as Analysis. A team is listed when its fill is at least 1.25 residual standard deviations off that line. The first section is winning records (win percentage above .500) that sit below the line. Each card has a slot for a strategy note from `data/marketing_approaches.json`, keyed by school slug. An empty note shows "Luke's take: coming soon". The second section, What Has Worked, is Group of 5 and other non-Power 4 schools at .500 or worse that sit above the line. Promotions in `data/what_has_worked.json` are published items with a source URL and date. A school with nothing stored says "No documented promotion found". The default year is 2025, the last complete season. 2026 is on the same control because the rest of the site can already switch between the current season and the last one. 2020 is not offered. NFL and shared pro stadiums stay out of the fit.
-
-**Bowl Games** sits on the tab directly after Marketing Approaches. The top is a projected 12-team CFP bracket from the latest committee rankings, labeled Projected until Selection Day (Dec. 6, 2026). Quarterfinal and semifinal sites stay “Chosen by seeds 1–3 on Dec 6.” Below that, one card per 2026–27 FBS bowl, including the CFP games. The Cricket Celebration Bowl is marked FCS and left off the card grid. Team slots are the latest ESPN Bonagura and Schlabach projections until official matchups are stored. Business figures are null when a source was not found. `/api/bowls` reads `data/bowls/2026.json` and `data/cfp/2026_projected_bracket.json`.
 
 ## Deploy on Render (free)
 

@@ -40,12 +40,6 @@ def cfp_path(year: int):
     return data_dir() / "cfp" / f"{year}.json"
 
 
-def bracket_path(year: int):
-    from attendee_tracker.config import data_dir
-
-    return data_dir() / "cfp" / f"{year}_projected_bracket.json"
-
-
 def first_release_date(season: int) -> date:
     """First Tuesday of November, the committee's usual first release."""
     opening = date(season, 11, 1)

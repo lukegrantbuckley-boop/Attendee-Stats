@@ -1,4 +1,4 @@
-"""Fetch CFP rankings and write data/cfp/{year}.json plus the projected bracket.
+"""Fetch CFP rankings and write data/cfp/{year}.json.
 
 ESPN is the source. CFBD is used only when ESPN has no committee poll for
 the season and a CFBD client is passed in. The command does not need
@@ -18,10 +18,8 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 
-from attendee_tracker.bracket import bracket_document
 from attendee_tracker.cfp import (
     ESPN_SITE_RANKINGS,
-    bracket_path,
     cfp_path,
     core_week_url,
     merge_document,
@@ -112,8 +110,6 @@ def refresh_cfp(
         )
     if write:
         write_json(cfp_path(year), document)
-        if year == 2026:
-            write_json(bracket_path(year), bracket_document(document))
     return document
 
 
