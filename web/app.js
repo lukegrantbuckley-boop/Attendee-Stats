@@ -1,10 +1,7 @@
 /* CFB Engagement Tracker UI. Attendance comes from /api/season and /api/school.
    Business headlines load separately from /api/school/{slug}/business-news.
    Power valuations load from /api/valuations.
-   Marketing approaches load from /api/marketing.
-   Football revenue loads from /api/revenue/{slug} when a school page opens.
-   Football campaigns load from /api/campaigns/{slug}?year= when that tab is open.
-   Bowl games and the projected CFP bracket load from /api/bowls. */
+   Football revenue loads from /api/revenue/{slug} when a school page opens. */
 
 const view = document.querySelector("#view");
 const banner = document.querySelector("#banner");
@@ -22,15 +19,8 @@ const filters = { query: "", tier: "all", sort: "ap", span: 1 };
 const valuationView = { sort: "valuation", conference: "all" };
 let valuationsPayload = null;
 let valuationsToken = 0;
-const marketingPayloads = new Map();
-let marketingYear = 2025;
-let marketingToken = 0;
 const revenueBySlug = new Map();
 const revenueInflight = new Set();
-const campaignsByKey = new Map();
-let campaignToken = 0;
-let bowlsPayload = null;
-let bowlsToken = 0;
 
 const motionApi = window.Motion || null;
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -172,9 +162,7 @@ function render() {
   try {
     if (route.name === "analysis") renderAnalysis();
     else if (route.name === "valuations") renderValuations();
-    else if (route.name === "marketing") renderMarketing();
-    else if (route.name === "bowls") renderBowls();
-    else if (route.name === "school") renderSchool(route.slug, route.view, route.year);
+    else if (route.name === "school") renderSchool(route.slug, route.view);
     else renderHome();
   } finally {
     motionFromRender = false;
@@ -194,24 +182,14 @@ function currentRoute() {
   const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
   if (hash === "/analysis") return { name: "analysis" };
   if (hash === "/valuations") return { name: "valuations" };
-  if (hash === "/marketing") return { name: "marketing" };
-  if (hash === "/bowls") return { name: "bowls" };
   const match = hash.match(/^\/schools\/([^/]+)/);
   if (match) {
     const rest = hash.slice(match[0].length).replace(/\/+$/, "");
-    let pageView = "attendance";
-    let year = 2026;
-    if (rest === "/revenue") pageView = "revenue";
-    else if (rest === "/campaigns" || rest === "/campaigns/2026") pageView = "campaigns";
-    else if (rest === "/campaigns/2025") {
-      pageView = "campaigns";
-      year = 2025;
-    }
+    const pageView = rest === "/revenue" ? "revenue" : "attendance";
     return {
       name: "school",
       slug: match[1],
       view: pageView,
-      year,
     };
   }
   return { name: "home" };
@@ -424,7 +402,7 @@ function lastHomeMeta(school) {
   return "Awaiting attendance";
 }
 
-function renderSchool(slug, pageView, campaignYear) {
+function renderSchool(slug, pageView) {
   const school = schoolsBySlug[slug];
   if (!school) {
     fill(view,
@@ -439,10 +417,6 @@ function renderSchool(slug, pageView, campaignYear) {
   const showRevenue = revenuePageRequested(slug, pageView);
   if (showRevenue) {
     renderRevenue(school, slug);
-    return;
-  }
-  if (pageView === "campaigns") {
-    renderCampaigns(school, slug, campaignYear || 2026);
     return;
   }
   const token = ++historyToken;
@@ -551,117 +525,18 @@ function renderRevenue(school, slug) {
 function schoolViewOptions(slug) {
   const options = [["attendance", "Home Attendance"]];
   if (revenueBySlug.get(slug)) options.push(["revenue", "Revenue"]);
-  options.push(["campaigns", "Campaigns"]);
   return options;
 }
 
 function schoolViewToggle(slug, pageView) {
-  const current = pageView === "revenue" || pageView === "campaigns" ? pageView : "attendance";
+  const current = pageView === "revenue" ? pageView : "attendance";
   return h("div", { class: "view-toggle", id: "school-view-toggle" }, [
     segment("School view", schoolViewOptions(slug), current, (value) => {
       const base = `#/schools/${encodeURIComponent(slug)}`;
       if (value === "revenue") location.hash = `${base}/revenue`;
-      else if (value === "campaigns") location.hash = `${base}/campaigns`;
       else location.hash = base;
     }),
   ]);
-}
-
-function renderCampaigns(school, slug, year) {
-  const selected = year === 2025 ? 2025 : 2026;
-  fill(view,
-    h("a", { class: "back", href: "#/", text: "All schools" }),
-    schoolIdentity(school),
-    schoolViewToggle(slug, "campaigns"),
-    h("section", { class: "panel", id: "football-campaigns" }, [
-      h("div", { class: "range-bar" }, [
-        segment("Campaign season", [[2026, "2026"], [2025, "2025"]], selected, (value) => {
-          const base = `#/schools/${encodeURIComponent(slug)}/campaigns`;
-          location.hash = Number(value) === 2025 ? `${base}/2025` : base;
-        }),
-        h("p", { class: "muted range-hint", text: "Football marketing and fan campaigns. Game previews and facility news are not listed." }),
-      ]),
-      h("div", { id: "school-body", "aria-live": "polite" }, [
-        h("p", { class: "loading", text: `Loading ${selected} football campaigns…` }),
-      ]),
-    ])
-  );
-  if (!revenueBySlug.has(slug)) ensureRevenue(slug);
-  const cached = campaignsByKey.get(`${slug}:${selected}`);
-  if (cached) fillCampaigns(selected, cached);
-  else loadCampaigns(slug, selected);
-}
-
-function fillCampaigns(year, data) {
-  const body = document.getElementById("school-body");
-  if (!body) return;
-  const items = Array.isArray(data.items) ? data.items : [];
-  if (!items.length) {
-    body.replaceChildren(h("p", { class: "promo-missing", text: data.empty_message || "Not yet reviewed" }));
-  } else {
-    body.replaceChildren(h("div", { class: "campaign-list" }, items.map(campaignCard)));
-  }
-  afterPartial(body);
-}
-
-async function loadCampaigns(slug, year) {
-  const token = ++campaignToken;
-  let data = { items: [], empty_message: "Not yet reviewed", year };
-  try {
-    const response = await fetch(`/api/campaigns/${encodeURIComponent(slug)}?year=${year}`);
-    const body = await response.json();
-    if (response.ok && body && !body.error) data = body;
-    else data = { items: [], empty_message: "Campaigns could not be loaded.", year };
-  } catch (_error) {
-    data = { items: [], empty_message: "Campaigns could not be loaded.", year };
-  }
-  campaignsByKey.set(`${slug}:${year}`, data);
-  const route = currentRoute();
-  if (token !== campaignToken || route.name !== "school" || route.slug !== slug || route.view !== "campaigns") return;
-  if ((route.year || 2026) !== year) return;
-  fillCampaigns(year, data);
-}
-
-function campaignCard(item) {
-  const pills = [h("span", { class: "pill", text: campaignTypeLabel(item.type) })];
-  if (item.type === "theme_night") pills.push(h("span", { class: "pill announced", text: "Announced" }));
-  return h("article", { class: "campaign" }, [
-    h("div", { class: "pills" }, pills),
-    h("h3", { text: item.title || "Football campaign" }),
-    campaignGame(item.game),
-    h("p", { text: item.description || "" }),
-    h("p", { class: "promo-source" }, [
-      item.source_url
-        ? h("a", {
-          href: item.source_url,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          text: item.source_name || "Source",
-        })
-        : h("span", { text: item.source_name || "Source" }),
-      document.createTextNode(item.date ? ` · ${formatIsoDate(item.date)}` : ""),
-    ]),
-  ]);
-}
-
-function campaignGame(game) {
-  if (!game || !game.opponent) return null;
-  const where = game.home ? `Home vs ${game.opponent}` : `At ${game.opponent}`;
-  return h("p", { class: "muted campaign-game", text: where });
-}
-
-function campaignTypeLabel(type) {
-  const labels = {
-    theme_night: "Theme night",
-    giveaway: "Giveaway",
-    ticket_deal: "Ticket deal",
-    student_promo: "Student promo",
-    community: "Community",
-    sponsor_activation: "Sponsor",
-    digital: "Digital",
-    fan_experience: "Fan experience",
-  };
-  return labels[type] || "Campaign";
 }
 
 function ensureRevenue(slug) {
@@ -684,7 +559,7 @@ async function loadSchoolRevenue(slug) {
   const route = currentRoute();
   if (route.name !== "school" || route.slug !== slug) return;
   if (route.view !== "revenue") {
-    if (data) mountSchoolViewToggle(slug, route.view === "campaigns" ? "campaigns" : "attendance");
+    if (data) mountSchoolViewToggle(slug, "attendance");
     return;
   }
   render();
@@ -886,12 +761,14 @@ function drawRevenueChart(school, data) {
 }
 
 function formatDollars(value) {
-  if (value == null || !Number.isFinite(Number(value))) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(Number(value));
+  if (value == null || Number.isNaN(Number(value))) return "Unknown";
+  const number = Number(value);
+  if (Math.abs(number) >= 1000000) {
+    const millions = number / 1000000;
+    const text = Number.isInteger(millions) ? String(millions) : String(Math.round(millions * 100) / 100);
+    return `$${text} million`;
+  }
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(number);
 }
 
 function formatSignedDollars(value) {
@@ -2110,208 +1987,6 @@ function paintValuations() {
   }
 }
 
-function renderMarketing() {
-  const cached = marketingPayloads.get(marketingYear);
-  if (cached) {
-    paintMarketing(cached);
-    return;
-  }
-  const token = ++marketingToken;
-  fill(view,
-    kicker("Marketing Approaches"),
-    h("h1", { class: "lede", text: "Winning teams that still do not fill the building, and the smaller schools that do." }),
-    h("p", { class: "loading", text: `Loading the ${marketingYear} marketing lists…` })
-  );
-  loadMarketing(marketingYear, token);
-}
-
-async function loadMarketing(year, token) {
-  let body;
-  try {
-    const response = await fetch(`/api/marketing?year=${encodeURIComponent(year)}`);
-    body = await response.json();
-    if (token !== marketingToken || currentRoute().name !== "marketing") return;
-    if (!response.ok || body.error) {
-      view.replaceChildren(h("div", { class: "error" }, [
-        h("h2", { text: "No marketing list for that season" }),
-        h("p", { text: body.message || "The marketing lists could not be loaded." }),
-      ]));
-      return;
-    }
-  } catch (_error) {
-    if (token !== marketingToken || currentRoute().name !== "marketing") return;
-    view.replaceChildren(h("div", { class: "error" }, [
-      h("h2", { text: "No marketing list for that season" }),
-      h("p", { text: "The marketing lists could not be loaded." }),
-    ]));
-    return;
-  }
-  marketingPayloads.set(year, body);
-  if (currentRoute().name === "marketing" && marketingYear === year) paintMarketing(body);
-}
-
-function paintMarketing(data) {
-  const years = Array.isArray(data.years) && data.years.length ? data.years : [data.year];
-  const approaches = Array.isArray(data.approaches) ? data.approaches : [];
-  const worked = Array.isArray(data.what_has_worked) ? data.what_has_worked : [];
-  const partial = data.season_partial
-    ? `${data.year} is still in progress, so the record and the fill can move.`
-    : `${data.year} is a complete season.`;
-  fill(view,
-    kicker("Marketing Approaches"),
-    h("h1", { class: "lede", text: "Winning teams that still do not fill the building, and the smaller schools that do." }),
-    h("div", { class: "range-bar" }, [
-      segment("Marketing season", years.map((year) => [year, marketingYearLabel(year, data)]), marketingYear, (value) => {
-        marketingYear = value;
-        renderMarketing();
-      }),
-      h("p", { class: "muted range-hint", text: partial }),
-    ]),
-    h("div", { class: "jumps", role: "navigation", "aria-label": "On this page" }, [
-      jumpButton("Marketing Approaches", "marketing-approaches"),
-      jumpButton("What Has Worked", "what-has-worked"),
-    ]),
-    marketingSection(data, approaches),
-    workedSection(data, worked),
-    howItWorks("How this is calculated", [
-      h("div", { class: "stats" }, [
-        stat(String(data.year), data.season_partial ? "Season, in progress" : "Season"),
-        stat(String(data.n_teams ?? "—"), "Teams in the fit"),
-        stat(formatStat(data.pearson_r), "Pearson r, win % vs fill"),
-      ]),
-      data.threshold && data.threshold.summary ? h("p", { text: data.threshold.summary }) : null,
-    ])
-  );
-  lastShellKey = `marketing:${marketingYear}`;
-  lastMotionKey = lastShellKey;
-  if (!motionFromRender) {
-    motionSwap(view);
-    motionLists(view, false);
-    motionCounts(view);
-  }
-}
-
-function jumpButton(label, id) {
-  return h("button", {
-    type: "button",
-    text: label,
-    onclick: () => {
-      const target = document.getElementById(id);
-      if (!target) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    },
-  });
-}
-
-function marketingYearLabel(year, data) {
-  if (year === data.complete_season) return `${year} · Complete`;
-  return `${year} · In progress`;
-}
-
-function marketingSection(data, approaches) {
-  return h("section", { class: "panel approach-section", id: "marketing-approaches" }, [
-    h("h2", { text: "Marketing Approaches" }),
-    h("p", { class: "tier-note", text: "These teams won more games than they lost and still filled meaningfully less of the stadium than the fitted line expects." }),
-    approaches.length
-      ? h("div", { class: "approach-grid" }, approaches.map((row) => approachCard(row, data)))
-      : h("p", { text: `No winning team sits below the line in ${data.year}.` }),
-  ]);
-}
-
-function workedSection(data, worked) {
-  return h("section", { class: "panel approach-section", id: "what-has-worked" }, [
-    h("h2", { text: "What Has Worked" }),
-    h("p", { class: "tier-note", text: "Group of 5 and other non-Power 4 schools at .500 or worse, filling more of the stadium than the same line expects. Each note is a published promotion with a date. It is not a claim that the promotion caused that season's crowd. If a dated source was not found, the card says so." }),
-    worked.length
-      ? h("div", { class: "approach-grid" }, worked.map((row) => workedCard(row, data)))
-      : h("p", { text: `No Group of 5 school with a losing or .500 record sits above the line in ${data.year}.` }),
-  ]);
-}
-
-function approachCard(row, data) {
-  const empty = row.strategy_is_empty !== false && !String(row.strategy || "").trim();
-  return h("article", { class: "approach-card", style: `--rail:${row.color || "#1e3a5f"}` }, [
-    approachIdentity(row),
-    approachPins(row, "below"),
-    h("div", { class: empty ? "take is-empty" : "take" }, [
-      h("span", { class: "take-k", text: "Luke's take" }),
-      h("p", { text: empty ? (data.placeholder || "Luke's take: coming soon") : row.strategy }),
-    ]),
-  ]);
-}
-
-function workedCard(row, data) {
-  const promotions = Array.isArray(row.promotions) ? row.promotions : [];
-  return h("article", { class: "approach-card", style: `--rail:${row.color || "#1e3a5f"}` }, [
-    approachIdentity(row),
-    approachPins(row, "above"),
-    promotions.length
-      ? h("div", { class: "promo-list" }, promotions.map(promotionItem))
-      : h("p", { class: "promo-missing", text: data.no_promotion || "No documented promotion found" }),
-  ]);
-}
-
-function approachIdentity(row) {
-  const body = [
-    mark({
-      school: row.school,
-      logo: row.logo,
-      color: row.color || "#1e3a5f",
-      abbreviation: row.abbreviation,
-    }),
-    h("div", {}, [
-      h("h3", { text: row.school }),
-      h("p", { text: [row.conference, row.tier].filter(Boolean).join(" · ") }),
-    ]),
-  ];
-  if (!row.slug) return h("div", { class: "approach-id" }, body);
-  return h("a", { class: "approach-id", href: `#/schools/${encodeURIComponent(row.slug)}` }, body);
-}
-
-function approachPins(row, direction) {
-  const fill = row.fill_pct == null ? null : {
-    key: `fill:${marketingYear}:${row.slug || row.school}`,
-    value: Number(row.fill_pct),
-    kind: "pct",
-  };
-  return h("div", { class: "pins approach-pins" }, [
-    pin("Record", row.record || "—", winLine(row.win_pct)),
-    pin("Fill", formatPct(row.fill_pct), "Average capacity filled", fill ? { value: fill } : null),
-    pin("Vs the line", gapAmount(row.residual), direction === "below" ? "Below the fit" : "Above the fit"),
-  ]);
-}
-
-function winLine(winPct) {
-  if (winPct == null) return "";
-  return `${formatPct(winPct)} of decided games`;
-}
-
-function gapAmount(residual) {
-  if (residual == null) return "—";
-  const points = Math.abs(residual) * 100;
-  return `${(Math.round(points * 10) / 10).toFixed(1)} pts`;
-}
-
-function promotionItem(item) {
-  return h("div", { class: "promo" }, [
-    h("p", { text: item.summary }),
-    h("p", { class: "promo-source" }, [
-      item.source_url
-        ? h("a", { href: item.source_url, target: "_blank", rel: "noopener noreferrer", text: item.source_name || "Source" })
-        : h("span", { text: item.source_name || "Source" }),
-      document.createTextNode(item.date ? ` · ${formatIsoDate(item.date)}` : ""),
-    ]),
-  ]);
-}
-
-function formatIsoDate(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-  if (!match) return iso || "";
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date);
-}
-
 function valuationHead() {
   return h("div", { class: "val-head" }, [
     h("span", { text: "Rank" }),
@@ -2891,465 +2566,12 @@ function reduceMotion() {
   return reduceMotionQuery.matches;
 }
 
-function renderBowls() {
-  if (bowlsPayload) {
-    paintBowls(bowlsPayload);
-    return;
-  }
-  const token = ++bowlsToken;
-  view.replaceChildren(h("p", { class: "loading", text: "Loading bowl games…" }));
-  loadBowls(token);
-}
-
-async function loadBowls(token) {
-  try {
-    const response = await fetch("/api/bowls");
-    const body = await response.json();
-    if (token !== bowlsToken) return;
-    if (!response.ok || body.error) {
-      view.replaceChildren(h("div", { class: "error" }, [
-        h("h2", { text: "Bowl games are not available" }),
-        h("p", { text: body.message || "The bowl file could not be loaded. Matchups were not invented." }),
-      ]));
-      return;
-    }
-    bowlsPayload = body;
-    if (currentRoute().name === "bowls") paintBowls(body);
-  } catch (_error) {
-    if (token !== bowlsToken) return;
-    view.replaceChildren(h("div", { class: "error" }, [
-      h("h2", { text: "Bowl games are not available" }),
-      h("p", { text: "The bowl file could not be loaded." }),
-    ]));
-  }
-}
-
-function paintBowls(data) {
-  const bracket = data.bracket;
-  const nodes = [
-    kicker("Postseason"),
-    h("h1", { class: "lede", text: "Bowl Games" }),
-    h("p", { class: "sublede", text: "The bracket is computed from the latest CFP rankings. The cards below use ESPN’s weekly bowl projections until official matchups replace them on Selection Day." }),
-    data.status_note ? h("p", { class: "muted", text: data.status_note }) : null,
-    bracket ? bracketPanel(data) : h("p", { text: "The projected bracket is not in this cache." }),
-    explainerPanel(data.explainers && data.explainers.bracket),
-    bracket ? firstFourOut(bracket) : null,
-    unassignedQuarterfinals(data.unassigned_quarterfinal_projections),
-    h("h2", { text: "The 2026–27 slate" }),
-    projectionNote(data.projection),
-    explainerPanel(data.explainers && data.explainers.selection),
-    explainerPanel(data.explainers && data.explainers.money),
-    h("div", { class: "bowl-grid" }, (data.games || []).map(bowlCard)),
-  ].filter((node) => node != null);
-  fill(view, ...nodes);
-  if (!motionFromRender) {
-    motionSwap(view);
-    motionLists(view, false);
-    motionCounts(view);
-  }
-}
-
-function bracketPanel(data) {
-  const bracket = data.bracket;
-  const projected = (data.label || bracket.label || "Projected") !== "Official";
-  return h("section", { class: "panel cfp-panel" }, [
-    h("div", { class: "pills" }, [
-      h("span", { class: "pill rank", text: data.label || bracket.label || "Projected" }),
-      bracket.as_of ? h("span", { class: "pill quiet", text: `As of ${formatNewsDate(bracket.as_of)}` }) : null,
-    ]),
-    h("h2", { text: "College Football Playoff" }),
-    h("p", { class: "muted", text: bracket.note || "" }),
-    h("div", { class: "cfp-scroll" }, [
-      h("p", { class: "cfp-scroll-hint", text: "Swipe to follow the bracket." }),
-      h("div", { class: "cfp-heads", "aria-hidden": "true" }, [
-        h("span", { text: "First round" }),
-        h("span", {}),
-        h("span", { text: "Quarterfinals" }),
-        h("span", {}),
-        h("span", { text: "Semifinals" }),
-        h("span", {}),
-        h("span", { text: "Championship" }),
-      ]),
-      cfpBoard(bracket, projected),
-    ]),
-    h("p", { class: "muted cfp-hosts", text: hostLine(bracket) }),
-  ]);
-}
-
-function cfpBoard(bracket, projected) {
-  const first = {};
-  (bracket.first_round || []).forEach((game) => {
-    first[game.higher_seed] = game;
-  });
-  const quarters = {};
-  (bracket.quarterfinals || []).forEach((game) => {
-    quarters[game.bye_seed] = game;
-  });
-  const semis = bracket.semifinals || [];
-  const tree = [
-    { row: 1, fr: 8, bye: 1, semi: 0 },
-    { row: 2, fr: 5, bye: 4, semi: 0 },
-    { row: 3, fr: 7, bye: 2, semi: 1 },
-    { row: 4, fr: 6, bye: 3, semi: 1 },
-  ];
-  const nodes = [];
-  tree.forEach((pod) => {
-    nodes.push(placed(firstRoundMatch(first[pod.fr], projected), 1, pod.row));
-    nodes.push(placed(h("div", { class: "cfp-link", "aria-hidden": "true" }), 2, pod.row));
-    nodes.push(placed(quarterMatch(quarters[pod.bye], pod.fr, projected), 3, pod.row));
-  });
-  nodes.push(mergeJoin(4, 1));
-  nodes.push(placed(semiMatch(semis[0], "1 vs 8/9", "4 vs 5/12", projected), 5, 1, 2));
-  nodes.push(mergeJoin(4, 3));
-  nodes.push(placed(semiMatch(semis[1], "2 vs 7/10", "3 vs 6/11", projected), 5, 3, 2));
-  nodes.push(mergeJoin(6, 1, 4));
-  nodes.push(placed(titleMatch(bracket.championship, projected), 7, 1, 4));
-  return h("div", {
-    class: "cfp-board",
-    role: "group",
-    "aria-label": "Projected College Football Playoff bracket",
-  }, nodes);
-}
-
-function placed(node, column, row, span) {
-  const cell = node.classList && node.classList.contains("cfp-match")
-    ? h("div", { class: "cfp-cell" }, [node])
-    : node;
-  cell.style.gridColumn = String(column);
-  cell.style.gridRow = span > 1 ? `${row} / span ${span}` : String(row);
-  return cell;
-}
-
-function mergeJoin(column, row, span) {
-  return placed(h("div", { class: "cfp-join", "aria-hidden": "true" }, [
-    h("span", { class: "cfp-elbow cfp-elbow-top" }),
-    h("span", { class: "cfp-elbow cfp-elbow-bot" }),
-  ]), column, row, span || 2);
-}
-
-function firstRoundMatch(game, projected) {
-  const home = game && game.home;
-  const away = game && game.away;
-  const when = game ? [shortBracketDate(game.date), game.time_et].filter(Boolean).join(" · ") : "";
-  const site = [game && game.tv, (game && game.site) || "Campus of the higher seed"].filter(Boolean).join(" · ");
-  return cfpMatch([cfpSlot(home), cfpSlot(away)], when, site, projected);
-}
-
-function quarterMatch(game, higherSeed, projected) {
-  const pair = game && Array.isArray(game.first_round_seeds) ? game.first_round_seeds.join(" vs ") : `${higherSeed}`;
-  return cfpMatch(
-    [cfpSlot(game && game.bye), cfpWinnerSlot(pair)],
-    "",
-    (game && game.site) || "Chosen by seeds 1–3 on Dec 6",
-    projected
-  );
-}
-
-function semiMatch(game, top, bottom, projected) {
-  return cfpMatch(
-    [cfpWinnerSlot(top), cfpWinnerSlot(bottom)],
-    "",
-    (game && game.site) || "Chosen by seeds 1–3 on Dec 6",
-    projected
-  );
-}
-
-function titleMatch(game, projected) {
-  const when = game ? [shortBracketDate(game.date), game.time_et].filter(Boolean).join(" · ") : "";
-  const place = game ? [game.venue, game.city].filter(Boolean).join(", ") : "Allegiant Stadium, Las Vegas";
-  const site = [game && game.tv, place || (game && game.site) || "Allegiant Stadium, Las Vegas"].filter(Boolean).join(" · ");
-  return cfpMatch(
-    [cfpWinnerSlot("1 vs 4"), cfpWinnerSlot("2 vs 3")],
-    when,
-    site,
-    projected
-  );
-}
-
-function cfpMatch(slots, when, site, projected) {
-  return h("article", { class: "cfp-match" }, [
-    h("div", { class: "cfp-slots" }, slots),
-    h("p", { class: "cfp-meta" }, [
-      h("span", { class: "cfp-when" }, [
-        projected ? h("span", { class: "cfp-projected", text: "Projected" }) : null,
-        when ? document.createTextNode(`${projected ? " · " : ""}${when}`) : null,
-      ]),
-      site ? h("span", { class: "cfp-site", text: site }) : null,
-    ]),
-  ]);
-}
-
-function cfpSlot(team) {
-  if (!team) {
-    return h("div", { class: "cfp-slot cfp-slot-open" }, [
-      h("span", { class: "cfp-seed", text: "—" }),
-      h("span", { class: "cfp-name", text: "TBD" }),
-      h("span", { class: "cfp-rec", text: "" }),
-    ]);
-  }
-  return h("div", { class: "cfp-slot" }, [
-    h("span", { class: "cfp-seed", text: String(team.seed) }),
-    h("span", { class: "cfp-name", text: team.school || "TBD" }),
-    h("span", { class: "cfp-rec", text: team.record || "" }),
-  ]);
-}
-
-function cfpWinnerSlot(label) {
-  return h("div", { class: "cfp-slot cfp-slot-open" }, [
-    h("span", { class: "cfp-seed", text: "W" }),
-    h("span", { class: "cfp-name", text: label }),
-    h("span", { class: "cfp-rec", text: "Winner" }),
-  ]);
-}
-
-function shortBracketDate(iso) {
-  return formatNewsDate(iso).replace(/, \d{4}$/, "");
-}
-
-function hostLine(bracket) {
-  const assignment = (bracket.quarterfinals && bracket.quarterfinals[0] && bracket.quarterfinals[0].site)
-    || "Chosen by seeds 1–3 on Dec 6";
-  const names = (pool) => ((pool && pool.bowls) || []).map((bowl) => bowl.bowl).filter(Boolean);
-  const quarters = names(bracket.quarterfinal_sites);
-  const semis = names(bracket.semifinal_sites);
-  const bits = [`Quarterfinal and semifinal sites: ${assignment}.`];
-  if (quarters.length) bits.push(`Quarterfinal hosts not yet assigned: ${quarters.join(", ")}.`);
-  if (semis.length) bits.push(`Semifinal hosts not yet assigned: ${semis.join(", ")}.`);
-  return bits.join(" ");
-}
-
-function firstFourOut(bracket) {
-  const teams = bracket.first_four_out || [];
-  if (!teams.length) return null;
-  return h("section", { class: "panel" }, [
-    h("h3", { text: "First four out" }),
-    h("p", { class: "muted", text: "The next teams in the CFP rankings who are not in this projected field." }),
-    h("ol", { class: "out-list" }, teams.map((team) => h("li", {
-      text: `${team.school} · CFP ${team.rank}${team.record ? ` · ${team.record}` : ""}`,
-    }))),
-  ]);
-}
-
-function unassignedQuarterfinals(block) {
-  if (!block || !Array.isArray(block.projections) || !block.projections.length) return null;
-  return howItWorks("ESPN quarterfinals without a bowl", [
-    h("p", { class: "muted", text: block.note || "" }),
-    h("ul", { class: "out-list" }, block.projections.map((row) => h("li", {
-      text: `${row.analyst}: ${row.teams.join(" vs ")}${row.window ? ` · ${row.window}` : ""}`,
-    }))),
-    block.url ? h("p", {}, [h("a", { href: block.url, target: "_blank", rel: "noopener noreferrer", text: "ESPN projection" })]) : null,
-  ]);
-}
-
-function explainerPanel(explainer) {
-  if (!explainer || !explainer.text) return null;
-  const links = (explainer.source_urls || []).map((url) => h("a", {
-    href: url,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    text: linkLabel(url),
-  }));
-  return howItWorks(explainer.title || "Notes", [
-    h("p", { text: explainer.text }),
-    links.length ? h("p", { class: "source-links" }, links) : null,
-  ]);
-}
-
-function projectionNote(projection) {
-  if (!projection) return null;
-  const authors = (projection.authors || []).join(" and ");
-  return h("p", { class: "muted", text: `${projection.newer_week_note || ""} Team slots are ${authors ? `${authors}, ` : ""}${projection.week_label || "the latest ESPN projection"}, ${formatNewsDate(projection.date)}. Each team is marked Projected.` });
-}
-
-function bowlCard(game) {
-  const when = [formatNewsDate(game.date), game.time_et, game.tv].filter(Boolean).join(" · ");
-  const place = [game.venue, game.city].filter(Boolean).join(", ") || "Site not assigned";
-  return h("article", { class: "bowl-card" }, [
-    h("div", { class: "pills" }, [
-      game.cfp_round ? h("span", { class: "pill rank", text: cfpRoundLabel(game.cfp_round) }) : h("span", { class: "pill quiet", text: "Bowl" }),
-      h("span", { class: "pill quiet", text: "FBS" }),
-    ]),
-    h("h3", { text: game.name }),
-    h("p", { text: when || game.time_note || "Time TBA" }),
-    h("p", { text: place }),
-    game.venue_note ? h("p", { class: "muted", text: game.venue_note }) : null,
-    game.time_note ? h("p", { class: "muted", text: game.time_note }) : null,
-    game.tv_note ? h("p", { class: "muted", text: game.tv_note }) : null,
-    game.name_note ? h("p", { class: "muted", text: game.name_note }) : null,
-    game.site_note ? h("p", { class: "muted", text: game.site_note }) : null,
-    h("p", { class: "muted", text: `Tie-in: ${game.tie_ins || "Unknown"}` }),
-    teamSlots(game),
-    businessDetails(game),
-  ]);
-}
-
-function cfpRoundLabel(round) {
-  if (round === "first") return "CFP first round";
-  if (round === "quarterfinal") return "CFP quarterfinal";
-  if (round === "semifinal") return "CFP semifinal";
-  if (round === "championship") return "CFP championship";
-  return "CFP";
-}
-
-function teamSlots(game) {
-  if (game.projection_agreement && Array.isArray(game.projected_teams) && game.projected_teams.length) {
-    return h("div", { class: "bowl-teams" }, [
-      h("div", { class: "bowl-slot-row" }, game.projected_teams.map(teamSlot)),
-      projectionCredit(game),
-    ]);
-  }
-  const rows = game.projections || [];
-  if (!rows.length) {
-    return h("div", { class: "bowl-teams" }, [
-      h("p", { text: "TBD" }),
-      h("p", { class: "muted", text: "No projected teams in the latest ESPN file." }),
-    ]);
-  }
-  return h("div", { class: "bowl-teams" }, [
-    ...rows.map((row) => h("div", {}, [
-      h("p", { class: "muted", text: row.analyst }),
-      h("div", { class: "bowl-slot-row" }, (row.teams || []).map((school) => teamSlot({ school, status: row.status || "Projected" }))),
-    ])),
-    projectionCredit(game),
-  ]);
-}
-
-function teamSlot(team) {
-  return h("div", { class: "bowl-slot" }, [
-    h("strong", { text: team.school || "TBD" }),
-    h("span", { text: team.status || "Projected" }),
-  ]);
-}
-
-function projectionCredit(game) {
-  if (!game.projection_url) return null;
-  const when = game.projection_date ? formatNewsDate(game.projection_date) : "";
-  return h("p", { class: "source-links" }, [
-    h("a", {
-      href: game.projection_url,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      text: `ESPN projection${when ? `, ${when}` : ""}`,
-    }),
-  ]);
-}
-
-function businessDetails(game) {
-  const business = game.business || {};
-  const sponsor = business.title_sponsor || {};
-  const payout = business.payout || {};
-  const impact = business.economic_impact || {};
-  const prior = payout.distribution_2025_26;
-  const links = sourceLinks(business);
-  return h("details", { class: "bowl-business" }, [
-    h("summary", { text: "Business" }),
-    h("p", {}, [
-      h("strong", { text: "Title sponsor. " }),
-      document.createTextNode(sponsor.name || "Unknown"),
-      document.createTextNode(sponsor.since_year ? ` since ${sponsor.since_year}` : sponsor.name ? ". Start year unknown." : ""),
-    ]),
-    sponsor.note ? h("p", { class: "muted", text: sponsor.note }) : null,
-    h("p", {}, [
-      h("strong", { text: "Payout. " }),
-      document.createTextNode(payoutLine(payout)),
-    ]),
-    payout.note ? h("p", { class: "muted", text: payout.note }) : null,
-    prior ? h("p", { class: "muted", text: priorLine(prior) }) : null,
-    h("p", {}, [
-      h("strong", { text: "Economic impact. " }),
-      document.createTextNode(impactLine(impact)),
-    ]),
-    impact.includes ? h("p", { class: "muted", text: impact.includes }) : null,
-    h("p", {}, [
-      h("strong", { text: "Attendance. " }),
-      document.createTextNode(business.attendance && business.attendance.text ? business.attendance.text : "Unknown"),
-    ]),
-    links.length ? h("p", { class: "source-links" }, links) : null,
-  ]);
-}
-
-function payoutLine(payout) {
-  const parts = [];
-  if (payout.per_team != null) parts.push(`${formatDollars(payout.per_team)} per team`);
-  else parts.push("Per team unknown");
-  if (payout.total != null) parts.push(`${formatDollars(payout.total)} total`);
-  if (payout.expense_stipend_per_conference_per_round != null) {
-    parts.push(`${formatDollars(payout.expense_stipend_per_conference_per_round)} expense stipend per conference per round (${payout.expense_stipend_year || "year unknown"})`);
-  }
-  return parts.join(". ") + ".";
-}
-
-function priorLine(prior) {
-  return `2025-26 distribution, not the 2026-27 payout: ${formatDollars(prior.apr_payment)} APR payment per qualifying school; ${formatDollars(prior.per_cfp_team)} per CFP team; ${formatDollars(prior.per_quarterfinal_advance)} more for a quarterfinal; ${formatDollars(prior.per_semifinal_advance)} for a semifinal; ${formatDollars(prior.per_championship_advance)} for the championship game; ${formatDollars(prior.expense_stipend_per_conference_per_round)} expense stipend per conference per round.`;
-}
-
-function impactLine(impact) {
-  if (impact.amount_text) {
-    const bits = [impact.amount_text];
-    if (impact.year) bits.push(String(impact.year));
-    if (impact.author) bits.push(impact.author);
-    if (impact.geography) bits.push(impact.geography);
-    return bits.join(" · ");
-  }
-  if (impact.amount == null) return "Unknown";
-  const bits = [formatDollars(impact.amount)];
-  if (impact.year) bits.push(String(impact.year));
-  if (impact.author) bits.push(impact.author);
-  if (impact.geography) bits.push(impact.geography);
-  return bits.join(" · ");
-}
-
-function sourceLinks(business) {
-  const seen = new Set();
-  const urls = [];
-  const collect = (node) => {
-    if (!node || typeof node !== "object") return;
-    const list = node.source_urls;
-    if (Array.isArray(list)) {
-      list.forEach((url) => {
-        if (typeof url === "string" && url.startsWith("http") && !seen.has(url)) {
-          seen.add(url);
-          urls.push(url);
-        }
-      });
-    }
-    Object.values(node).forEach((value) => {
-      if (value && typeof value === "object") collect(value);
-    });
-  };
-  collect(business);
-  return urls.map((url) => h("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: linkLabel(url) }));
-}
-
-function linkLabel(url) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch (_error) {
-    return "Source";
-  }
-}
-
-function formatDollars(value) {
-  if (value == null || Number.isNaN(Number(value))) return "Unknown";
-  const number = Number(value);
-  if (Math.abs(number) >= 1000000) {
-    const millions = number / 1000000;
-    const text = Number.isInteger(millions) ? String(millions) : String(Math.round(millions * 100) / 100);
-    return `$${text} million`;
-  }
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(number);
-}
-
 function motionShellKey(route) {
   if (route.name === "school") return `school:${route.slug}:${route.view || "attendance"}`;
-  if (route.name === "marketing") return `marketing:${marketingYear}`;
   return route.name;
 }
 
 function motionViewKey(route) {
-  if (route.name === "school" && route.view === "campaigns") {
-    return `${motionShellKey(route)}:${route.year || 2026}`;
-  }
   if (route.name === "school") return `${motionShellKey(route)}:${filters.span}`;
   return motionShellKey(route);
 }
@@ -3364,17 +2586,12 @@ function motionSwap(node) {
 
 function motionLists(root, withOpacity) {
   if (!root || reduceMotion() || !motionApi) return;
-  const cards = root.querySelectorAll(".grid > .card, .bowl-grid > .bowl-card");
+  const cards = root.querySelectorAll(".grid > .card");
   if (cards.length) staggerNodes(cards, withOpacity);
-  const lists = root.querySelectorAll(".loyal-list, .approach-grid, .outlier-grid, .val-board, .campaign-list");
+  const lists = root.querySelectorAll(".loyal-list, .outlier-grid, .val-board");
   for (let i = 0; i < lists.length; i += 1) {
-    const kids = lists[i].querySelectorAll(":scope > .loyal-row, :scope > .approach-card, :scope > .outlier, :scope > .val-row, :scope > .campaign");
+    const kids = lists[i].querySelectorAll(":scope > .loyal-row, :scope > .outlier, :scope > .val-row");
     if (kids.length) staggerNodes(kids, withOpacity);
-  }
-  const boards = root.querySelectorAll(".cfp-board");
-  for (let i = 0; i < boards.length; i += 1) {
-    const matches = boards[i].querySelectorAll(".cfp-match");
-    if (matches.length) staggerNodes(matches, withOpacity);
   }
   const bodies = root.querySelectorAll(".table-wrap:not(.fit-table) > table > tbody");
   for (let i = 0; i < bodies.length; i += 1) {
