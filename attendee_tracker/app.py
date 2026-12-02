@@ -18,6 +18,10 @@ from attendee_tracker.basketball import (
     load_cache as load_basketball_cache,
     valid_slug as valid_basketball_slug,
 )
+from attendee_tracker.basketball_valuations import (
+    BasketballValuationsError,
+    list_basketball_valuations,
+)
 from attendee_tracker.business_news import load_business_news, safe_slug
 from attendee_tracker.config import load_dotenv, season_year
 from attendee_tracker.history import HistoryWindowError, assemble_history, find_school, validate_window
@@ -175,10 +179,22 @@ def school_business_news(slug: str):
 
 @app.get("/api/valuations")
 def valuations(sort: str = Query("valuation")):
-    """Power program values from the committed file. No API key, no invented dollars."""
+    """Power football program values from the committed file. No API key, no invented dollars."""
     try:
         return list_valuations(sort)
     except ValuationsError as exc:
+        return JSONResponse(
+            {"error": exc.code, "message": exc.message},
+            status_code=exc.status,
+        )
+
+
+@app.get("/api/basketball/valuations")
+def basketball_valuations(sort: str = Query("valuation")):
+    """Men's basketball NIL, revenue, and valuation. Missing values stay missing."""
+    try:
+        return list_basketball_valuations(sort)
+    except BasketballValuationsError as exc:
         return JSONResponse(
             {"error": exc.code, "message": exc.message},
             status_code=exc.status,
