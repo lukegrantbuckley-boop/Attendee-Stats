@@ -1,5 +1,5 @@
-/* Men's Division I basketball home attendance.
-   The football pages stay in app.js. This file only renders #/basketball. */
+/* Men's Division I basketball home attendance and basketball valuations.
+   The football pages stay in app.js. This file renders #/basketball and #/basketball/valuations. */
 
 const SITE_NAME = "NCAA Attendance Tracker";
 const footballFooter = document.getElementById("footer-logo").textContent;
@@ -31,7 +31,17 @@ function applySportChrome(sport, seasonYear) {
   document.body.dataset.sport = sport;
   const wordmark = document.querySelector(".wordmark");
   const schoolsLink = document.querySelector('[data-nav="home"]');
+  const valuationsLink = document.querySelector('[data-nav="valuations"]');
   const footer = document.getElementById("footer-logo");
+  const routeName = currentRoute().name;
+  const onValuations = routeName === "valuations" || routeName === "basketball-valuations";
+  const footballLink = document.querySelector('[data-sport="football"]');
+  const basketballLink = document.querySelector('[data-sport="basketball"]');
+  if (valuationsLink) {
+    valuationsLink.setAttribute("href", sport === "basketball" ? "#/basketball/valuations" : "#/valuations");
+  }
+  if (footballLink) footballLink.setAttribute("href", onValuations ? "#/valuations" : "#/");
+  if (basketballLink) basketballLink.setAttribute("href", onValuations ? "#/basketball/valuations" : "#/basketball");
   document.querySelectorAll("[data-sport]").forEach((link) => {
     if (link.dataset.sport === sport) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -551,4 +561,375 @@ function formatBasketballDate(iso) {
     year: "numeric",
     timeZone: "America/New_York",
   }).format(date);
+}
+
+const basketballValuationView = { sort: "valuation", tier: "all", conference: "all" };
+let basketballValuationsPayload = null;
+let basketballValuationsToken = 0;
+let basketballValuationReorder = false;
+
+const BASKETBALL_VALUATION_TIERS = [
+  ["all", "All"],
+  ["Power", "Power"],
+  ["Big East / A-10", "Big East / A-10"],
+];
+
+const BASKETBALL_VALUATION_CONFERENCES = [
+  ["all", "All"],
+  ["ACC", "ACC"],
+  ["Big Ten", "Big Ten"],
+  ["Big 12", "Big 12"],
+  ["SEC", "SEC"],
+  ["Big East", "Big East"],
+  ["Atlantic 10", "A-10"],
+];
+
+const BASKETBALL_VALUATION_SORTS = [
+  ["valuation", "Valuation"],
+  ["nil", "NIL"],
+  ["revenue", "Revenue"],
+];
+
+function renderBasketballValuations() {
+  destroyCharts();
+  applySportChrome("basketball");
+  setNav("valuations");
+  const page = basketballValuationPageKey();
+  const pageChanged = lastPage && page !== lastPage;
+  if (pageChanged) scrollByPage.set(lastPage, window.scrollY);
+  lastPage = page;
+  lastShellKey = page;
+  lastMotionKey = page;
+  document.title = "NCAA Attendance Tracker · Basketball valuations";
+  seasonLabel.textContent = "Men's basketball · Power, Big East, Atlantic 10 · valuations";
+  if (basketballValuationsPayload) {
+    paintBasketballValuations();
+  } else {
+    const token = ++basketballValuationsToken;
+    fill(view,
+      kicker("Valuations"),
+      h("h1", { class: "lede", text: "What each listed men's basketball program is worth." }),
+      h("p", { class: "loading", text: "Loading valuations…" })
+    );
+    loadBasketballValuations(token);
+  }
+  if (pageChanged) window.scrollTo({ top: traversing ? scrollByPage.get(page) || 0 : 0, behavior: "instant" });
+  view.focus({ preventScroll: true });
+}
+
+function basketballValuationPageKey() {
+  const viewState = basketballValuationView;
+  return `basketball:valuations:${viewState.sort}:${viewState.tier}:${viewState.conference}`;
+}
+
+async function loadBasketballValuations(token) {
+  let body;
+  try {
+    const response = await fetch("/api/basketball/valuations");
+    body = await response.json();
+    if (token !== basketballValuationsToken || currentRoute().name !== "basketball-valuations") return;
+    if (!response.ok || body.error) {
+      view.replaceChildren(h("div", { class: "error" }, [
+        h("h2", { text: "No valuations to show" }),
+        h("p", { text: body.message || "Valuations could not be loaded. Figures were not filled in." }),
+      ]));
+      return;
+    }
+  } catch (_error) {
+    if (token !== basketballValuationsToken || currentRoute().name !== "basketball-valuations") return;
+    view.replaceChildren(h("div", { class: "error" }, [
+      h("h2", { text: "No valuations to show" }),
+      h("p", { text: "Valuations could not be loaded. Figures were not filled in." }),
+    ]));
+    return;
+  }
+  basketballValuationsPayload = body;
+  if (currentRoute().name === "basketball-valuations") paintBasketballValuations();
+}
+
+function paintBasketballValuations() {
+  const data = basketballValuationsPayload;
+  const schools = Array.isArray(data.schools) ? data.schools : [];
+  const sort = basketballValuationSort();
+  const tier = basketballValuationView.tier;
+  const conference = basketballValuationView.conference;
+  const reorder = basketballValuationReorder;
+  basketballValuationReorder = false;
+  const previous = reorder ? captureValuationTops() : null;
+  const ordered = sortedBasketballValuations(schools, sort)
+    .filter((row) => tier === "all" || row.tier === tier)
+    .filter((row) => conference === "all" || row.conference === conference);
+
+  fill(view,
+    kicker("Valuations"),
+    h("h1", { class: "lede", text: "What each listed men's basketball program is worth." }),
+    h("p", { class: "sublede", text: basketballValuationSublede(sort) }),
+    h("div", { class: "toolbar val-toolbar val-mbb-toolbar" }, [
+      segment("Sort", BASKETBALL_VALUATION_SORTS, sort, (value) => {
+        basketballValuationView.sort = value;
+        basketballValuationReorder = true;
+        paintBasketballValuations();
+      }),
+      chips("Tier", BASKETBALL_VALUATION_TIERS, tier, (value) => {
+        basketballValuationView.tier = value;
+        if (value !== "all") basketballValuationView.conference = "all";
+        basketballValuationReorder = true;
+        paintBasketballValuations();
+      }),
+      chips("Conference", BASKETBALL_VALUATION_CONFERENCES, conference, (value) => {
+        basketballValuationView.conference = value;
+        if (value !== "all") basketballValuationView.tier = "all";
+        basketballValuationReorder = true;
+        paintBasketballValuations();
+      }),
+    ]),
+    h("p", { class: "muted val-count", "aria-live": "polite", text: basketballValuationCount(ordered, tier, conference) }),
+    ordered.length
+      ? h("div", { class: "val-board val-mbb", "data-sort": sort }, [
+          basketballValuationHead(),
+          ...ordered.map((row, index) => basketballValuationRow(row, index, sort)),
+        ])
+      : h("p", { class: "empty", text: "No schools in that filter." }),
+    basketballValuationFootnote(data.sources || {})
+  );
+  if (reorder) {
+    if (previous && previous.size) flipValuationRows(previous);
+    return;
+  }
+  motionSwap(view);
+  motionLists(view, false);
+}
+
+function basketballValuationSort() {
+  const sort = basketballValuationView.sort;
+  if (sort === "nil" || sort === "revenue") return sort;
+  return "valuation";
+}
+
+function basketballValuationSublede(sort) {
+  if (sort === "nil") {
+    return "Sorted by the CBS Sports 2026-27 NIL range. Atlantic 10 rows have no CBS range, so they use the RosterIndex modeled budget and sort on that figure. The source sits on each NIL value.";
+  }
+  if (sort === "revenue") {
+    return "Sorted by EADA FY2024-25 men's basketball revenue. A rev = exp mark means that filing's revenue equals its expenses.";
+  }
+  return "Sorted by the WSJ / Ryan Brewer 2024-25 valuation. Programs with no published value say “No public valuation” and sort last. This file has no prior-year rank, so movement arrows are not shown.";
+}
+
+function basketballValuationHead() {
+  return h("div", { class: "val-head" }, [
+    h("span", { text: "Rank" }),
+    h("span", { text: "" }),
+    h("span", { text: "School" }),
+    h("span", { text: "Valuation" }),
+    h("span", { text: "Revenue" }),
+    h("span", { text: "NIL" }),
+  ]);
+}
+
+function basketballValuationRow(row, index, sort) {
+  const logoSchool = {
+    school: row.school,
+    logo: row.logo,
+    color: row.color || "#1e3a5f",
+    abbreviation: row.abbreviation,
+  };
+  const hasValuation = Number.isFinite(row.valuation_usd);
+  const rankText = sort === "valuation"
+    ? (Number.isFinite(row.valuation_rank) ? String(row.valuation_rank) : "—")
+    : String(index + 1);
+  const rankLabel = sort === "valuation" && !hasValuation
+    ? "No published valuation rank"
+    : null;
+  const inner = [
+    h("div", { class: "val-rank" }, [
+      h("span", rankProps(rankText, rankLabel)),
+    ]),
+    mark(logoSchool, 44),
+    h("div", { class: "val-school" }, [
+      h("strong", { text: row.school }),
+      h("p", { text: row.conference || "—" }),
+    ]),
+    basketballValuationMoney(row),
+    basketballRevenueMoney(row),
+    basketballNilMoney(row),
+  ];
+  const props = {
+    class: "val-row",
+    "data-school": row.school || "",
+  };
+  if (row.slug) {
+    props.href = `#/basketball/schools/${encodeURIComponent(row.slug)}`;
+    return h("a", props, inner);
+  }
+  return h("div", props, inner);
+}
+
+function rankProps(text, label) {
+  const props = { class: "val-rank-num", text };
+  if (label) props["aria-label"] = label;
+  return props;
+}
+
+function basketballValuationMoney(row) {
+  const hasValuation = Number.isFinite(row.valuation_usd);
+  const text = hasValuation ? formatBasketballValuation(row.valuation_usd) : "No public valuation";
+  const strong = { text };
+  if (!hasValuation) strong.class = "val-missing";
+  const children = [
+    h("span", { class: "val-k", text: "Valuation" }),
+    h("strong", strong),
+  ];
+  if (hasValuation) children.push(h("span", { class: "val-meta", text: "WSJ" }));
+  return h("div", {
+    class: "val-money val-valuation",
+    "aria-label": hasValuation
+      ? `WSJ / Ryan Brewer 2024-25 valuation ${text}`
+      : "No public valuation",
+  }, children);
+}
+
+function basketballRevenueMoney(row) {
+  const exact = Number.isFinite(row.revenue_usd) ? formatExactDollars(row.revenue_usd) : "—";
+  const allocated = row.revenue_equals_expenses === true;
+  const children = [
+    h("span", { class: "val-k", text: "Revenue" }),
+    h("strong", { text: exact }),
+    h("span", { class: "val-meta", text: "EADA" }),
+  ];
+  if (allocated) {
+    children.push(h("span", { class: "val-meta", text: "rev = exp" }));
+  }
+  const label = allocated
+    ? `EADA FY2024-25 men's basketball revenue ${exact}. Revenue equals expenses, which is allocation-style reporting, not a measured profit of zero.`
+    : `EADA FY2024-25 men's basketball revenue ${exact}`;
+  return h("div", { class: "val-money val-revenue", "aria-label": label }, children);
+}
+
+function basketballNilMoney(row) {
+  const modeled = row.nil_kind === "rosterindex_modeled";
+  const text = modeled ? formatBasketballMillions(row.nil_budget_usd) : formatCbsRange(row.cbs_range);
+  const source = row.nil_source || {};
+  const label = modeled
+    ? `RosterIndex modeled 2026-27 NIL budget, ${text}. This is an estimate, not a reported budget.`
+    : `CBS Sports 2026-27 NIL roster-cost range via nil-ncaa.com, ${text}.`;
+  const meta = modeled
+    ? h("span", { class: "val-meta" }, [
+        h("span", { class: "val-est", text: "modeled" }),
+        document.createTextNode(" · RosterIndex"),
+      ])
+    : h("span", { class: "val-meta", text: "CBS Sports" });
+  if (source.url) meta.setAttribute("title", source.url);
+  return h("div", { class: "val-money val-nil", "aria-label": label }, [
+    h("span", { class: "val-k", text: "NIL" }),
+    h("strong", { text: text || "—" }),
+    meta,
+  ]);
+}
+
+function basketballValuationFootnote(sources) {
+  const valuation = sources.valuation || {};
+  const cbs = sources.nil_cbs || {};
+  const modeled = sources.nil_modeled || {};
+  const revenue = sources.revenue || {};
+  return h("p", { class: "val-footnote" }, [
+    document.createTextNode("Valuations are the "),
+    sourceLink(valuation.url, "WSJ / Ryan Brewer 2024-25"),
+    document.createTextNode(" men's basketball program values. A program left off that list is shown as “No public valuation”; no value is filled in. NIL for programs with a published range is the "),
+    sourceLink(cbs.url, "CBS Sports 2026-27 roster-cost range via nil-ncaa.com"),
+    document.createTextNode(". Atlantic 10 programs have no CBS range, so those rows use the "),
+    sourceLink(modeled.url, "RosterIndex"),
+    document.createTextNode(" modeled 2026-27 budget and are tagged modeled. That figure is an estimate, not a reported budget, and it is not used for programs that have a CBS range. Revenue is "),
+    sourceLink(revenue.url, "EADA FY2024-25"),
+    document.createTextNode(" men's basketball revenue. A “rev = exp” mark means that school's reported revenue equals its reported expenses, which is allocation-style reporting."),
+  ]);
+}
+
+function sortedBasketballValuations(schools, sort) {
+  const rows = schools.slice();
+  const name = (row) => String(row.school || "");
+  if (sort === "nil") {
+    rows.sort((a, b) => {
+      const av = nilSortValue(a);
+      const bv = nilSortValue(b);
+      const aMissing = !Number.isFinite(av);
+      const bMissing = !Number.isFinite(bv);
+      if (aMissing !== bMissing) return aMissing ? 1 : -1;
+      if (av !== bv) return bv - av;
+      const ah = nilSortHigh(a, av);
+      const bh = nilSortHigh(b, bv);
+      if (ah !== bh) return bh - ah;
+      return name(a).localeCompare(name(b));
+    });
+    return rows;
+  }
+  if (sort === "revenue") {
+    rows.sort((a, b) => {
+      const aMissing = !Number.isFinite(a.revenue_usd);
+      const bMissing = !Number.isFinite(b.revenue_usd);
+      if (aMissing !== bMissing) return aMissing ? 1 : -1;
+      if (a.revenue_usd !== b.revenue_usd) return b.revenue_usd - a.revenue_usd;
+      return name(a).localeCompare(name(b));
+    });
+    return rows;
+  }
+  rows.sort((a, b) => {
+    const aMissing = !Number.isFinite(a.valuation_usd);
+    const bMissing = !Number.isFinite(b.valuation_usd);
+    if (aMissing !== bMissing) return aMissing ? 1 : -1;
+    if (a.valuation_usd !== b.valuation_usd) return b.valuation_usd - a.valuation_usd;
+    return name(a).localeCompare(name(b));
+  });
+  return rows;
+}
+
+function nilSortValue(row) {
+  if (row.nil_kind === "cbs_range") return row.nil_range_low_usd;
+  if (row.nil_kind === "rosterindex_modeled") return row.nil_budget_usd;
+  return null;
+}
+
+function nilSortHigh(row, low) {
+  if (row.nil_kind === "cbs_range" && Number.isFinite(row.nil_range_high_usd)) return row.nil_range_high_usd;
+  return Number.isFinite(low) ? low : 0;
+}
+
+function basketballValuationCount(rows, tier, conference) {
+  const noun = rows.length === 1 ? "program" : "programs";
+  if (tier === "all" && conference === "all") return `${rows.length} ${noun}`;
+  if (conference !== "all") return `${rows.length} ${conference} ${noun}`;
+  return `${rows.length} ${tier} ${noun}`;
+}
+
+function formatCbsRange(range) {
+  const match = /^(\d+)-(\d+)M$/.exec(range || "");
+  if (!match) return range ? `$${range}` : "—";
+  return `$${match[1]}–${match[2]}M`;
+}
+
+function formatBasketballValuation(usd) {
+  if (!Number.isFinite(usd)) return "No public valuation";
+  if (usd % 1000000 === 0) return formatValuation(usd);
+  return formatExactDollars(usd);
+}
+
+function formatBasketballMillions(usd) {
+  if (!Number.isFinite(usd)) return "—";
+  const sign = usd < 0 ? "−" : "";
+  const abs = Math.abs(usd);
+  if (abs % 10000 !== 0) return sign + formatExactDollars(abs);
+  const hundredths = Math.round(abs / 10000);
+  const whole = Math.floor(hundredths / 100);
+  const frac = hundredths % 100;
+  if (frac === 0) return `${sign}$${whole}M`;
+  if (frac % 10 === 0) return `${sign}$${whole}.${frac / 10}M`;
+  return `${sign}$${whole}.${String(frac).padStart(2, "0")}M`;
+}
+
+function formatExactDollars(usd) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(usd);
 }

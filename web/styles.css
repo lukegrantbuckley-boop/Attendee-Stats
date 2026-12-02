@@ -106,8 +106,7 @@ button, input { font: inherit; color: inherit; }
   color: #fff;
 }
 
-body[data-sport="basketball"] [data-nav="analysis"],
-body[data-sport="basketball"] [data-nav="valuations"] {
+body[data-sport="basketball"] [data-nav="analysis"] {
   display: none;
 }
 
@@ -1000,6 +999,70 @@ a.val-row:hover { background: var(--paper-deep); }
 .val-board[data-sort="valuation"] .val-nil strong { color: var(--ink-soft); }
 .val-board[data-sort="nil"] .val-valuation strong { color: var(--ink-soft); }
 
+.val-toolbar.val-mbb-toolbar .chips:last-of-type {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.val-board.val-mbb .val-head span:nth-child(6) { text-align: right; }
+
+.val-board.val-mbb .val-head,
+.val-board.val-mbb .val-row {
+  grid-template-columns: 4.2rem 46px minmax(0, 1fr) minmax(7.4rem, 9.4rem) minmax(7.6rem, 9rem) minmax(8.8rem, 10.4rem);
+  width: 100%;
+}
+
+.val-board.val-mbb .val-money {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.val-board.val-mbb .val-nil { align-items: flex-end; }
+
+.val-board.val-mbb .val-money strong { white-space: nowrap; }
+
+.val-board.val-mbb .val-revenue strong {
+  font-size: 1.02rem;
+  letter-spacing: 0;
+}
+
+.val-board.val-mbb .val-missing {
+  display: block;
+  max-width: 9.2rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.val-mbb .val-meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.val-mbb .val-meta:empty { display: none; }
+
+.val-board.val-mbb[data-sort="valuation"] .val-revenue strong,
+.val-board.val-mbb[data-sort="nil"] .val-revenue strong,
+.val-board.val-mbb[data-sort="revenue"] .val-valuation strong,
+.val-board.val-mbb[data-sort="revenue"] .val-nil strong { color: var(--ink-soft); }
+
+.val-board.val-mbb[data-sort="revenue"] .val-missing { color: var(--ink-soft); }
+
 .val-footnote {
   margin: 16px 0 0;
   max-width: 78ch;
@@ -1143,6 +1206,34 @@ a.val-row:hover { background: var(--paper-deep); }
   }
   .val-valuation { grid-row: 2; }
   .val-nil { grid-row: 3; }
+  .val-toolbar.val-mbb-toolbar .chips {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .val-board.val-mbb .val-head,
+  .val-board.val-mbb .val-row {
+    grid-template-columns: 3.2rem 40px minmax(0, 1fr);
+  }
+  .val-board.val-mbb .val-school p,
+  .val-board.val-mbb .val-missing { white-space: nowrap; }
+  .val-board.val-mbb .val-rank { grid-row: 1 / span 4; }
+  .val-board.val-mbb .val-row .mark { grid-row: 1 / span 4; }
+  .val-board.val-mbb .val-valuation,
+  .val-board.val-mbb .val-revenue,
+  .val-board.val-mbb .val-nil {
+    grid-column: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    text-align: left;
+    column-gap: 6px;
+  }
+  .val-board.val-mbb .val-valuation { grid-row: 2; }
+  .val-board.val-mbb .val-revenue { grid-row: 3; }
+  .val-board.val-mbb .val-nil { grid-row: 4; }
+  .val-board.val-mbb .val-missing { text-align: left; max-width: none; }
   .val-k {
     display: inline;
     margin-right: 6px;

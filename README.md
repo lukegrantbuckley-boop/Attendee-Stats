@@ -129,6 +129,7 @@ Open <http://127.0.0.1:8742>. The process binds `0.0.0.0` and uses `PORT` from t
 - `/api/season?year=` is still one season, used by the home grid.
 - `/api/school/{slug}?from=2021&to=2025` is that school's home-attendance series. `/api/history?from=2021&to=2025` is the same window for every school, without per-game rows. Years with no `data/live/{year}.json` are listed in `missing_years` and are not given a crowd. Teams are matched by team id, then by school name when an older file uses a different id. Conference is stored on each season, so a realignment does not merge two programs or drop the move.
 - `/api/valuations` reads the committed file `data/valuations/power_2026.json`. `?sort=valuation` (the default) orders by The Athletic rank. `?sort=nil` orders by the NIL estimate. No key is required, and a missing file is an error rather than a filled-in number.
+- `/api/basketball/valuations` reads `data/valuations/basketball_mbb.json` for 93 men's basketball programs (Power, Big East, and Atlantic 10). `?sort=valuation` (the default) orders by the WSJ / Ryan Brewer figure and leaves programs with no published value last. `?sort=nil` orders by the CBS Sports range, or by the RosterIndex modeled budget where that range is blank. `?sort=revenue` orders by EADA FY2024-25 men's basketball revenue. A missing valuation is not filled in.
 
 Regenerate the committed fixture after changing the generator:
 
@@ -168,6 +169,8 @@ Schools whose listed home stadium is an NFL building are kept out of those lists
 The valuations tab lists the 68 Power football programs (SEC, Big Ten, Big 12, ACC, and Notre Dame). Each row is the published rank, the same logo used on the school card, the school and conference, The Athletic valuation, and the NIL estimate. Valuation is the default sort. NIL budget is the other sort, and in that order the year-over-year arrows are left off, since there is no prior NIL ranking. A green arrow is spots moved up from The Athletic's July 2025 ranking, a red arrow is spots moved down, and a dash is no change. Those spots are `rank_change_spots` in the file (the same figure as prior rank minus current rank). Conference chips filter the list. A school row opens that program's existing page when the season cache has the same school name.
 
 The dollars are not computed here. Valuations are The Athletic's July 28, 2026 hypothetical football-program sale prices. Movement is against their July 21, 2025 list. NIL is nil-ncaa.com's estimated football roster cost for 2026-27 (school revenue share to football plus third-party NIL), marked as an estimate, not a school-audited budget. The page links those sources. There is no in-season estimate.
+
+With Basketball selected, the same tab lists 93 men's basketball programs: Power (ACC, Big Ten, Big 12, SEC), the Big East, and the Atlantic 10. Valuation is the WSJ / Ryan Brewer 2024-25 figure where that list includes the program, and the words "No public valuation" where it does not. Those blanks sort last. There is no prior-year rank in the file, so the football movement arrows are not shown. NIL is the CBS Sports 2026-27 roster-cost range from nil-ncaa.com for the 79 programs that have one. Each of those rows is labeled CBS Sports. Atlantic 10 programs have no CBS range, so the row shows the RosterIndex modeled 2026-27 budget, tagged modeled, with RosterIndex named on the row. That modeled figure is not shown for a program that already has a CBS range. Revenue is EADA FY2024-25 men's basketball revenue for all 93. A "rev = exp" mark means that filing's revenue equals its expenses (allocation-style reporting). Tier and conference chips filter the list. A row opens that program's basketball page. The page links CBS Sports via nil-ncaa.com, RosterIndex, the WSJ / Ryan Brewer valuation, and EADA.
 
 ## Deploy on Render (free)
 
@@ -229,7 +232,7 @@ With no `--season`, the command refreshes the current season only, which is the 
 
 A game counts only when it is completed, not neutral-site, Division I versus Division I, and played at the arena ESPN lists on the home team. A rented building (Madison Square Garden, a football stadium, a second city arena) is left out even when ESPN marks the school as the home team. An attendance of 0 is stored as not reported and is left out of averages. It is not an empty arena. Conferences use ESPN's name for that season, so 2026-27 can show a Pac-12 and the Metro label. Power is ACC, Big Ten, Big 12, and SEC. Big East and Atlantic 10 are their own tier. Every other Division I conference is mid-major.
 
-The site reads `data/basketball/{season}.json`. No key is required. The header switches between Football and Basketball. Football pages are unchanged. Basketball has no valuations, NIL, fill percentage, or arena capacity.
+The site reads `data/basketball/{season}.json`. No key is required. The header switches between Football and Basketball. Football attendance pages are unchanged. Basketball attendance has no fill percentage or arena capacity. Basketball valuations are the separate committed file described with the valuations tab, not a figure derived from attendance.
 
 ## CFBD double-check (backup only)
 

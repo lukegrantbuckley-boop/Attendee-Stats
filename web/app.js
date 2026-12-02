@@ -1,6 +1,7 @@
 /* NCAA Attendance Tracker UI. Attendance comes from /api/season and /api/school.
    Business headlines load separately from /api/school/{slug}/business-news.
-   Power valuations load from /api/valuations.
+   Power football valuations load from /api/valuations.
+   Men's basketball valuations load from /api/basketball/valuations.
    Football revenue loads from /api/revenue/{slug} when a school page opens. */
 
 const view = document.querySelector("#view");
@@ -145,8 +146,9 @@ function applyChrome() {
 
 function render() {
   const route = currentRoute();
-  if (route.name === "basketball" || route.name === "basketball-school") {
-    renderBasketballRoute(route);
+  if (route.name === "basketball" || route.name === "basketball-school" || route.name === "basketball-valuations") {
+    if (route.name === "basketball-valuations") renderBasketballValuations();
+    else renderBasketballRoute(route);
     return;
   }
   applySportChrome("football");
@@ -190,6 +192,7 @@ function render() {
 function currentRoute() {
   const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
   const path = hash.split("?")[0].replace(/\/+$/, "") || "/";
+  if (path === "/basketball/valuations") return { name: "basketball-valuations" };
   if (path === "/basketball") return { name: "basketball", season: null };
   let basketball = path.match(/^\/basketball\/(\d{4})$/);
   if (basketball) return { name: "basketball", season: Number(basketball[1]) };
