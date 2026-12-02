@@ -10,6 +10,14 @@ from fastapi.staticfiles import StaticFiles
 
 from attendee_tracker.assemble import assemble
 from attendee_tracker.attendance_growth import rank_attendance_growth
+from attendee_tracker.basketball import (
+    assemble_school as assemble_basketball_school,
+    assemble_season as assemble_basketball_season,
+    current_basketball_season,
+    list_seasons as list_basketball_seasons,
+    load_cache as load_basketball_cache,
+    valid_slug as valid_basketball_slug,
+)
 from attendee_tracker.business_news import load_business_news, safe_slug
 from attendee_tracker.config import load_dotenv, season_year
 from attendee_tracker.history import HistoryWindowError, assemble_history, find_school, validate_window
@@ -175,6 +183,83 @@ def valuations(sort: str = Query("valuation")):
             {"error": exc.code, "message": exc.message},
             status_code=exc.status,
         )
+
+
+@app.get("/api/basketball")
+def basketball_index():
+    """Which basketball seasons are cached. No attendance is invented."""
+    return list_basketball_seasons()
+
+
+@app.get("/api/basketball/season")
+def basketball_season(year: int | None = None):
+    """Division I men's basketball home attendance for one ESPN season."""
+    selected = year or current_basketball_season()
+    if selected < 2000 or selected > 2100:
+        return JSONResponse(
+            {"error": "bad_year", "message": "Season year must be between 2000 and 2100."},
+            status_code=400,
+        )
+    try:
+        cache = load_basketball_cache(selected)
+    except ValueError as exc:
+        return JSONResponse({"error": "bad_cache", "message": str(exc)}, status_code=500)
+    if cache is None:
+        return JSONResponse(
+            {
+                "error": "no_cache",
+                "message": (
+                    f"No ESPN basketball cache for {selected}. "
+                    "Run python -m attendee_tracker.basketball_refresh. "
+                    "Attendance is not fabricated."
+                ),
+            },
+            status_code=404,
+        )
+    return assemble_basketball_season(cache)
+
+
+@app.get("/api/basketball/school/{slug}")
+def basketball_school(slug: str, year: int | None = None):
+    """One program's own-arena home games for a basketball season."""
+    if not valid_basketball_slug(slug):
+        return JSONResponse(
+            {"error": "unknown_school", "message": "That school is not in the basketball cache."},
+            status_code=404,
+        )
+    selected = year or current_basketball_season()
+    if selected < 2000 or selected > 2100:
+        return JSONResponse(
+            {"error": "bad_year", "message": "Season year must be between 2000 and 2100."},
+            status_code=400,
+        )
+    try:
+        cache = load_basketball_cache(selected)
+    except ValueError as exc:
+        return JSONResponse({"error": "bad_cache", "message": str(exc)}, status_code=500)
+    if cache is None:
+        return JSONResponse(
+            {
+                "error": "no_cache",
+                "message": (
+                    f"No ESPN basketball cache for {selected}. Attendance is not fabricated."
+                ),
+            },
+            status_code=404,
+        )
+    payload = assemble_basketball_school(cache, slug)
+    if payload is None:
+        return JSONResponse(
+            {
+                "error": "unknown_school",
+                "message": (
+                    f"No cached basketball school matches {slug} for {selected}. "
+                    "Attendance was not fabricated."
+                ),
+            },
+            status_code=404,
+        )
+    return payload
 
 
 @app.get("/api/revenue/{slug}")
