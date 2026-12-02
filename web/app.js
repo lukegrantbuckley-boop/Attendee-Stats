@@ -1,4 +1,4 @@
-/* CFB Engagement Tracker UI. Attendance comes from /api/season and /api/school.
+/* NCAA Attendance Tracker UI. Attendance comes from /api/season and /api/school.
    Business headlines load separately from /api/school/{slug}/business-news.
    Power valuations load from /api/valuations.
    Football revenue loads from /api/revenue/{slug} when a school page opens. */
@@ -8,6 +8,7 @@ const banner = document.querySelector("#banner");
 const seasonLabel = document.querySelector("#season-label");
 
 let payload = null;
+let footballError = null;
 let schoolsBySlug = {};
 let charts = [];
 let historyToken = 0;
@@ -83,16 +84,15 @@ async function boot() {
     const response = await fetch("/api/season");
     const body = await response.json();
     if (!response.ok || body.error) {
-      renderError(body.message || "The season could not be loaded.");
-      return;
+      footballError = body.message || "The season could not be loaded.";
+    } else {
+      payload = body;
+      schoolsBySlug = Object.fromEntries(payload.schools.map((school) => [school.slug, school]));
     }
-    payload = body;
-    schoolsBySlug = Object.fromEntries(payload.schools.map((school) => [school.slug, school]));
-    applyChrome();
-    render();
   } catch (_error) {
-    renderError("The season could not be loaded. If you are serving the site, check that it is still running.");
+    footballError = "The season could not be loaded. If you are serving the site, check that it is still running.";
   }
+  render();
 }
 
 function pollLabel(meta) {
@@ -130,7 +130,7 @@ function applyChrome() {
   const poll = pollLabel(meta);
   const source = meta.synthetic ? "Sample data" : "College Football Data";
   seasonLabel.textContent = `${meta.season} season · ${poll} · ${source}`;
-  document.title = `CFB Engagement Tracker · ${meta.season}`;
+  document.title = `NCAA Attendance Tracker · ${meta.season}`;
   if (meta.banner) {
     banner.hidden = false;
     fill(banner,
@@ -144,9 +144,18 @@ function applyChrome() {
 }
 
 function render() {
-  if (!payload) return;
-  destroyCharts();
   const route = currentRoute();
+  if (route.name === "basketball" || route.name === "basketball-school") {
+    renderBasketballRoute(route);
+    return;
+  }
+  applySportChrome("football");
+  if (!payload) {
+    if (footballError) renderError(footballError);
+    return;
+  }
+  applyChrome();
+  destroyCharts();
   setNav(route.name === "school" ? "home" : route.name);
   const page = route.name === "school" ? `school:${route.slug}` : route.name;
   const pageChanged = lastPage && page !== lastPage;
@@ -180,9 +189,19 @@ function render() {
 
 function currentRoute() {
   const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
-  if (hash === "/analysis") return { name: "analysis" };
-  if (hash === "/valuations") return { name: "valuations" };
-  const match = hash.match(/^\/schools\/([^/]+)/);
+  const path = hash.split("?")[0].replace(/\/+$/, "") || "/";
+  if (path === "/basketball") return { name: "basketball", season: null };
+  let basketball = path.match(/^\/basketball\/(\d{4})$/);
+  if (basketball) return { name: "basketball", season: Number(basketball[1]) };
+  basketball = path.match(/^\/basketball\/schools\/([^/]+)\/(\d{4})$/);
+  if (basketball) {
+    return { name: "basketball-school", slug: basketball[1], season: Number(basketball[2]) };
+  }
+  basketball = path.match(/^\/basketball\/schools\/([^/]+)$/);
+  if (basketball) return { name: "basketball-school", slug: basketball[1], season: null };
+  if (path === "/analysis") return { name: "analysis" };
+  if (path === "/valuations") return { name: "valuations" };
+  const match = path.match(/^\/schools\/([^/]+)/);
   if (match) {
     const rest = hash.slice(match[0].length).replace(/\/+$/, "");
     const pageView = rest === "/revenue" ? "revenue" : "attendance";

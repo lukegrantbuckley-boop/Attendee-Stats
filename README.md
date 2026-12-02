@@ -1,4 +1,6 @@
-# CFB Engagement Tracker
+# NCAA Attendance Tracker
+
+Home attendance for FBS college football and Division I men's basketball.
 
 College football home attendance for every FBS program, grouped by conference. Phase 1 covers Power 4 and Group of 5 schools: logos, stadium capacity, season record, the CFP rankings once the selection committee has released them (the AP Top 25 stays in the cache and is shown only before that release), a home-attendance chart by opponent, and a computed look at how record lines up with the crowd. Ticket prices are not in this version.
 
@@ -18,6 +20,7 @@ If a requested season has no `data/live/{year}.json`, the site falls back to the
 | --- | --- | --- |
 | `python -m attendee_tracker.ingest` | Your machine, or a daily cron | Calls CFBD, writes a JSON cache under `data/` |
 | `python -m attendee_tracker.refresh_current` | Your machine, or the current-season cron | Re-pulls the current season from CFBD, fills null attendance from ESPN summaries, then updates the CFP rankings |
+| `python -m attendee_tracker.basketball_refresh` | Your machine, or a weekly cron | Re-pulls the current men's basketball season from the ESPN scoreboard into `data/basketball/` |
 | `attendee_tracker` (FastAPI) | Local Python process, or the free Render web service | Reads that cache, builds conference lists, charts data, and the analysis |
 | `web/` | Browser | HTML, CSS, and JavaScript. Chart.js draws the graphs. No frontend build step |
 
@@ -175,6 +178,8 @@ The dollars are not computed here. Valuations are The Athletic's July 28, 2026 h
 3. Render reads `render.yaml`. Confirm the service and choose **Apply** (deploy).
 4. When the deploy finishes, open the public `onrender.com` URL Render shows for `attendee-stats`.
 
+The live site is [https://attendee-stats.onrender.com](https://attendee-stats.onrender.com). Render assigns that hostname from the service name when the service is created. Nothing in this repo can change it. `name: attendee-stats` in [`render.yaml`](render.yaml) stays as it is so a Blueprint sync keeps updating that service. Render's docs do not provide a way to move an existing `onrender.com` hostname, and their open feature request to change a subdomain after creation is still open. A new Web Service named `ncaa-attendance-tracker`, pointed at this repo, is what would serve [https://ncaa-attendance-tracker.onrender.com](https://ncaa-attendance-tracker.onrender.com). The current URL keeps working until that original service is suspended or deleted. Render does not redirect the old hostname.
+
 The Blueprint sets:
 
 | Setting | Value |
@@ -209,6 +214,22 @@ pytest
 - Ticket prices are out of scope for Phase 1. There is no placeholder price data.
 - Business headlines are links out to public feeds. ESPN team news, On3 school pages, and Knight-Newhouse finance numbers are not pulled yet.
 - Attendance growth uses seasons that have been ingested. A program with fewer than five reported home averages in the last 10 seasons is left off both growth lists. 2020 is omitted as the COVID season from those averages and from the growth rate. Social follower history is not part of this app.
+- Basketball attendance is ESPN's reported figure for own-arena Division I home games. Exhibitions against non-Division I opponents are excluded, and so are games at a building other than the arena ESPN lists for that team. Arena capacity is not on the scoreboard, so basketball has no fill percentage. The cache has 2025-26 and 2026-27 only.
+
+## Men's basketball
+
+Division I men's basketball home attendance is a separate cache from football. The source is ESPN's scoreboard (`groups=50`), not the College Football Data API. Seasons are the year the season ends: `2027` is 2026-27 (this season) and `2026` is 2025-26 (last season).
+
+```bash
+python -m attendee_tracker.basketball_refresh
+python -m attendee_tracker.basketball_refresh --season 2026 --season 2027 --force
+```
+
+With no `--season`, the command refreshes the current season only, which is the weekly update. It re-reads every day from late October through today, or through April 20 for a finished season. A run inside 18 hours is skipped unless you pass `--force`. A failed pull leaves the previous file in place.
+
+A game counts only when it is completed, not neutral-site, Division I versus Division I, and played at the arena ESPN lists on the home team. A rented building (Madison Square Garden, a football stadium, a second city arena) is left out even when ESPN marks the school as the home team. An attendance of 0 is stored as not reported and is left out of averages. It is not an empty arena. Conferences use ESPN's name for that season, so 2026-27 can show a Pac-12 and the Metro label. Power is ACC, Big Ten, Big 12, and SEC. Big East and Atlantic 10 are their own tier. Every other Division I conference is mid-major.
+
+The site reads `data/basketball/{season}.json`. No key is required. The header switches between Football and Basketball. Football pages are unchanged. Basketball has no valuations, NIL, fill percentage, or arena capacity.
 
 ## CFBD double-check (backup only)
 

@@ -77,6 +77,40 @@ button, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
+.sport-switch {
+  align-self: center;
+  display: flex;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.sport-switch a {
+  padding: 7px 10px;
+  color: var(--on-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.sport-switch a + a { border-left: 1px solid rgba(255, 255, 255, 0.28); }
+
+.sport-switch a:hover { color: #fff; }
+
+.sport-switch a[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+body[data-sport="basketball"] [data-nav="analysis"],
+body[data-sport="basketball"] [data-nav="valuations"] {
+  display: none;
+}
+
 .header-season {
   margin: 0;
   padding: 6px 24px;
@@ -146,6 +180,17 @@ button, input { font: inherit; color: inherit; }
   border-top: 2px solid var(--ink);
 }
 
+.footer-name {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .kicker {
   margin: 0 0 8px;
   color: var(--accent-ink);
@@ -208,12 +253,14 @@ button, input { font: inherit; color: inherit; }
 .segment button {
   border: 0;
   background: transparent;
+  flex: 0 0 auto;
   min-height: 38px;
   padding: 0 14px;
   cursor: pointer;
   color: var(--ink);
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .segment button + button { border-left: 1px solid var(--line); }
@@ -275,6 +322,7 @@ button, input { font: inherit; color: inherit; }
 
 .conference > h3 {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   align-items: baseline;
@@ -1051,13 +1099,14 @@ a.val-row:hover { background: var(--paper-deep); }
 .rev-table td { white-space: nowrap; }
 
 @media (max-width: 720px) {
-  :root { --header-h: 88px; }
-  .site-header { flex-wrap: wrap; padding: 0 16px; }
-  .wordmark { padding-top: 12px; font-size: 1.3rem; }
+  :root { --header-h: 108px; }
+  .site-header { flex-wrap: wrap; align-items: center; padding: 0 16px; }
+  .wordmark { flex: 1 0 100%; padding-top: 10px; font-size: 1.3rem; }
+  .sport-switch { margin: 0; }
   .header-nav {
-    flex-basis: 100%;
-    margin-left: 0;
-    gap: 20px;
+    flex: 1 1 auto;
+    margin-left: 10px;
+    gap: 16px;
     min-height: 44px;
   }
   .header-season { padding: 6px 16px; }
@@ -1072,6 +1121,10 @@ a.val-row:hover { background: var(--paper-deep); }
   .rev-stats { grid-template-columns: 1fr; }
   .range-bar .segment { width: 100%; }
   .range-bar .segment button { flex: 1 1 auto; }
+  .toolbar .segment {
+    max-width: 100%;
+    overflow-x: auto;
+  }
   .loyalty-grid { grid-template-columns: 1fr; }
   .val-head { display: none; }
   .val-row {
