@@ -1,3 +1,3 @@
-"""CFB Engagement Tracker: FBS home attendance by conference, record, and AP rank."""
+"""NCAA Attendance Tracker: FBS football and Division I men's basketball home attendance."""
 
 __version__ = "1.0.0"

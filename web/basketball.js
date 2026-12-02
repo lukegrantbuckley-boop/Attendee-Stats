@@ -1,7 +1,7 @@
 /* Men's Division I basketball home attendance.
    The football pages stay in app.js. This file only renders #/basketball. */
 
-const FOOTBALL_WORDMARK = "CFB Engagement Tracker";
+const SITE_NAME = "NCAA Attendance Tracker";
 const footballFooter = document.getElementById("footer-logo").textContent;
 
 const basketballPayloads = new Map();
@@ -38,7 +38,7 @@ function applySportChrome(sport, seasonYear) {
   });
   if (sport === "basketball") {
     const href = seasonYear ? `#/basketball/${seasonYear}` : "#/basketball";
-    wordmark.textContent = "Attendee Tracker";
+    wordmark.textContent = SITE_NAME;
     wordmark.setAttribute("href", href);
     if (schoolsLink) schoolsLink.setAttribute("href", href);
     footer.textContent = "Men's basketball logos are the URLs ESPN publishes on each team. Showing them here does not grant rights to the marks.";
@@ -46,7 +46,7 @@ function applySportChrome(sport, seasonYear) {
     banner.replaceChildren();
     return;
   }
-  wordmark.textContent = FOOTBALL_WORDMARK;
+  wordmark.textContent = SITE_NAME;
   wordmark.setAttribute("href", "#/");
   if (schoolsLink) schoolsLink.setAttribute("href", "#/");
   footer.textContent = footballFooter;
@@ -132,7 +132,7 @@ function paintBasketballHome(payload) {
     })
     .filter((section) => section.schools.length);
 
-  document.title = `Men's basketball · ${meta.label}`;
+  document.title = `NCAA Attendance Tracker · Men's basketball · ${meta.label}`;
   seasonLabel.textContent = basketballChromeLine(meta, payload.attendance);
 
   const tierSeen = new Set();
@@ -322,7 +322,7 @@ async function loadBasketballSchool(route, token) {
 function paintBasketballSchool(detail, seasonYear) {
   const school = detail.school;
   const meta = detail.meta;
-  document.title = `${school.school} basketball · ${meta.label}`;
+  document.title = `NCAA Attendance Tracker · ${school.school} basketball · ${meta.label}`;
   seasonLabel.textContent = basketballChromeLine(meta, null);
   const games = school.home_games || [];
   const gaps = games.filter((game) => game.attendance_status !== "reported");

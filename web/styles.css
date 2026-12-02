@@ -180,6 +180,17 @@ body[data-sport="basketball"] [data-nav="valuations"] {
   border-top: 2px solid var(--ink);
 }
 
+.footer-name {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .kicker {
   margin: 0 0 8px;
   color: var(--accent-ink);
@@ -1088,7 +1099,7 @@ a.val-row:hover { background: var(--paper-deep); }
 .rev-table td { white-space: nowrap; }
 
 @media (max-width: 720px) {
-  :root { --header-h: 92px; }
+  :root { --header-h: 108px; }
   .site-header { flex-wrap: wrap; align-items: center; padding: 0 16px; }
   .wordmark { flex: 1 0 100%; padding-top: 10px; font-size: 1.3rem; }
   .sport-switch { margin: 0; }

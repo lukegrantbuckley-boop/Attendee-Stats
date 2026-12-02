@@ -1,4 +1,4 @@
-/* CFB Engagement Tracker UI. Attendance comes from /api/season and /api/school.
+/* NCAA Attendance Tracker UI. Attendance comes from /api/season and /api/school.
    Business headlines load separately from /api/school/{slug}/business-news.
    Power valuations load from /api/valuations.
    Football revenue loads from /api/revenue/{slug} when a school page opens. */
@@ -130,7 +130,7 @@ function applyChrome() {
   const poll = pollLabel(meta);
   const source = meta.synthetic ? "Sample data" : "College Football Data";
   seasonLabel.textContent = `${meta.season} season · ${poll} · ${source}`;
-  document.title = `CFB Engagement Tracker · ${meta.season}`;
+  document.title = `NCAA Attendance Tracker · ${meta.season}`;
   if (meta.banner) {
     banner.hidden = false;
     fill(banner,

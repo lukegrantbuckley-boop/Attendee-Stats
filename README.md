@@ -1,4 +1,6 @@
-# CFB Engagement Tracker
+# NCAA Attendance Tracker
+
+Home attendance for FBS college football and Division I men's basketball.
 
 College football home attendance for every FBS program, grouped by conference. Phase 1 covers Power 4 and Group of 5 schools: logos, stadium capacity, season record, the CFP rankings once the selection committee has released them (the AP Top 25 stays in the cache and is shown only before that release), a home-attendance chart by opponent, and a computed look at how record lines up with the crowd. Ticket prices are not in this version.
 
@@ -175,6 +177,8 @@ The dollars are not computed here. Valuations are The Athletic's July 28, 2026 h
 2. Connect GitHub if Render asks, then select **lukegrantbuckley-boop/Attendee-Stats**.
 3. Render reads `render.yaml`. Confirm the service and choose **Apply** (deploy).
 4. When the deploy finishes, open the public `onrender.com` URL Render shows for `attendee-stats`.
+
+The live site is [https://attendee-stats.onrender.com](https://attendee-stats.onrender.com). Render assigns that hostname from the service name when the service is created. Nothing in this repo can change it. `name: attendee-stats` in [`render.yaml`](render.yaml) stays as it is so a Blueprint sync keeps updating that service. Render's docs do not provide a way to move an existing `onrender.com` hostname, and their open feature request to change a subdomain after creation is still open. A new Web Service named `ncaa-attendance-tracker`, pointed at this repo, is what would serve [https://ncaa-attendance-tracker.onrender.com](https://ncaa-attendance-tracker.onrender.com). The current URL keeps working until that original service is suspended or deleted. Render does not redirect the old hostname.
 
 The Blueprint sets:
 
