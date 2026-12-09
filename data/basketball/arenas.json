@@ -1,0 +1,7127 @@
+{
+  "verified": "2026-12-09",
+  "list_source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+  "teams": {
+    "103": {
+      "school": "Boston College",
+      "records": [
+        {
+          "arena": "Conte Forum",
+          "city": "Chestnut Hill",
+          "state": "MA",
+          "capacity": 8606,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Conte Forum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "25": {
+      "school": "California",
+      "records": [
+        {
+          "arena": "Haas Pavilion",
+          "city": "Berkeley",
+          "state": "CA",
+          "capacity": 11858,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Haas Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "228": {
+      "school": "Clemson",
+      "records": [
+        {
+          "arena": "Littlejohn Coliseum",
+          "city": "Clemson",
+          "state": "SC",
+          "capacity": 9000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Littlejohn Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "150": {
+      "school": "Duke",
+      "records": [
+        {
+          "arena": "Cameron Indoor Stadium",
+          "city": "Durham",
+          "state": "NC",
+          "capacity": 9314,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cameron Indoor Stadium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "52": {
+      "school": "Florida State",
+      "records": [
+        {
+          "arena": "Donald L. Tucker Civic Center",
+          "city": "Tallahassee",
+          "state": "FL",
+          "capacity": 12100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Donald L. Tucker Center",
+            "Donald L. Tucker Civic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "59": {
+      "school": "Georgia Tech",
+      "records": [
+        {
+          "arena": "Hank McCamish Pavilion",
+          "city": "Atlanta",
+          "state": "GA",
+          "capacity": 8600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McCamish Pavilion",
+            "Hank McCamish Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "97": {
+      "school": "Louisville",
+      "records": [
+        {
+          "arena": "KFC Yum! Center",
+          "city": "Louisville",
+          "state": "KY",
+          "capacity": 22090,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "KFC Yum! Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2390": {
+      "school": "Miami",
+      "records": [
+        {
+          "arena": "Watsco Center",
+          "city": "Coral Gables",
+          "state": "FL",
+          "capacity": 7972,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Watsco Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "152": {
+      "school": "NC State",
+      "records": [
+        {
+          "arena": "Lenovo Center",
+          "city": "Raleigh",
+          "state": "NC",
+          "capacity": 19500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lenovo Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "153": {
+      "school": "North Carolina",
+      "records": [
+        {
+          "arena": "Dean Smith Center",
+          "city": "Chapel Hill",
+          "state": "NC",
+          "capacity": 21750,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dean E. Smith Center",
+            "Dean Smith Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "87": {
+      "school": "Notre Dame",
+      "records": [
+        {
+          "arena": "Purcell Pavilion at Edmund P. Joyce Center",
+          "city": "Notre Dame",
+          "state": "IN",
+          "capacity": 9149,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Purcell Pavilion",
+            "Purcell Pavilion at Edmund P. Joyce Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "221": {
+      "school": "Pittsburgh",
+      "records": [
+        {
+          "arena": "Petersen Events Center",
+          "city": "Pittsburgh",
+          "state": "PA",
+          "capacity": 12508,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Petersen Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2567": {
+      "school": "SMU",
+      "records": [
+        {
+          "arena": "Moody Coliseum",
+          "city": "University Park",
+          "state": "TX",
+          "capacity": 7000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Moody Coliseum (Dallas)",
+            "Moody Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "24": {
+      "school": "Stanford",
+      "records": [
+        {
+          "arena": "Maples Pavilion",
+          "city": "Stanford",
+          "state": "CA",
+          "capacity": 7233,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Maples Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "183": {
+      "school": "Syracuse",
+      "records": [
+        {
+          "arena": "JMA Wireless Dome",
+          "city": "Syracuse",
+          "state": "NY",
+          "capacity": 35446,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "JMA Wireless Dome"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "258": {
+      "school": "Virginia",
+      "records": [
+        {
+          "arena": "John Paul Jones Arena",
+          "city": "Charlottesville",
+          "state": "VA",
+          "capacity": 14593,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "John Paul Jones Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "259": {
+      "school": "Virginia Tech",
+      "records": [
+        {
+          "arena": "Cassell Coliseum",
+          "city": "Blacksburg",
+          "state": "VA",
+          "capacity": 10052,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cassell Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "154": {
+      "school": "Wake Forest",
+      "records": [
+        {
+          "arena": "LJVM Coliseum",
+          "city": "Winston-Salem",
+          "state": "NC",
+          "capacity": 14407,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "LJVM Coliseum",
+            "Lawrence Joel Veterans Memorial Coliseum"
+          ],
+          "note": "Short name of the Lawrence Joel Veterans Memorial Coliseum. Wikipedia list capacity 14,407.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "356": {
+      "school": "Illinois",
+      "records": [
+        {
+          "arena": "State Farm Center",
+          "city": "Champaign",
+          "state": "IL",
+          "capacity": 15544,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "State Farm Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "84": {
+      "school": "Indiana",
+      "records": [
+        {
+          "arena": "Simon Skjodt Assembly Hall",
+          "city": "Bloomington",
+          "state": "IN",
+          "capacity": 17472,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Simon Skjodt Assembly Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2294": {
+      "school": "Iowa",
+      "records": [
+        {
+          "arena": "Carver-Hawkeye Arena",
+          "city": "Iowa City",
+          "state": "IA",
+          "capacity": 15500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Carver-Hawkeye Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "120": {
+      "school": "Maryland",
+      "records": [
+        {
+          "arena": "Xfinity Center",
+          "city": "College Park",
+          "state": "MD",
+          "capacity": 17300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "XFINITY Center",
+            "Xfinity Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "130": {
+      "school": "Michigan",
+      "records": [
+        {
+          "arena": "Crisler Center",
+          "city": "Ann Arbor",
+          "state": "MI",
+          "capacity": 12707,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Crisler Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "127": {
+      "school": "Michigan State",
+      "records": [
+        {
+          "arena": "Breslin Student Events Center",
+          "city": "East Lansing",
+          "state": "MI",
+          "capacity": 14797,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Breslin Center",
+            "Breslin Student Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "135": {
+      "school": "Minnesota",
+      "records": [
+        {
+          "arena": "The Barn",
+          "city": "Minneapolis",
+          "state": "MN",
+          "capacity": 14625,
+          "source": "https://en.wikipedia.org/wiki/The_Barn_(arena)",
+          "venues": [
+            "The Barn by Blue Cross and Blue Shield of Minnesota",
+            "Williams Arena",
+            "The Barn"
+          ],
+          "note": "Naming-rights name of Williams Arena. Article lists 14,625 since 1997.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "158": {
+      "school": "Nebraska",
+      "records": [
+        {
+          "arena": "Pinnacle Bank Arena",
+          "city": "Lincoln",
+          "state": "NE",
+          "capacity": 15147,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pinnacle Bank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "77": {
+      "school": "Northwestern",
+      "records": [
+        {
+          "arena": "Welsh-Ryan Arena",
+          "city": "Evanston",
+          "state": "IL",
+          "capacity": 7039,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Welsh-Ryan Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "194": {
+      "school": "Ohio State",
+      "records": [
+        {
+          "arena": "Schottenstein Center",
+          "city": "Columbus",
+          "state": "OH",
+          "capacity": 18809,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Schottenstein Center",
+            "Value City Arena"
+          ],
+          "note": "Same building as Value City Arena. List capacity 18,809 is the men's configuration. The arena article infobox also lists 19,500.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2483": {
+      "school": "Oregon",
+      "records": [
+        {
+          "arena": "Matthew Knight Arena",
+          "city": "Eugene",
+          "state": "OR",
+          "capacity": 12369,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Matthew Knight Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "213": {
+      "school": "Penn State",
+      "records": [
+        {
+          "arena": "Bryce Jordan Center",
+          "city": "University Park",
+          "state": "PA",
+          "capacity": 15261,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bryce Jordan Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2509": {
+      "school": "Purdue",
+      "records": [
+        {
+          "arena": "Mackey Arena",
+          "city": "West Lafayette",
+          "state": "IN",
+          "capacity": 14848,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mackey Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "164": {
+      "school": "Rutgers",
+      "records": [
+        {
+          "arena": "Jersey Mike's Arena",
+          "city": "Piscataway",
+          "state": "NJ",
+          "capacity": 8000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jersey Mike\u2019s Arena",
+            "Jersey Mike's Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "26": {
+      "school": "UCLA",
+      "records": [
+        {
+          "arena": "Pauley Pavilion",
+          "city": "Los Angeles",
+          "state": "CA",
+          "capacity": 13800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pauley Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "30": {
+      "school": "USC",
+      "records": [
+        {
+          "arena": "Galen Center",
+          "city": "Los Angeles",
+          "state": "CA",
+          "capacity": 10258,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Galen Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "264": {
+      "school": "Washington",
+      "records": [
+        {
+          "arena": "Alaska Airlines Arena at Hec Edmundson Pavilion",
+          "city": "Seattle",
+          "state": "WA",
+          "capacity": 10000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Alaska Airlines Arena",
+            "Alaska Airlines Arena at Hec Edmundson Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "275": {
+      "school": "Wisconsin",
+      "records": [
+        {
+          "arena": "Kohl Center",
+          "city": "Madison",
+          "state": "WI",
+          "capacity": 17249,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kohl Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "12": {
+      "school": "Arizona",
+      "records": [
+        {
+          "arena": "McKale Center",
+          "city": "Tucson",
+          "state": "AZ",
+          "capacity": 14688,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McKale Center at ALKEME Arena",
+            "McKale Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "9": {
+      "school": "Arizona State",
+      "records": [
+        {
+          "arena": "Desert Financial Arena",
+          "city": "Tempe",
+          "state": "AZ",
+          "capacity": 14198,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Desert Financial Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "239": {
+      "school": "Baylor",
+      "records": [
+        {
+          "arena": "Foster Pavilion",
+          "city": "Waco",
+          "state": "TX",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Foster Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "252": {
+      "school": "BYU",
+      "records": [
+        {
+          "arena": "Marriott Center",
+          "city": "Provo",
+          "state": "UT",
+          "capacity": 19000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Marriott Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2132": {
+      "school": "Cincinnati",
+      "records": [
+        {
+          "arena": "Fifth Third Arena",
+          "city": "Cincinnati",
+          "state": "OH",
+          "capacity": 12012,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Fifth Third Arena (OH)",
+            "Fifth Third Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "38": {
+      "school": "Colorado",
+      "records": [
+        {
+          "arena": "CU Events Center",
+          "city": "Boulder",
+          "state": "CO",
+          "capacity": 11064,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "CU Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "248": {
+      "school": "Houston",
+      "records": [
+        {
+          "arena": "Fertitta Center",
+          "city": "Houston",
+          "state": "TX",
+          "capacity": 7100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Fertitta Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "66": {
+      "school": "Iowa State",
+      "records": [
+        {
+          "arena": "Hilton Coliseum",
+          "city": "Ames",
+          "state": "IA",
+          "capacity": 14267,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hilton Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2305": {
+      "school": "Kansas",
+      "records": [
+        {
+          "arena": "Allen Fieldhouse",
+          "city": "Lawrence",
+          "state": "KS",
+          "capacity": 15300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Allen Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2306": {
+      "school": "Kansas State",
+      "records": [
+        {
+          "arena": "Bramlage Coliseum",
+          "city": "Manhattan",
+          "state": "KS",
+          "capacity": 11000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bramlage Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "197": {
+      "school": "Oklahoma State",
+      "records": [
+        {
+          "arena": "Gallagher-Iba Arena",
+          "city": "Stillwater",
+          "state": "OK",
+          "capacity": 13611,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gallagher-Iba Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2628": {
+      "school": "TCU",
+      "records": [
+        {
+          "arena": "Schollmaier Arena",
+          "city": "Fort Worth",
+          "state": "TX",
+          "capacity": 8500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Schollmaier Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2641": {
+      "school": "Texas Tech",
+      "records": [
+        {
+          "arena": "United Supermarkets Arena",
+          "city": "Lubbock",
+          "state": "TX",
+          "capacity": 15300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "United Supermarkets Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2116": {
+      "school": "UCF",
+      "records": [
+        {
+          "arena": "Addition Financial Arena",
+          "city": "Orlando",
+          "state": "FL",
+          "capacity": 9432,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Addition Financial Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "254": {
+      "school": "Utah",
+      "records": [
+        {
+          "arena": "Jon M. Huntsman Center",
+          "city": "Salt Lake City",
+          "state": "UT",
+          "capacity": 15000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jon M. Huntsman Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "277": {
+      "school": "West Virginia",
+      "records": [
+        {
+          "arena": "Hope Coliseum",
+          "city": "Morgantown",
+          "state": "WV",
+          "capacity": 14000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hope Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "333": {
+      "school": "Alabama",
+      "records": [
+        {
+          "arena": "Coleman Coliseum",
+          "city": "Tuscaloosa",
+          "state": "AL",
+          "capacity": 15383,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Coleman Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "8": {
+      "school": "Arkansas",
+      "records": [
+        {
+          "arena": "Bud Walton Arena",
+          "city": "Fayetteville",
+          "state": "AR",
+          "capacity": 19368,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bud Walton Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2": {
+      "school": "Auburn",
+      "records": [
+        {
+          "arena": "Neville Arena",
+          "city": "Auburn",
+          "state": "AL",
+          "capacity": 9121,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Neville Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "57": {
+      "school": "Florida",
+      "records": [
+        {
+          "arena": "Tower Hill Arena",
+          "city": "Gainesville",
+          "state": "FL",
+          "capacity": null,
+          "source": "https://floridagators.com/sports/2026/11/10/tower-hill-arena",
+          "venues": [
+            "Tower Hill Arena",
+            "Exactech Arena at the Stephen C. O'Connell Center",
+            "Stephen C. O'Connell Center"
+          ],
+          "note": "Official page lists both 10,571 and 10,151. Wikipedia list says 10,500. Capacity left blank.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "61": {
+      "school": "Georgia",
+      "records": [
+        {
+          "arena": "Stegeman Coliseum",
+          "city": "Athens",
+          "state": "GA",
+          "capacity": 10523,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Stegeman Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "96": {
+      "school": "Kentucky",
+      "records": [
+        {
+          "arena": "Rupp Arena",
+          "city": "Lexington",
+          "state": "KY",
+          "capacity": 20545,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Rupp Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "99": {
+      "school": "LSU",
+      "records": [
+        {
+          "arena": "Pete Maravich Assembly Center",
+          "city": "Baton Rouge",
+          "state": "LA",
+          "capacity": 13215,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pete Maravich Assembly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "344": {
+      "school": "Mississippi State",
+      "records": [
+        {
+          "arena": "Humphrey Coliseum",
+          "city": "Mississippi State",
+          "state": "MS",
+          "capacity": 10575,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Humphrey Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "142": {
+      "school": "Missouri",
+      "records": [
+        {
+          "arena": "Mizzou Arena",
+          "city": "Columbia",
+          "state": "MO",
+          "capacity": 15061,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mizzou Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "201": {
+      "school": "Oklahoma",
+      "records": [
+        {
+          "arena": "Lloyd Noble Center",
+          "city": "Norman",
+          "state": "OK",
+          "capacity": 11528,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lloyd Noble Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "145": {
+      "school": "Ole Miss",
+      "records": [
+        {
+          "arena": "The Sandy and John Black Pavilion at Ole Miss",
+          "city": "University",
+          "state": "MS",
+          "capacity": 9500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Sandy and John Black Pavilion at Ole Miss"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2579": {
+      "school": "South Carolina",
+      "records": [
+        {
+          "arena": "Colonial Life Arena",
+          "city": "Columbia",
+          "state": "SC",
+          "capacity": 18000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Colonial Life Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2633": {
+      "school": "Tennessee",
+      "records": [
+        {
+          "arena": "Food City Center",
+          "city": "Knoxville",
+          "state": "TN",
+          "capacity": 21678,
+          "source": "https://utsports.com/documents/download/2023/10/26/133-140_-_23-24_Facilities_-_Finished.pdf",
+          "venues": [
+            "Food City Center",
+            "Thompson-Boling Arena",
+            "Thompson-Boling Arena at Food City Center"
+          ],
+          "note": "Thompson-Boling Arena at Food City Center. UT facilities sheet: 21,678 after the 2007 renovation. Wikipedia list uses the same number.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "251": {
+      "school": "Texas",
+      "records": [
+        {
+          "arena": "Moody Center",
+          "city": "Austin",
+          "state": "TX",
+          "capacity": 10763,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Moody Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "245": {
+      "school": "Texas A&M",
+      "records": [
+        {
+          "arena": "Reed Arena",
+          "city": "College Station",
+          "state": "TX",
+          "capacity": 12989,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reed Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "238": {
+      "school": "Vanderbilt",
+      "records": [
+        {
+          "arena": "Memorial Gymnasium",
+          "city": "Nashville",
+          "state": "TN",
+          "capacity": 14316,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Memorial Gymnasium (TN)",
+            "Memorial Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2086": {
+      "school": "Butler",
+      "records": [
+        {
+          "arena": "Hinkle Fieldhouse",
+          "city": "Indianapolis",
+          "state": "IN",
+          "capacity": 9100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hinkle Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "156": {
+      "school": "Creighton",
+      "records": [
+        {
+          "arena": "CHI Health Center Omaha",
+          "city": "Omaha",
+          "state": "NE",
+          "capacity": 18320,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "CHI Health Center Omaha"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "305": {
+      "school": "DePaul",
+      "records": [
+        {
+          "arena": "Wintrust Arena",
+          "city": "Chicago",
+          "state": "IL",
+          "capacity": 10387,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Wintrust Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "46": {
+      "school": "Georgetown",
+      "records": [
+        {
+          "arena": "Capital One Arena",
+          "city": "Washington",
+          "state": "DC",
+          "capacity": 20308,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Capital One Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "269": {
+      "school": "Marquette",
+      "records": [
+        {
+          "arena": "Fiserv Forum",
+          "city": "Milwaukee",
+          "state": "WI",
+          "capacity": 17385,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Fiserv Forum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2507": {
+      "school": "Providence",
+      "records": [
+        {
+          "arena": "Amica Mutual Pavilion",
+          "city": "Providence",
+          "state": "RI",
+          "capacity": 12400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Amica Mutual Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2550": {
+      "school": "Seton Hall",
+      "records": [
+        {
+          "arena": "Prudential Center",
+          "city": "Newark",
+          "state": "NJ",
+          "capacity": 18711,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Prudential Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2599": {
+      "school": "St. John's",
+      "records": [
+        {
+          "arena": "Carnesecca Arena",
+          "city": "Queens",
+          "state": "NY",
+          "capacity": 6107,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Carnesecca Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "41": {
+      "school": "UConn",
+      "records": [
+        {
+          "arena": "M&T Bank Center at Harry A. Gampel Pavilion",
+          "city": "Storrs",
+          "state": "CT",
+          "capacity": 10244,
+          "source": "https://uconnhuskies.com/sports/2018/6/12/facilities-gampel-pavilion-html",
+          "venues": [
+            "M&T Bank Center at Gampel Pavilion",
+            "Harry A. Gampel Pavilion",
+            "Gampel Pavilion"
+          ],
+          "note": "On-campus arena only. PeoplesBank Arena games are already excluded. The current athletics facilities page lists 10,244. An older facilities blurb still says 9,882, and the Wikipedia list says 10,167.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "222": {
+      "school": "Villanova",
+      "records": [
+        {
+          "arena": "Finneran Pavilion",
+          "city": "Villanova",
+          "state": "PA",
+          "capacity": 6500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Finneran Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2752": {
+      "school": "Xavier",
+      "records": [
+        {
+          "arena": "Cintas Center",
+          "city": "Cincinnati",
+          "state": "OH",
+          "capacity": 10250,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cintas Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2166": {
+      "school": "Davidson",
+      "records": [
+        {
+          "arena": "John M. Belk Arena",
+          "city": "Davidson",
+          "state": "NC",
+          "capacity": 5223,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "John M. Belk Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2168": {
+      "school": "Dayton",
+      "records": [
+        {
+          "arena": "UD Arena",
+          "city": "Dayton",
+          "state": "OH",
+          "capacity": 13409,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UD Arena",
+            "University of Dayton Arena"
+          ],
+          "note": "Short name of the University of Dayton Arena. Wikipedia list capacity 13,409.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2184": {
+      "school": "Duquesne",
+      "records": [
+        {
+          "arena": "UPMC Cooper Fieldhouse",
+          "city": "Pittsburgh",
+          "state": "PA",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UPMC Cooper Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2230": {
+      "school": "Fordham",
+      "records": [
+        {
+          "arena": "Rose Hill Gymnasium",
+          "city": "Bronx",
+          "state": "NY",
+          "capacity": 3200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Rose Hill Gym",
+            "Rose Hill Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2244": {
+      "school": "George Mason",
+      "records": [
+        {
+          "arena": "EagleBank Arena",
+          "city": "Fairfax",
+          "state": "VA",
+          "capacity": 10000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "EagleBank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "45": {
+      "school": "George Washington",
+      "records": [
+        {
+          "arena": "Charles E. Smith Center",
+          "city": "Washington",
+          "state": "DC",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Charles E. Smith Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2325": {
+      "school": "La Salle",
+      "records": [
+        {
+          "arena": "John Glaser Arena",
+          "city": "Philadelphia",
+          "state": "PA",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "John Glaser Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2350": {
+      "school": "Loyola Chicago",
+      "records": [
+        {
+          "arena": "Joseph J. Gentile Arena",
+          "city": "Chicago",
+          "state": "IL",
+          "capacity": 4486,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gentile Arena",
+            "Joseph J. Gentile Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "227": {
+      "school": "Rhode Island",
+      "records": [
+        {
+          "arena": "Ryan Center",
+          "city": "Kingston",
+          "state": "RI",
+          "capacity": 7657,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Thomas M. Ryan Center",
+            "Ryan Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "257": {
+      "school": "Richmond",
+      "records": [
+        {
+          "arena": "Robins Center",
+          "city": "Richmond",
+          "state": "VA",
+          "capacity": 7201,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Robins Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2603": {
+      "school": "Saint Joseph's",
+      "records": [
+        {
+          "arena": "Michael J. Hagan '85 Arena",
+          "city": "Philadelphia",
+          "state": "PA",
+          "capacity": 3800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Michael J. Hagan '85 Arena",
+            "Hagan Arena"
+          ],
+          "note": "Wikipedia list name is Hagan Arena, capacity 3,800.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "139": {
+      "school": "Saint Louis",
+      "records": [
+        {
+          "arena": "Chaifetz Arena",
+          "city": "St. Louis",
+          "state": "MO",
+          "capacity": 10600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Chaifetz Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "179": {
+      "school": "St. Bonaventure",
+      "records": [
+        {
+          "arena": "Reilly Center",
+          "city": "St. Bonaventure",
+          "state": "NY",
+          "capacity": 5480,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reilly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2670": {
+      "school": "VCU",
+      "records": [
+        {
+          "arena": "Siegel Center",
+          "city": "Richmond",
+          "state": "VA",
+          "capacity": 7637,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Siegel Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2066": {
+      "school": "Binghamton",
+      "records": [
+        {
+          "arena": "Binghamton University Events Center",
+          "city": "Vestal",
+          "state": "NY",
+          "capacity": 5142,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Events Center (Binghamton)",
+            "Binghamton University Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2803": {
+      "school": "Bryant",
+      "records": [
+        {
+          "arena": "Chace Athletic Center",
+          "city": "Smithfield",
+          "state": "RI",
+          "capacity": 2700,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Chace Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "311": {
+      "school": "Maine",
+      "records": [
+        {
+          "arena": "Memorial Gymnasium",
+          "city": "Orono",
+          "state": "ME",
+          "capacity": 3100,
+          "source": "https://goblackbears.com/facilities/the-pit-in-memorial-gymnasium/15",
+          "venues": [
+            "Skip Chappelle Court in Memorial Gymnasium",
+            "Memorial Gymnasium"
+          ],
+          "note": "Counted games are at Memorial Gymnasium, not the Cross Insurance Center (5,800) on the Wikipedia list.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "160": {
+      "school": "New Hampshire",
+      "records": [
+        {
+          "arena": "Lundholm Gym",
+          "city": "Durham",
+          "state": "NH",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lundholm Gymnasium",
+            "Lundholm Gym"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2885": {
+      "school": "NJIT",
+      "records": [
+        {
+          "arena": "Wellness and Events Center",
+          "city": "Newark",
+          "state": "NJ",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Joel & Diane Bloom Wellness and Events Center",
+            "Wellness and Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "399": {
+      "school": "UAlbany",
+      "records": [
+        {
+          "arena": "Broadview Center",
+          "city": "Guilderland",
+          "state": "NY",
+          "capacity": 4538,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Broadview Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2349": {
+      "school": "UMass Lowell",
+      "records": [
+        {
+          "arena": "Kennedy Family Athletic Complex",
+          "city": "Lowell",
+          "state": "MA",
+          "capacity": 2100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kennedy Family Athletic Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2378": {
+      "school": "UMBC",
+      "records": [
+        {
+          "arena": "Chesapeake Employers Insurance Arena",
+          "city": "Catonsville",
+          "state": "MD",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Chesapeake Employers Insurance Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "261": {
+      "school": "Vermont",
+      "records": [
+        {
+          "arena": "Patrick Gym",
+          "city": "Burlington",
+          "state": "VT",
+          "capacity": 3228,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Patrick Gymnasium",
+            "Patrick Gym"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2429": {
+      "school": "Charlotte",
+      "records": [
+        {
+          "arena": "Dale F. Halton Arena",
+          "city": "Charlotte",
+          "state": "NC",
+          "capacity": 9105,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Halton Arena",
+            "Dale F. Halton Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "151": {
+      "school": "East Carolina",
+      "records": [
+        {
+          "arena": "Williams Arena at Minges Coliseum",
+          "city": "Greenville",
+          "state": "NC",
+          "capacity": 8000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Williams Arena at Minges Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2226": {
+      "school": "Florida Atlantic",
+      "records": [
+        {
+          "arena": "Eleanor R. Baldwin Arena",
+          "city": "Boca Raton",
+          "state": "FL",
+          "capacity": 3161,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Abessinio Court at Eleanor R. Baldwin Arena",
+            "Eleanor R. Baldwin Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "235": {
+      "school": "Memphis",
+      "records": [
+        {
+          "arena": "FedExForum",
+          "city": "Memphis",
+          "state": "TN",
+          "capacity": 18119,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "FedExForum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "249": {
+      "school": "North Texas",
+      "records": [
+        {
+          "arena": "The Super Pit",
+          "city": "Denton",
+          "state": "TX",
+          "capacity": 9797,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Super Pit",
+            "UNT Coliseum"
+          ],
+          "note": "Nickname of UNT Coliseum. Wikipedia list capacity 9,797.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "242": {
+      "school": "Rice",
+      "records": [
+        {
+          "arena": "Tudor Fieldhouse",
+          "city": "Houston",
+          "state": "TX",
+          "capacity": 5208,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Tudor Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "58": {
+      "school": "South Florida",
+      "records": [
+        {
+          "arena": "Yuengling Center",
+          "city": "Tampa",
+          "state": "FL",
+          "capacity": 10411,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Yuengling Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "218": {
+      "school": "Temple",
+      "records": [
+        {
+          "arena": "Liacouras Center",
+          "city": "Philadelphia",
+          "state": "PA",
+          "capacity": 10206,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Liacouras Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2655": {
+      "school": "Tulane",
+      "records": [
+        {
+          "arena": "Devlin Fieldhouse",
+          "city": "New Orleans",
+          "state": "LA",
+          "capacity": 4100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Avron B. Fogelman Arena in the Devlin Fieldhouse",
+            "Devlin Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "202": {
+      "school": "Tulsa",
+      "records": [
+        {
+          "arena": "Reynolds Center",
+          "city": "Tulsa",
+          "state": "OK",
+          "capacity": 8355,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reynolds Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "5": {
+      "school": "UAB",
+      "records": [
+        {
+          "arena": "Bartow Arena",
+          "city": "Birmingham",
+          "state": "AL",
+          "capacity": 8508,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bartow Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2636": {
+      "school": "UTSA",
+      "records": [
+        {
+          "arena": "Convocation Center",
+          "city": "San Antonio",
+          "state": "TX",
+          "capacity": 4080,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UTSA Convocation Center",
+            "Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2724": {
+      "school": "Wichita State",
+      "records": [
+        {
+          "arena": "Charles Koch Arena",
+          "city": "Wichita",
+          "state": "KS",
+          "capacity": 10506,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Charles Koch Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "91": {
+      "school": "Bellarmine",
+      "records": [
+        {
+          "arena": "Knights Hall",
+          "city": "Louisville",
+          "state": "KY",
+          "capacity": 2196,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Knights Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "526": {
+      "school": "Florida Gulf Coast",
+      "records": [
+        {
+          "arena": "Alico Arena",
+          "city": "Fort Myers",
+          "state": "FL",
+          "capacity": 4633,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Alico Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "294": {
+      "school": "Jacksonville",
+      "records": [
+        {
+          "arena": "Swisher Gymnasium",
+          "city": "Jacksonville",
+          "state": "FL",
+          "capacity": 1360,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Swisher Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "288": {
+      "school": "Lipscomb",
+      "records": [
+        {
+          "arena": "Allen Arena",
+          "city": "Nashville",
+          "state": "TN",
+          "capacity": 5028,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Allen Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2454": {
+      "school": "North Florida",
+      "records": [
+        {
+          "arena": "UNF Arena",
+          "city": "Jacksonville",
+          "state": "FL",
+          "capacity": 5800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UNF Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2511": {
+      "school": "Queens University",
+      "records": [
+        {
+          "arena": "Curry Arena",
+          "city": "Charlotte",
+          "state": "NC",
+          "capacity": 2500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Curry Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "56": {
+      "school": "Stetson",
+      "records": [
+        {
+          "arena": "Edmunds Center",
+          "city": "DeLand",
+          "state": "FL",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Insight Credit Union Arena at Edmunds Center",
+            "Edmunds Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2697": {
+      "school": "West Florida",
+      "records": [
+        {
+          "arena": "UWF Field House",
+          "city": "Pensacola",
+          "state": "FL",
+          "capacity": 1750,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UWF Field House"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "331": {
+      "school": "Eastern Washington",
+      "records": [
+        {
+          "arena": "Reese Court",
+          "city": "Cheney",
+          "state": "WA",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reese Court"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "70": {
+      "school": "Idaho",
+      "records": [
+        {
+          "arena": "ICCU Arena",
+          "city": "Moscow",
+          "state": "ID",
+          "capacity": 4200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "ICCU Arena",
+            "Idaho Central Credit Union Arena"
+          ],
+          "note": "Short name of the Idaho Central Credit Union Arena. Wikipedia list capacity 4,200.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "304": {
+      "school": "Idaho State",
+      "records": [
+        {
+          "arena": "Reed Gym",
+          "city": "Pocatello",
+          "state": "ID",
+          "capacity": 3214,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reed Gym"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "149": {
+      "school": "Montana",
+      "records": [
+        {
+          "arena": "Dahlberg Arena",
+          "city": "Missoula",
+          "state": "MT",
+          "capacity": 7321,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dahlberg Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "147": {
+      "school": "Montana State",
+      "records": [
+        {
+          "arena": "Worthington Arena",
+          "city": "Bozeman",
+          "state": "MT",
+          "capacity": 6772,
+          "source": "https://msubobcats.com/facilities/worthington-arena/13",
+          "venues": [
+            "Worthington Arena",
+            "Brick Breeden Fieldhouse"
+          ],
+          "note": "Basketball configuration inside Brick Breeden Fieldhouse. Athletics page says 6,772. Wikipedia list says 7,250 for the fieldhouse.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2464": {
+      "school": "Northern Arizona",
+      "records": [
+        {
+          "arena": "Walkup Skydome",
+          "city": "Flagstaff",
+          "state": "AZ",
+          "capacity": 11230,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "J. Lawrence Walkup Skydome",
+            "Walkup Skydome"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2458": {
+      "school": "Northern Colorado",
+      "records": [
+        {
+          "arena": "Bank of Colorado Arena",
+          "city": "Greeley",
+          "state": "CO",
+          "capacity": 2992,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bank of Colorado Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2502": {
+      "school": "Portland State",
+      "records": [
+        {
+          "arena": "Viking Pavilion",
+          "city": "Portland",
+          "state": "OR",
+          "capacity": 3094,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Viking Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "253": {
+      "school": "Southern Utah",
+      "records": [
+        {
+          "arena": "America First Event Center",
+          "city": "Cedar City",
+          "state": "UT",
+          "capacity": 5300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "America First Event Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "3101": {
+      "school": "Utah Tech",
+      "records": [
+        {
+          "arena": "Burns Arena",
+          "city": "St. George",
+          "state": "UT",
+          "capacity": 4779,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Burns Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2692": {
+      "school": "Weber State",
+      "records": [
+        {
+          "arena": "Dee Events Center",
+          "city": "Ogden",
+          "state": "UT",
+          "capacity": 11592,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dee Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2127": {
+      "school": "Charleston Southern",
+      "records": [
+        {
+          "arena": "Buccaneer Field House",
+          "city": "North Charleston",
+          "state": "SC",
+          "capacity": 881,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Buccaneer Fieldhouse",
+            "Buccaneer Field House"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2241": {
+      "school": "Gardner-Webb",
+      "records": [
+        {
+          "arena": "Paul Porter Arena",
+          "city": "Boiling Springs",
+          "state": "NC",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Paul Porter Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2272": {
+      "school": "High Point",
+      "records": [
+        {
+          "arena": "Qubein Center",
+          "city": "High Point",
+          "state": "NC",
+          "capacity": 5000,
+          "source": "https://highpointpanthers.com/facilities/qubein-center/28",
+          "venues": [
+            "Qubein Center",
+            "Nido & Mariana Qubein Arena and Conference Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ],
+          "note": "Athletics page says the arena seats 5,000. The Wikipedia list says 4,500."
+        }
+      ]
+    },
+    "2344": {
+      "school": "Longwood",
+      "records": [
+        {
+          "arena": "Joan Perry Brock Center",
+          "city": "Farmville",
+          "state": "VA",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Joan Perry Brock Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2506": {
+      "school": "Presbyterian",
+      "records": [
+        {
+          "arena": "Templeton Physical Education Center",
+          "city": "Clinton",
+          "state": "SC",
+          "capacity": 2300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Templeton Center",
+            "Templeton Physical Education Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2515": {
+      "school": "Radford",
+      "records": [
+        {
+          "arena": "Dedmon Center",
+          "city": "Radford",
+          "state": "VA",
+          "capacity": 3205,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Dedmon Center",
+            "Dedmon Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2908": {
+      "school": "South Carolina Upstate",
+      "records": [
+        {
+          "arena": "G. B. Hodge Center",
+          "city": "Spartanburg",
+          "state": "SC",
+          "capacity": 878,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "G.B. Hodge Center",
+            "G. B. Hodge Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2427": {
+      "school": "UNC Asheville",
+      "records": [
+        {
+          "arena": "Kimmel Arena",
+          "city": "Asheville",
+          "state": "NC",
+          "capacity": 3200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kimmel Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2737": {
+      "school": "Winthrop",
+      "records": [
+        {
+          "arena": "Winthrop Coliseum",
+          "city": "Rock Hill",
+          "state": "SC",
+          "capacity": 6100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Winthrop Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "13": {
+      "school": "Cal Poly",
+      "records": [
+        {
+          "arena": "Robert A. Mott Athletics Center",
+          "city": "San Luis Obispo",
+          "state": "CA",
+          "capacity": 3032,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mott Athletics Center",
+            "Robert A. Mott Athletics Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2934": {
+      "school": "Cal State Bakersfield",
+      "records": [
+        {
+          "arena": "Icardo Center",
+          "city": "Bakersfield",
+          "state": "CA",
+          "capacity": 3497,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Icardo Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2239": {
+      "school": "Cal State Fullerton",
+      "records": [
+        {
+          "arena": "Titan Gym",
+          "city": "Fullerton",
+          "state": "CA",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Titan Gym"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2463": {
+      "school": "Cal State Northridge",
+      "records": [
+        {
+          "arena": "Premier America Credit Union Arena",
+          "city": "Northridge",
+          "state": "CA",
+          "capacity": 2500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Premier America Credit Union Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2856": {
+      "school": "California Baptist",
+      "records": [
+        {
+          "arena": "Fowler Events Center",
+          "city": "Riverside",
+          "state": "CA",
+          "capacity": 5050,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dale E. and Sarah Ann Fowler Events Center",
+            "Fowler Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "299": {
+      "school": "Long Beach State",
+      "records": [
+        {
+          "arena": "LBS Financial Credit Union Pyramid",
+          "city": "Long Beach",
+          "state": "CA",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "LBS Financial Credit Union Pyramid"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "16": {
+      "school": "Sacramento State",
+      "records": [
+        {
+          "arena": "Hornet Pavilion",
+          "city": "Sacramento",
+          "state": "CA",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hornet Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "300": {
+      "school": "UC Irvine",
+      "records": [
+        {
+          "arena": "Bren Events Center",
+          "city": "Irvine",
+          "state": "CA",
+          "capacity": 4984,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bren Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "27": {
+      "school": "UC Riverside",
+      "records": [
+        {
+          "arena": "SRC Arena",
+          "city": "Riverside",
+          "state": "CA",
+          "capacity": 3168,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "SRC Arena",
+            "UC Riverside Student Recreation Center"
+          ],
+          "note": "Short name of the UC Riverside Student Recreation Center. Wikipedia list capacity 3,168.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "28": {
+      "school": "UC San Diego",
+      "records": [
+        {
+          "arena": "LionTree Arena",
+          "city": "La Jolla",
+          "state": "CA",
+          "capacity": 4200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "LionTree Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2540": {
+      "school": "UC Santa Barbara",
+      "records": [
+        {
+          "arena": "The Thunderdome",
+          "city": "Santa Barbara",
+          "state": "CA",
+          "capacity": 5600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Thunderdome",
+            "UC Santa Barbara Events Center"
+          ],
+          "note": "Nickname of the UC Santa Barbara Events Center. Wikipedia list capacity 5,600.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "3084": {
+      "school": "Utah Valley",
+      "records": [
+        {
+          "arena": "UCCU Center",
+          "city": "Orem",
+          "state": "UT",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UCCU Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2097": {
+      "school": "Campbell",
+      "records": [
+        {
+          "arena": "John W. Pope, Jr. Convocation Center",
+          "city": "Buies Creek",
+          "state": "NC",
+          "capacity": 3095,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "John W. Pope Jr. Convocation Center",
+            "John W. Pope, Jr. Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "232": {
+      "school": "Charleston",
+      "records": [
+        {
+          "arena": "TD Arena",
+          "city": "Charleston",
+          "state": "SC",
+          "capacity": 5100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "TD Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2182": {
+      "school": "Drexel",
+      "records": [
+        {
+          "arena": "Daskalakis Athletic Center",
+          "city": "Philadelphia",
+          "state": "PA",
+          "capacity": 2509,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Daskalakis Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2210": {
+      "school": "Elon",
+      "records": [
+        {
+          "arena": "Schar Center",
+          "city": "Elon",
+          "state": "NC",
+          "capacity": 5100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Schar Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2261": {
+      "school": "Hampton",
+      "records": [
+        {
+          "arena": "Hampton Convocation Center",
+          "city": "Hampton",
+          "state": "VA",
+          "capacity": 7200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Convocation Center (VA)",
+            "Hampton Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2275": {
+      "school": "Hofstra",
+      "records": [
+        {
+          "arena": "Mack Sports Complex",
+          "city": "Hempstead",
+          "state": "NY",
+          "capacity": 5124,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "David S. Mack Sports and Exhibition Complex",
+            "Mack Sports Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2405": {
+      "school": "Monmouth",
+      "records": [
+        {
+          "arena": "Hackensack Meridian Athletic Center",
+          "city": "West Long Branch",
+          "state": "NJ",
+          "capacity": 4100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hackensack Meridian Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2448": {
+      "school": "North Carolina A&T",
+      "records": [
+        {
+          "arena": "Corbett Sports Center",
+          "city": "Greensboro",
+          "state": "NC",
+          "capacity": 5700,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Ellis Corbett Sports Center",
+            "Corbett Sports Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "111": {
+      "school": "Northeastern",
+      "records": [
+        {
+          "arena": "Cabot Center",
+          "city": "Boston",
+          "state": "MA",
+          "capacity": 1800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cabot Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2619": {
+      "school": "Stony Brook",
+      "records": [
+        {
+          "arena": "Stony Brook Arena",
+          "city": "Stony Brook",
+          "state": "NY",
+          "capacity": 4160,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Stony Brook Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "119": {
+      "school": "Towson",
+      "records": [
+        {
+          "arena": "SECU Arena",
+          "city": "Towson",
+          "state": "MD",
+          "capacity": 5200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "SECU Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "350": {
+      "school": "UNC Wilmington",
+      "records": [
+        {
+          "arena": "Trask Coliseum",
+          "city": "Wilmington",
+          "state": "NC",
+          "capacity": 5200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Trask Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2729": {
+      "school": "William & Mary",
+      "records": [
+        {
+          "arena": "Kaplan Arena",
+          "city": "Williamsburg",
+          "state": "VA",
+          "capacity": 11300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kaplan Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "48": {
+      "school": "Delaware",
+      "records": [
+        {
+          "arena": "Bob Carpenter Center",
+          "city": "Newark",
+          "state": "DE",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bob Carpenter Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2229": {
+      "school": "Florida International",
+      "records": [
+        {
+          "arena": "Ocean Bank Convocation Center",
+          "city": "Miami",
+          "state": "FL",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Ocean Bank Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "55": {
+      "school": "Jacksonville State",
+      "records": [
+        {
+          "arena": "Pete Mathews Coliseum",
+          "city": "Jacksonville",
+          "state": "AL",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pete Mathews Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "338": {
+      "school": "Kennesaw State",
+      "records": [
+        {
+          "arena": "VyStar Arena",
+          "city": "Kennesaw",
+          "state": "GA",
+          "capacity": 3800,
+          "source": "https://ksuowls.com/facilities/vystar-arena/11",
+          "venues": [
+            "VyStar Arena",
+            "KSU Convocation Center"
+          ],
+          "note": "Athletics page lists 3,800. Wikipedia list still says 4,600 for KSU Convocation Center.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2335": {
+      "school": "Liberty",
+      "records": [
+        {
+          "arena": "Liberty Arena",
+          "city": "Lynchburg",
+          "state": "VA",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Liberty Arena (VA)",
+            "Liberty Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2393": {
+      "school": "Middle Tennessee",
+      "records": [
+        {
+          "arena": "Murphy Center",
+          "city": "Murfreesboro",
+          "state": "TN",
+          "capacity": 11520,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Murphy Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2623": {
+      "school": "Missouri State",
+      "records": [
+        {
+          "arena": "Great Southern Bank Arena",
+          "city": "Springfield",
+          "state": "MO",
+          "capacity": 11000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Great Southern Bank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "166": {
+      "school": "New Mexico State",
+      "records": [
+        {
+          "arena": "Pan American Center",
+          "city": "Las Cruces",
+          "state": "NM",
+          "capacity": 12482,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pan American Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2534": {
+      "school": "Sam Houston",
+      "records": [
+        {
+          "arena": "Bernard Johnson Coliseum",
+          "city": "Huntsville",
+          "state": "TX",
+          "capacity": 6100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bernard G. Johnson Coliseum",
+            "Bernard Johnson Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "98": {
+      "school": "Western Kentucky",
+      "records": [
+        {
+          "arena": "E. A. Diddle Arena",
+          "city": "Bowling Green",
+          "state": "KY",
+          "capacity": 7326,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "E.A. Diddle Arena",
+            "E. A. Diddle Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "325": {
+      "school": "Cleveland State",
+      "records": [
+        {
+          "arena": "Wolstein Center",
+          "city": "Cleveland",
+          "state": "OH",
+          "capacity": 13610,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Wolstein Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2174": {
+      "school": "Detroit Mercy",
+      "records": [
+        {
+          "arena": "Calihan Hall",
+          "city": "Detroit",
+          "state": "MI",
+          "capacity": 7917,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Calihan Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2739": {
+      "school": "Green Bay",
+      "records": [
+        {
+          "arena": "Resch Center",
+          "city": "Ashwaubenon",
+          "state": "WI",
+          "capacity": 9729,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Resch Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "85": {
+      "school": "IU Indianapolis",
+      "records": [
+        {
+          "arena": "James T. Morris Arena",
+          "city": "Indianapolis",
+          "state": "IN",
+          "capacity": 4500,
+          "source": "https://iuindyjags.com/facilities/james-t-morris-arena/1036",
+          "venues": [
+            "James T. Morris Arena"
+          ],
+          "seasons": [
+            2027
+          ],
+          "note": "Opened in 2026. Athletics page and the Wikipedia list both say 4,500. The campus page says approximately 4,200."
+        },
+        {
+          "arena": "The Jungle",
+          "city": "Indianapolis",
+          "state": "IN",
+          "capacity": 1215,
+          "source": "https://iuindyjags.com/facilities/the-jungle/1",
+          "venues": [
+            "The Jungle"
+          ],
+          "seasons": [
+            2026
+          ],
+          "note": "2025-26 counted home. Athletics page and the arena article both say 1,215."
+        }
+      ]
+    },
+    "270": {
+      "school": "Milwaukee",
+      "records": [
+        {
+          "arena": "UW-Milwaukee Panther Arena",
+          "city": "Milwaukee",
+          "state": "WI",
+          "capacity": 10783,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UW-Milwaukee Panther Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2459": {
+      "school": "Northern Illinois",
+      "records": [
+        {
+          "arena": "Convocation Center",
+          "city": "DeKalb",
+          "state": "IL",
+          "capacity": 10000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "NIU Convocation Center",
+            "Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "94": {
+      "school": "Northern Kentucky",
+      "records": [
+        {
+          "arena": "Truist Arena",
+          "city": "Highland Heights",
+          "state": "KY",
+          "capacity": 9400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Truist Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2473": {
+      "school": "Oakland",
+      "records": [
+        {
+          "arena": "OU Credit Union O'rena",
+          "city": "Rochester",
+          "state": "MI",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "OU Credit Union O'rena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2870": {
+      "school": "Purdue Fort Wayne",
+      "records": [
+        {
+          "arena": "Memorial Coliseum",
+          "city": "Fort Wayne",
+          "state": "IN",
+          "capacity": 13000,
+          "source": "https://gomastodons.com/facilities/memorial-coliseum/4",
+          "venues": [
+            "Memorial Coliseum (IN)",
+            "Memorial Coliseum",
+            "Allen County War Memorial Coliseum"
+          ],
+          "note": "Men's counted games are at Memorial Coliseum. Athletics page says the building seats 13,000. Hilliard Gates Sports Center (2,300 on the Wikipedia list) is the on-campus gym and is not the counted home.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2523": {
+      "school": "Robert Morris",
+      "records": [
+        {
+          "arena": "UPMC Events Center",
+          "city": "Moon Township",
+          "state": "PA",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UPMC Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2750": {
+      "school": "Wright State",
+      "records": [
+        {
+          "arena": "Nutter Center",
+          "city": "Fairborn",
+          "state": "OH",
+          "capacity": 9500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Nutter Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2754": {
+      "school": "Youngstown State",
+      "records": [
+        {
+          "arena": "Beeghly Center",
+          "city": "Youngstown",
+          "state": "OH",
+          "capacity": 6300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Zidian Family Arena at Beeghly Center",
+            "Beeghly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "225": {
+      "school": "Brown",
+      "records": [
+        {
+          "arena": "Pizzitola Sports Center",
+          "city": "Providence",
+          "state": "RI",
+          "capacity": 2800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pizzitola Sports Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "171": {
+      "school": "Columbia",
+      "records": [
+        {
+          "arena": "Levien Gymnasium",
+          "city": "New York",
+          "state": "NY",
+          "capacity": 2500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Levien Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "172": {
+      "school": "Cornell",
+      "records": [
+        {
+          "arena": "Newman Arena",
+          "city": "Ithaca",
+          "state": "NY",
+          "capacity": 4473,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Newman Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "159": {
+      "school": "Dartmouth",
+      "records": [
+        {
+          "arena": "Leede Arena",
+          "city": "Hanover",
+          "state": "NH",
+          "capacity": 2100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Leede Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "108": {
+      "school": "Harvard",
+      "records": [
+        {
+          "arena": "Lavietes Pavilion",
+          "city": "Allston",
+          "state": "MA",
+          "capacity": 2195,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lavietes Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "219": {
+      "school": "Pennsylvania",
+      "records": [
+        {
+          "arena": "Palestra",
+          "city": "Philadelphia",
+          "state": "PA",
+          "capacity": 8722,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Palestra",
+            "Palestra"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "163": {
+      "school": "Princeton",
+      "records": [
+        {
+          "arena": "Jadwin Gymnasium",
+          "city": "Princeton",
+          "state": "NJ",
+          "capacity": 6854,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jadwin Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "43": {
+      "school": "Yale",
+      "records": [
+        {
+          "arena": "John J. Lee Amphitheater",
+          "city": "New Haven",
+          "state": "CT",
+          "capacity": 2532,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "John J. Lee Amphitheater"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2099": {
+      "school": "Canisius",
+      "records": [
+        {
+          "arena": "Koessler Athletic Center",
+          "city": "Buffalo",
+          "state": "NY",
+          "capacity": 2196,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Koessler Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2217": {
+      "school": "Fairfield",
+      "records": [
+        {
+          "arena": "Leo D. Mahoney Arena",
+          "city": "Fairfield",
+          "state": "CT",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Leo D. Mahoney Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "314": {
+      "school": "Iona",
+      "records": [
+        {
+          "arena": "Hynes Athletics Center",
+          "city": "New Rochelle",
+          "state": "NY",
+          "capacity": 2578,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hynes Athletics Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2363": {
+      "school": "Manhattan",
+      "records": [
+        {
+          "arena": "Draddy Gymnasium",
+          "city": "Bronx",
+          "state": "NY",
+          "capacity": 2345,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Draddy Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2368": {
+      "school": "Marist",
+      "records": [
+        {
+          "arena": "McCann Arena",
+          "city": "Poughkeepsie",
+          "state": "NY",
+          "capacity": 3200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McCann Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2771": {
+      "school": "Merrimack",
+      "records": [
+        {
+          "arena": "Lawler Arena",
+          "city": "North Andover",
+          "state": "MA",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/Merrimack_Athletics_Complex",
+          "venues": [
+            "Lawler Arena",
+            "Hammel Court"
+          ],
+          "note": "Counted games are at Lawler Arena, not Hammel Court (1,200). The arena article says the basketball configuration seats 3,000. The athletics facilities page lists 2,549, which is the hockey configuration.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "116": {
+      "school": "Mount St. Mary's",
+      "records": [
+        {
+          "arena": "Knott Arena",
+          "city": "Emmitsburg",
+          "state": "MD",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Knott Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "315": {
+      "school": "Niagara",
+      "records": [
+        {
+          "arena": "Gallagher Center",
+          "city": "Lewiston",
+          "state": "NY",
+          "capacity": 2400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gallagher Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2514": {
+      "school": "Quinnipiac",
+      "records": [
+        {
+          "arena": "M&T Bank Arena",
+          "city": "Hamden",
+          "state": "CT",
+          "capacity": 3570,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "M&T Bank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2520": {
+      "school": "Rider",
+      "records": [
+        {
+          "arena": "Canastra Hammer Arena",
+          "city": "Lawrenceville",
+          "state": "NJ",
+          "capacity": 1650,
+          "source": "https://en.wikipedia.org/wiki/Canastra_Hammer_Arena",
+          "venues": [
+            "Canastra Hammer Arena",
+            "Alumni Gymnasium"
+          ],
+          "note": "Renamed from Alumni Gymnasium in 2026. Capacity 1,650 matches the Wikipedia list and the arena article.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2529": {
+      "school": "Sacred Heart",
+      "records": [
+        {
+          "arena": "William H. Pitt Center",
+          "city": "Fairfield",
+          "state": "CT",
+          "capacity": 2062,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "William H. Pitt Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2612": {
+      "school": "Saint Peter's",
+      "records": [
+        {
+          "arena": "Yanitelli Center",
+          "city": "Jersey City",
+          "state": "NJ",
+          "capacity": 3200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Yanitelli Center",
+            "Run Baby Run Arena"
+          ],
+          "note": "Wikipedia list shows the current name Run Baby Run Arena, capacity 3,200. ESPN still labels the building Yanitelli Center.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2561": {
+      "school": "Siena",
+      "records": [
+        {
+          "arena": "MVP Arena",
+          "city": "Albany",
+          "state": "NY",
+          "capacity": 15229,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "MVP Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2006": {
+      "school": "Akron",
+      "records": [
+        {
+          "arena": "James A. Rhodes Arena",
+          "city": "Akron",
+          "state": "OH",
+          "capacity": 5500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "James A. Rhodes Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2050": {
+      "school": "Ball State",
+      "records": [
+        {
+          "arena": "Worthen Arena",
+          "city": "Muncie",
+          "state": "IN",
+          "capacity": 11500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Worthen Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "189": {
+      "school": "Bowling Green",
+      "records": [
+        {
+          "arena": "Stroh Center",
+          "city": "Bowling Green",
+          "state": "OH",
+          "capacity": 4700,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Stroh Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2084": {
+      "school": "Buffalo",
+      "records": [
+        {
+          "arena": "Broadview Arena",
+          "city": "Amherst",
+          "state": "NY",
+          "capacity": 6783,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Broadview Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2117": {
+      "school": "Central Michigan",
+      "records": [
+        {
+          "arena": "McGuirk Arena",
+          "city": "Mount Pleasant",
+          "state": "MI",
+          "capacity": 5300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McGuirk Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2199": {
+      "school": "Eastern Michigan",
+      "records": [
+        {
+          "arena": "George Gervin GameAbove Center",
+          "city": "Ypsilanti",
+          "state": "MI",
+          "capacity": 8824,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gervin GameAbove Center",
+            "George Gervin GameAbove Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2309": {
+      "school": "Kent State",
+      "records": [
+        {
+          "arena": "M.A.C. Center",
+          "city": "Kent",
+          "state": "OH",
+          "capacity": 6327,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "M.A.C. Center",
+            "Memorial Athletic and Convocation Center"
+          ],
+          "note": "Short name of the Memorial Athletic and Convocation Center. Wikipedia list capacity 6,327.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "113": {
+      "school": "Massachusetts",
+      "records": [
+        {
+          "arena": "Mullins Center",
+          "city": "Amherst",
+          "state": "MA",
+          "capacity": 9493,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mullins Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "193": {
+      "school": "Miami (OH)",
+      "records": [
+        {
+          "arena": "Millett Hall",
+          "city": "Oxford",
+          "state": "OH",
+          "capacity": 10640,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Millett Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "195": {
+      "school": "Ohio",
+      "records": [
+        {
+          "arena": "Convocation Center",
+          "city": "Athens",
+          "state": "OH",
+          "capacity": 13080,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Convocation Center (OH)",
+            "Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2649": {
+      "school": "Toledo",
+      "records": [
+        {
+          "arena": "Savage Arena",
+          "city": "Toledo",
+          "state": "OH",
+          "capacity": 7300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Savage Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2711": {
+      "school": "Western Michigan",
+      "records": [
+        {
+          "arena": "University Arena",
+          "city": "Kalamazoo",
+          "state": "MI",
+          "capacity": 5421,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "University Arena (MI)",
+            "University Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2154": {
+      "school": "Coppin State",
+      "records": [
+        {
+          "arena": "Physical Education Complex",
+          "city": "Baltimore",
+          "state": "MD",
+          "capacity": 4100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Physical Education Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2169": {
+      "school": "Delaware State",
+      "records": [
+        {
+          "arena": "Memorial Hall",
+          "city": "Dover",
+          "state": "DE",
+          "capacity": 1800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Memorial Hall (DE)",
+            "Memorial Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "47": {
+      "school": "Howard",
+      "records": [
+        {
+          "arena": "Burr Gymnasium",
+          "city": "Washington",
+          "state": "DC",
+          "capacity": 2700,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Burr Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2379": {
+      "school": "Maryland Eastern Shore",
+      "records": [
+        {
+          "arena": "Hytche Athletic Center",
+          "city": "Princess Anne",
+          "state": "MD",
+          "capacity": 5500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hytche Center",
+            "Hytche Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2415": {
+      "school": "Morgan State",
+      "records": [
+        {
+          "arena": "Talmadge L. Hill Field House",
+          "city": "Baltimore",
+          "state": "MD",
+          "capacity": 4250,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hill Field House",
+            "Talmadge L. Hill Field House"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2450": {
+      "school": "Norfolk State",
+      "records": [
+        {
+          "arena": "Joseph G. Echols Memorial Hall",
+          "city": "Norfolk",
+          "state": "VA",
+          "capacity": 4500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Joseph G. Echols Hall",
+            "Joseph G. Echols Memorial Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2428": {
+      "school": "North Carolina Central",
+      "records": [
+        {
+          "arena": "McDougald-McLendon Arena",
+          "city": "Durham",
+          "state": "NC",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McDougald-McLendon Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2569": {
+      "school": "South Carolina State",
+      "records": [
+        {
+          "arena": "Smith-Hammond-Middleton Memorial Center",
+          "city": "Orangeburg",
+          "state": "SC",
+          "capacity": 3200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Smith-Hammond-Middleton Memorial Center",
+            "SHM Memorial Center"
+          ],
+          "note": "Wikipedia list name is SHM Memorial Center, capacity 3,200.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2057": {
+      "school": "Belmont",
+      "records": [
+        {
+          "arena": "Curb Event Center",
+          "city": "Nashville",
+          "state": "TN",
+          "capacity": 5085,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Curb Event Center Arena",
+            "Curb Event Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "71": {
+      "school": "Bradley",
+      "records": [
+        {
+          "arena": "Carver Arena",
+          "city": "Peoria",
+          "state": "IL",
+          "capacity": 11433,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Carver Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2181": {
+      "school": "Drake",
+      "records": [
+        {
+          "arena": "Knapp Center",
+          "city": "Des Moines",
+          "state": "IA",
+          "capacity": 6424,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Knapp Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "339": {
+      "school": "Evansville",
+      "records": [
+        {
+          "arena": "Ford Center",
+          "city": "Evansville",
+          "state": "IN",
+          "capacity": 10000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Ford Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2287": {
+      "school": "Illinois State",
+      "records": [
+        {
+          "arena": "CEFCU Arena",
+          "city": "Normal",
+          "state": "IL",
+          "capacity": 10200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "CEFCU Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "282": {
+      "school": "Indiana State",
+      "records": [
+        {
+          "arena": "Hulman Center",
+          "city": "Terre Haute",
+          "state": "IN",
+          "capacity": 10200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hulman Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "93": {
+      "school": "Murray State",
+      "records": [
+        {
+          "arena": "CFSB Center",
+          "city": "Murray",
+          "state": "KY",
+          "capacity": 8602,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "CFSB Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2460": {
+      "school": "Northern Iowa",
+      "records": [
+        {
+          "arena": "McLeod Center",
+          "city": "Cedar Falls",
+          "state": "IA",
+          "capacity": 7018,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McLeod Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "79": {
+      "school": "Southern Illinois",
+      "records": [
+        {
+          "arena": "Banterra Center",
+          "city": "Carbondale",
+          "state": "IL",
+          "capacity": 8284,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Banterra Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "82": {
+      "school": "UIC",
+      "records": [
+        {
+          "arena": "Credit Union 1 Arena",
+          "city": "Chicago",
+          "state": "IL",
+          "capacity": 6958,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Credit Union 1 Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2674": {
+      "school": "Valparaiso",
+      "records": [
+        {
+          "arena": "Athletics-Recreation Center",
+          "city": "Valparaiso",
+          "state": "IN",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Athletics-Recreation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2005": {
+      "school": "Air Force",
+      "records": [
+        {
+          "arena": "Clune Arena",
+          "city": "USAF Academy",
+          "state": "CO",
+          "capacity": 5508,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Clune Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2253": {
+      "school": "Grand Canyon",
+      "records": [
+        {
+          "arena": "Global Credit Union Arena",
+          "city": "Phoenix",
+          "state": "AZ",
+          "capacity": 7000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Global Credit Union Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "62": {
+      "school": "Hawai'i",
+      "records": [
+        {
+          "arena": "Stan Sheriff Center",
+          "city": "Honolulu",
+          "state": "HI",
+          "capacity": 10300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Stan Sheriff Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2440": {
+      "school": "Nevada",
+      "records": [
+        {
+          "arena": "Lawlor Events Center",
+          "city": "Reno",
+          "state": "NV",
+          "capacity": 11536,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lawlor Events Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "167": {
+      "school": "New Mexico",
+      "records": [
+        {
+          "arena": "The Pit",
+          "city": "Albuquerque",
+          "state": "NM",
+          "capacity": 15411,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Pit"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "23": {
+      "school": "San Jos\u00e9 State",
+      "records": [
+        {
+          "arena": "Provident Credit Union Event Center",
+          "city": "San Jose",
+          "state": "CA",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Provident Credit Union Event Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "302": {
+      "school": "UC Davis",
+      "records": [
+        {
+          "arena": "University Credit Union Center",
+          "city": "Davis",
+          "state": "CA",
+          "capacity": 7600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "University Credit Union Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2439": {
+      "school": "UNLV",
+      "records": [
+        {
+          "arena": "Thomas & Mack Center",
+          "city": "Paradise",
+          "state": "NV",
+          "capacity": 18776,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Thomas & Mack Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2638": {
+      "school": "UTEP",
+      "records": [
+        {
+          "arena": "Don Haskins Center",
+          "city": "El Paso",
+          "state": "TX",
+          "capacity": 12222,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Don Haskins Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2751": {
+      "school": "Wyoming",
+      "records": [
+        {
+          "arena": "Arena-Auditorium",
+          "city": "Laramie",
+          "state": "WY",
+          "capacity": 11612,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Arena-Auditorium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2115": {
+      "school": "Central Connecticut",
+      "records": [
+        {
+          "arena": "William H. Detrick Gymnasium",
+          "city": "New Britain",
+          "state": "CT",
+          "capacity": 2654,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Detrick Gymnasium",
+            "William H. Detrick Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2130": {
+      "school": "Chicago State",
+      "records": [
+        {
+          "arena": "Emil and Patricia Jones Convocation Center",
+          "city": "Chicago",
+          "state": "IL",
+          "capacity": 7000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jones Convocation Center",
+            "Emil and Patricia Jones Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "161": {
+      "school": "Fairleigh Dickinson",
+      "records": [
+        {
+          "arena": "Bogota Savings Bank Center",
+          "city": "Hackensack",
+          "state": "NJ",
+          "capacity": 1862,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bogota Savings Bank Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2330": {
+      "school": "Le Moyne",
+      "records": [
+        {
+          "arena": "Ted Grant Court",
+          "city": "Syracuse",
+          "state": "NY",
+          "capacity": 1460,
+          "source": "https://lemoynedolphins.com/facilities/ted-grant-court/1",
+          "venues": [
+            "Ted Grant Court",
+            "Le Moyne Events Center"
+          ],
+          "note": "Athletics page says Ted Grant Court seats approximately 1,460. Wikipedia list still shows Le Moyne Events Center at 2,000.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "112358": {
+      "school": "Long Island University",
+      "records": [
+        {
+          "arena": "Brooklyn Athletic Center",
+          "city": "Brooklyn",
+          "state": "NY",
+          "capacity": 2500,
+          "source": "https://www.liuathletics.com/facilities/steinberg-wellness-center/7",
+          "venues": [
+            "Brooklyn Athletic Center",
+            "Steinberg Wellness Center"
+          ],
+          "note": "Same building as the Steinberg Wellness Center. Athletics page says 2,500 seats. Wikipedia list uses that number under the Steinberg name.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2385": {
+      "school": "Mercyhurst",
+      "records": [
+        {
+          "arena": "Mercyhurst Athletic Center",
+          "city": "Erie",
+          "state": "PA",
+          "capacity": 1100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mercyhurst Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2441": {
+      "school": "New Haven",
+      "records": [
+        {
+          "arena": "Jeffery P. Hazell Athletics Center",
+          "city": "West Haven",
+          "state": "CT",
+          "capacity": 900,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jeffery P. Hazell Athletics Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "284": {
+      "school": "Stonehill",
+      "records": [
+        {
+          "arena": "Merkert Gymnasium",
+          "city": "Easton",
+          "state": "MA",
+          "capacity": 1560,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Merkert Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2681": {
+      "school": "Wagner",
+      "records": [
+        {
+          "arena": "Spiro Sports Center",
+          "city": "Staten Island",
+          "state": "NY",
+          "capacity": 2100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Spiro Sports Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2197": {
+      "school": "Eastern Illinois",
+      "records": [
+        {
+          "arena": "Groniger Arena",
+          "city": "Charleston",
+          "state": "IL",
+          "capacity": 5400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Groniger Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2815": {
+      "school": "Lindenwood",
+      "records": [
+        {
+          "arena": "Robert F. Hyland Performance Arena",
+          "city": "St. Charles",
+          "state": "MO",
+          "capacity": 3270,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hyland Arena",
+            "Robert F. Hyland Performance Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2413": {
+      "school": "Morehead State",
+      "records": [
+        {
+          "arena": "Ellis Johnson Arena",
+          "city": "Morehead",
+          "state": "KY",
+          "capacity": 6500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Ellis T. Johnson Arena",
+            "Ellis Johnson Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2565": {
+      "school": "SIU Edwardsville",
+      "records": [
+        {
+          "arena": "First Community Arena",
+          "city": "Edwardsville",
+          "state": "IL",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "First Community Arena",
+            "Vadalabene Center"
+          ],
+          "note": "Naming-rights name of the Vadalabene Center. Wikipedia list capacity 4,000.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2546": {
+      "school": "Southeast Missouri State",
+      "records": [
+        {
+          "arena": "Show Me Center",
+          "city": "Cape Girardeau",
+          "state": "MO",
+          "capacity": 7373,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Show Me Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "88": {
+      "school": "Southern Indiana",
+      "records": [
+        {
+          "arena": "Liberty Arena",
+          "city": "Evansville",
+          "state": "IN",
+          "capacity": 4800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Liberty Arena (IN)",
+            "Liberty Arena, Home of the Screaming Eagles",
+            "Liberty Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2634": {
+      "school": "Tennessee State",
+      "records": [
+        {
+          "arena": "Gentry Complex",
+          "city": "Nashville",
+          "state": "TN",
+          "capacity": 9100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gentry Center",
+            "Gentry Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2630": {
+      "school": "UT Martin",
+      "records": [
+        {
+          "arena": "Kathleen and Tom Elam Center",
+          "city": "Martin",
+          "state": "TN",
+          "capacity": 4300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kathleen and Tom Elam Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2710": {
+      "school": "Western Illinois",
+      "records": [
+        {
+          "arena": "Western Hall",
+          "city": "Macomb",
+          "state": "IL",
+          "capacity": 5139,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Western Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "68": {
+      "school": "Boise State",
+      "records": [
+        {
+          "arena": "ExtraMile Arena",
+          "city": "Boise",
+          "state": "ID",
+          "capacity": 12644,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "ExtraMile Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "36": {
+      "school": "Colorado State",
+      "records": [
+        {
+          "arena": "Moby Arena",
+          "city": "Fort Collins",
+          "state": "CO",
+          "capacity": 8083,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Moby Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "278": {
+      "school": "Fresno State",
+      "records": [
+        {
+          "arena": "Save Mart Center at Fresno State",
+          "city": "Fresno",
+          "state": "CA",
+          "capacity": 15596,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Save Mart Center",
+            "Save Mart Center at Fresno State"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2250": {
+      "school": "Gonzaga",
+      "records": [
+        {
+          "arena": "McCarthey Athletic Center",
+          "city": "Spokane",
+          "state": "WA",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McCarthey Athletic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "204": {
+      "school": "Oregon State",
+      "records": [
+        {
+          "arena": "Gill Coliseum",
+          "city": "Corvallis",
+          "state": "OR",
+          "capacity": 9301,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gill Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "21": {
+      "school": "San Diego State",
+      "records": [
+        {
+          "arena": "Viejas Arena",
+          "city": "San Diego",
+          "state": "CA",
+          "capacity": 12414,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Viejas Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "326": {
+      "school": "Texas State",
+      "records": [
+        {
+          "arena": "Strahan Arena",
+          "city": "San Marcos",
+          "state": "TX",
+          "capacity": 10000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Strahan Arena at the University Events Center",
+            "Strahan Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "328": {
+      "school": "Utah State",
+      "records": [
+        {
+          "arena": "Smith Spectrum",
+          "city": "Logan",
+          "state": "UT",
+          "capacity": 10270,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dee Glen Smith Spectrum",
+            "Smith Spectrum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "265": {
+      "school": "Washington State",
+      "records": [
+        {
+          "arena": "Beasley Coliseum",
+          "city": "Pullman",
+          "state": "WA",
+          "capacity": 12058,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Beasley Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "44": {
+      "school": "American University",
+      "records": [
+        {
+          "arena": "Bender Arena",
+          "city": "Washington",
+          "state": "DC",
+          "capacity": 4500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bender Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "349": {
+      "school": "Army",
+      "records": [
+        {
+          "arena": "Christl Arena",
+          "city": "West Point",
+          "state": "NY",
+          "capacity": 5043,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Christl Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "104": {
+      "school": "Boston University",
+      "records": [
+        {
+          "arena": "Case Gym",
+          "city": "Boston",
+          "state": "MA",
+          "capacity": 1800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Case Gym"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2083": {
+      "school": "Bucknell",
+      "records": [
+        {
+          "arena": "Sojka Pavilion",
+          "city": "Lewisburg",
+          "state": "PA",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Sojka Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2142": {
+      "school": "Colgate",
+      "records": [
+        {
+          "arena": "Cotterell Court",
+          "city": "Hamilton",
+          "state": "NY",
+          "capacity": 1750,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cotterell Court"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "107": {
+      "school": "Holy Cross",
+      "records": [
+        {
+          "arena": "Hart Center at the Luth Athletics Complex",
+          "city": "Worcester",
+          "state": "MA",
+          "capacity": 3536,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hart Center Arena",
+            "Hart Center at the Luth Athletics Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "322": {
+      "school": "Lafayette",
+      "records": [
+        {
+          "arena": "Kirby Sports Center",
+          "city": "Easton",
+          "state": "PA",
+          "capacity": 2453,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Kirby Sports Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2329": {
+      "school": "Lehigh",
+      "records": [
+        {
+          "arena": "Stabler Arena",
+          "city": "Bethlehem",
+          "state": "PA",
+          "capacity": 5600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Stabler Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2352": {
+      "school": "Loyola Maryland",
+      "records": [
+        {
+          "arena": "Reitz Arena",
+          "city": "Baltimore",
+          "state": "MD",
+          "capacity": 2100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reitz Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2426": {
+      "school": "Navy",
+      "records": [
+        {
+          "arena": "Alumni Hall",
+          "city": "Annapolis",
+          "state": "MD",
+          "capacity": 5710,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Alumni Hall (Navy)",
+            "Alumni Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "236": {
+      "school": "Chattanooga",
+      "records": [
+        {
+          "arena": "McKenzie Arena",
+          "city": "Chattanooga",
+          "state": "TN",
+          "capacity": 10995,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McKenzie Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2193": {
+      "school": "East Tennessee State",
+      "records": [
+        {
+          "arena": "Freedom Hall Civic Center",
+          "city": "Johnson City",
+          "state": "TN",
+          "capacity": 6149,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Freedom Hall (TN)",
+            "Freedom Hall Civic Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "231": {
+      "school": "Furman",
+      "records": [
+        {
+          "arena": "Timmons Arena",
+          "city": "Greenville",
+          "state": "SC",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Timmons Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2382": {
+      "school": "Mercer",
+      "records": [
+        {
+          "arena": "Hawkins Arena",
+          "city": "Macon",
+          "state": "GA",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hawkins Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2535": {
+      "school": "Samford",
+      "records": [
+        {
+          "arena": "Pete Hanna Center",
+          "city": "Homewood",
+          "state": "AL",
+          "capacity": 4974,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Pete Hanna Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2635": {
+      "school": "Tennessee Tech",
+      "records": [
+        {
+          "arena": "Hooper Eblen Center",
+          "city": "Cookeville",
+          "state": "TN",
+          "capacity": 9280,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hooper Eblen Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2643": {
+      "school": "The Citadel",
+      "records": [
+        {
+          "arena": "McAlister Field House",
+          "city": "Charleston",
+          "state": "SC",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McAlister Field House"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2430": {
+      "school": "UNC Greensboro",
+      "records": [
+        {
+          "arena": "Bodford Arena",
+          "city": "Greensboro",
+          "state": "NC",
+          "capacity": 2320,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Bodford Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2678": {
+      "school": "VMI",
+      "records": [
+        {
+          "arena": "Cameron Hall",
+          "city": "Lexington",
+          "state": "VA",
+          "capacity": 5029,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cameron Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2717": {
+      "school": "Western Carolina",
+      "records": [
+        {
+          "arena": "Liston B. Ramsey Regional Activity Center",
+          "city": "Cullowhee",
+          "state": "NC",
+          "capacity": 7826,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Ramsey Center",
+            "Liston B. Ramsey Regional Activity Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2747": {
+      "school": "Wofford",
+      "records": [
+        {
+          "arena": "Jerry Richardson Indoor Stadium",
+          "city": "Spartanburg",
+          "state": "SC",
+          "capacity": 3400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jerry Richardson Indoor Stadium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2837": {
+      "school": "East Texas A&M",
+      "records": [
+        {
+          "arena": "The Field House",
+          "city": "Commerce",
+          "state": "TX",
+          "capacity": 3055,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Field House"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2277": {
+      "school": "Houston Christian",
+      "records": [
+        {
+          "arena": "Sharp Gymnasium",
+          "city": "Houston",
+          "state": "TX",
+          "capacity": 1000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Sharp Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2916": {
+      "school": "Incarnate Word",
+      "records": [
+        {
+          "arena": "McDermott Center",
+          "city": "San Antonio",
+          "state": "TX",
+          "capacity": 2000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "McDermott Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2320": {
+      "school": "Lamar",
+      "records": [
+        {
+          "arena": "Neches Federal Credit Union Arena at the Montagne Center",
+          "city": "Beaumont",
+          "state": "TX",
+          "capacity": 10080,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Montagne Center",
+            "Neches Federal Credit Union Arena at the Montagne Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2443": {
+      "school": "LSU New Orleans",
+      "records": [
+        {
+          "arena": "Lakefront Arena",
+          "city": "New Orleans",
+          "state": "LA",
+          "capacity": 8933,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lakefront Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2377": {
+      "school": "McNeese",
+      "records": [
+        {
+          "arena": "Townsley Law Arena",
+          "city": "Lake Charles",
+          "state": "LA",
+          "capacity": 4242,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Townsley Law Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2447": {
+      "school": "Nicholls",
+      "records": [
+        {
+          "arena": "Stopher Gymnasium",
+          "city": "Thibodaux",
+          "state": "LA",
+          "capacity": 3800,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "David R. Stopher Gymnasium",
+            "Stopher Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2466": {
+      "school": "Northwestern State",
+      "records": [
+        {
+          "arena": "Prather Coliseum",
+          "city": "Natchitoches",
+          "state": "LA",
+          "capacity": 3900,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Prather Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2545": {
+      "school": "SE Louisiana",
+      "records": [
+        {
+          "arena": "Pride Roofing University Center",
+          "city": "Hammond",
+          "state": "LA",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "University Center",
+            "Pride Roofing University Center"
+          ],
+          "note": "Naming-rights name. ESPN still says University Center.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2617": {
+      "school": "Stephen F. Austin",
+      "records": [
+        {
+          "arena": "William R. Johnson Coliseum",
+          "city": "Nacogdoches",
+          "state": "TX",
+          "capacity": 7203,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "William R. Johnson Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "357": {
+      "school": "Texas A&M-Corpus Christi",
+      "records": [
+        {
+          "arena": "Hilliard Center",
+          "city": "Corpus Christi",
+          "state": "TX",
+          "capacity": 8000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hilliard Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "292": {
+      "school": "UT Rio Grande Valley",
+      "records": [
+        {
+          "arena": "UTRGV Fieldhouse",
+          "city": "Edinburg",
+          "state": "TX",
+          "capacity": 2500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "UTRGV Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2010": {
+      "school": "Alabama A&M",
+      "records": [
+        {
+          "arena": "Alabama A&M Events Center",
+          "city": "Huntsville",
+          "state": "AL",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Event Center",
+            "Alabama A&M Events Center"
+          ],
+          "note": "ESPN shortens the name to Event Center.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2011": {
+      "school": "Alabama State",
+      "records": [
+        {
+          "arena": "Dunn-Oliver Acadome",
+          "city": "Montgomery",
+          "state": "AL",
+          "capacity": 7400,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Dunn-Oliver Acadome"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2016": {
+      "school": "Alcorn State",
+      "records": [
+        {
+          "arena": "Davey Whitney Complex",
+          "city": "Lorman",
+          "state": "MS",
+          "capacity": 7000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Davey L. Whitney Complex",
+            "Davey Whitney Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2029": {
+      "school": "Arkansas-Pine Bluff",
+      "records": [
+        {
+          "arena": "H.O. Clemmons Arena",
+          "city": "Pine Bluff",
+          "state": "AR",
+          "capacity": 4100,
+          "source": "https://uapblionsroar.com/facilities/h-o-clemmons-arena/16",
+          "venues": [
+            "H.O. Clemmons Arena"
+          ],
+          "note": "Athletics page says 4,100. Wikipedia list names the K. L. Johnson Complex at 4,500.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2065": {
+      "school": "Bethune-Cookman",
+      "records": [
+        {
+          "arena": "Moore Gymnasium",
+          "city": "Daytona Beach",
+          "state": "FL",
+          "capacity": 3000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Moore Gymnasium (FL)",
+            "Moore Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "50": {
+      "school": "Florida A&M",
+      "records": [
+        {
+          "arena": "Al Lawson Center",
+          "city": "Tallahassee",
+          "state": "FL",
+          "capacity": 9639,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Al Lawson Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2755": {
+      "school": "Grambling",
+      "records": [
+        {
+          "arena": "Fredrick C. Hobdy Assembly Center",
+          "city": "Grambling",
+          "state": "LA",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Fredrick C. Hobdy Assembly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2296": {
+      "school": "Jackson State",
+      "records": [
+        {
+          "arena": "Williams Assembly Center",
+          "city": "Jackson",
+          "state": "MS",
+          "capacity": 8000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lee E. Williams Athletics and Assembly Center",
+            "Williams Assembly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2400": {
+      "school": "Mississippi Valley State",
+      "records": [
+        {
+          "arena": "Harrison HPER Complex",
+          "city": "Itta Bena",
+          "state": "MS",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "R.W. Harrison HPER Complex",
+            "Harrison HPER Complex"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2504": {
+      "school": "Prairie View A&M",
+      "records": [
+        {
+          "arena": "William J. Nicks Building",
+          "city": "Prairie View",
+          "state": "TX",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "William J. Nicks Building"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2582": {
+      "school": "Southern",
+      "records": [
+        {
+          "arena": "F. G. Clark Activity Center",
+          "city": "Baton Rouge",
+          "state": "LA",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "F.G. Clark Activity Center",
+            "F. G. Clark Activity Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2640": {
+      "school": "Texas Southern",
+      "records": [
+        {
+          "arena": "H&PE Arena",
+          "city": "Houston",
+          "state": "TX",
+          "capacity": 8100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "H&PE Arena",
+            "Health and Physical Education Arena"
+          ],
+          "note": "Wikipedia list name is Health and Physical Education Arena, capacity 8,100.",
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "140": {
+      "school": "Kansas City",
+      "records": [
+        {
+          "arena": "Swinney Recreation Center",
+          "city": "Kansas City",
+          "state": "MO",
+          "capacity": 1500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Swinney Center",
+            "Swinney Recreation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "155": {
+      "school": "North Dakota",
+      "records": [
+        {
+          "arena": "Betty Engelstad Sioux Center",
+          "city": "Grand Forks",
+          "state": "ND",
+          "capacity": 3300,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Betty Engelstad Sioux Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2449": {
+      "school": "North Dakota State",
+      "records": [
+        {
+          "arena": "Scheels Center",
+          "city": "Fargo",
+          "state": "ND",
+          "capacity": 5460,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Scheels Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2437": {
+      "school": "Omaha",
+      "records": [
+        {
+          "arena": "Baxter Arena",
+          "city": "Omaha",
+          "state": "NE",
+          "capacity": 7898,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Baxter Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "198": {
+      "school": "Oral Roberts",
+      "records": [
+        {
+          "arena": "Mabee Center",
+          "city": "Tulsa",
+          "state": "OK",
+          "capacity": 10154,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mabee Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "233": {
+      "school": "South Dakota",
+      "records": [
+        {
+          "arena": "Sanford Coyote Sports Center",
+          "city": "Vermillion",
+          "state": "SD",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Sanford Coyote Sports Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2571": {
+      "school": "South Dakota State",
+      "records": [
+        {
+          "arena": "First Bank and Trust Arena",
+          "city": "Brookings",
+          "state": "SD",
+          "capacity": 6500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "First Bank & Trust Arena",
+            "First Bank and Trust Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2900": {
+      "school": "St. Thomas",
+      "records": [
+        {
+          "arena": "Lee & Penny Anderson Arena",
+          "city": "Saint Paul",
+          "state": "MN",
+          "capacity": 5000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Lee & Penny Anderson Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2026": {
+      "school": "App State",
+      "records": [
+        {
+          "arena": "George M. Holmes Convocation Center",
+          "city": "Boone",
+          "state": "NC",
+          "capacity": 8325,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Holmes Convocation Center",
+            "George M. Holmes Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2032": {
+      "school": "Arkansas State",
+      "records": [
+        {
+          "arena": "First National Bank Arena",
+          "city": "Jonesboro",
+          "state": "AR",
+          "capacity": 10038,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "First National Bank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "324": {
+      "school": "Coastal Carolina",
+      "records": [
+        {
+          "arena": "HTC Center",
+          "city": "Conway",
+          "state": "SC",
+          "capacity": 3212,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The HTC Center",
+            "HTC Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "290": {
+      "school": "Georgia Southern",
+      "records": [
+        {
+          "arena": "Jack and Ruth Ann Hill Convocation Center",
+          "city": "Statesboro",
+          "state": "GA",
+          "capacity": 5500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jack and Ruth Ann Hill Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2247": {
+      "school": "Georgia State",
+      "records": [
+        {
+          "arena": "Georgia State Convocation Center",
+          "city": "Atlanta",
+          "state": "GA",
+          "capacity": 7500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "GSU Convocation Center",
+            "Georgia State Convocation Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "256": {
+      "school": "James Madison",
+      "records": [
+        {
+          "arena": "Atlantic Union Bank Center",
+          "city": "Harrisonburg",
+          "state": "VA",
+          "capacity": 8500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Atlantic Union Bank Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "309": {
+      "school": "Louisiana",
+      "records": [
+        {
+          "arena": "Cajundome",
+          "city": "Lafayette",
+          "state": "LA",
+          "capacity": 13500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cajundome"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2348": {
+      "school": "Louisiana Tech",
+      "records": [
+        {
+          "arena": "Thomas Assembly Center",
+          "city": "Ruston",
+          "state": "LA",
+          "capacity": 8000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Thomas Assembly Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "276": {
+      "school": "Marshall",
+      "records": [
+        {
+          "arena": "Cam Henderson Center",
+          "city": "Huntington",
+          "state": "WV",
+          "capacity": 9048,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Cam Henderson Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "295": {
+      "school": "Old Dominion",
+      "records": [
+        {
+          "arena": "Chartway Arena",
+          "city": "Norfolk",
+          "state": "VA",
+          "capacity": 8472,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Chartway Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "6": {
+      "school": "South Alabama",
+      "records": [
+        {
+          "arena": "Mitchell Center",
+          "city": "Mobile",
+          "state": "AL",
+          "capacity": 10041,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Mitchell Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2572": {
+      "school": "Southern Miss",
+      "records": [
+        {
+          "arena": "Reed Green Coliseum",
+          "city": "Hattiesburg",
+          "state": "MS",
+          "capacity": 8095,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Reed Green Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2653": {
+      "school": "Troy",
+      "records": [
+        {
+          "arena": "Trojan Arena",
+          "city": "Troy",
+          "state": "AL",
+          "capacity": 5200,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Trojan Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2433": {
+      "school": "UL Monroe",
+      "records": [
+        {
+          "arena": "b1Bank Fant Coliseum",
+          "city": "Monroe",
+          "state": "LA",
+          "capacity": 7085,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "b1Bank Fant Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2000": {
+      "school": "Abilene Christian",
+      "records": [
+        {
+          "arena": "Moody Coliseum",
+          "city": "Abilene",
+          "state": "TX",
+          "capacity": 3600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Moody Coliseum (Abilene)",
+            "Moody Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2046": {
+      "school": "Austin Peay",
+      "records": [
+        {
+          "arena": "F&M Bank Arena",
+          "city": "Clarksville",
+          "state": "TN",
+          "capacity": 5500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "F&M Bank Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2110": {
+      "school": "Central Arkansas",
+      "records": [
+        {
+          "arena": "Farris Center",
+          "city": "Conway",
+          "state": "AR",
+          "capacity": 6000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Farris Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2198": {
+      "school": "Eastern Kentucky",
+      "records": [
+        {
+          "arena": "Baptist Health Arena",
+          "city": "Richmond",
+          "state": "KY",
+          "capacity": 6500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Baptist Health Arena"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2031": {
+      "school": "Little Rock",
+      "records": [
+        {
+          "arena": "Jack Stephens Center",
+          "city": "Little Rock",
+          "state": "AR",
+          "capacity": 5600,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jack Stephens Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2453": {
+      "school": "North Alabama",
+      "records": [
+        {
+          "arena": "Flowers Hall",
+          "city": "Florence",
+          "state": "AL",
+          "capacity": 4000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "CB&S Bank Arena at Flowers Hall",
+            "Flowers Hall"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2627": {
+      "school": "Tarleton State",
+      "records": [
+        {
+          "arena": "EECU Center",
+          "city": "Stephenville",
+          "state": "TX",
+          "capacity": 8000,
+          "source": "https://tarletonsports.com/sports/2024/1/5/GEN_0824093159.aspx",
+          "venues": [
+            "EECU Center"
+          ],
+          "seasons": [
+            2027
+          ],
+          "note": "Basketball capacity 8,000 on the athletics page and the Wikipedia list. Concert capacity is higher and is not used."
+        },
+        {
+          "arena": "Wisdom Gym",
+          "city": "Stephenville",
+          "state": "TX",
+          "capacity": 3000,
+          "source": "https://tarletonsports.com/sports/2009/8/24/MBB_0824092714.aspx",
+          "venues": [
+            "Wisdom Gym"
+          ],
+          "seasons": [
+            2026
+          ],
+          "note": "2025-26 counted home, before the move to the EECU Center. Athletics page says 3,000."
+        }
+      ]
+    },
+    "250": {
+      "school": "UT Arlington",
+      "records": [
+        {
+          "arena": "College Park Center",
+          "city": "Arlington",
+          "state": "TX",
+          "capacity": 7000,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "College Park Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2698": {
+      "school": "West Georgia",
+      "records": [
+        {
+          "arena": "The Coliseum",
+          "city": "Carrollton",
+          "state": "GA",
+          "capacity": 5953,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Coliseum"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2172": {
+      "school": "Denver",
+      "records": [
+        {
+          "arena": "Hamilton Gymnasium",
+          "city": "Denver",
+          "state": "CO",
+          "capacity": 2500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Hamilton Gymnasium"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2351": {
+      "school": "Loyola Marymount",
+      "records": [
+        {
+          "arena": "Gersten Pavilion",
+          "city": "Los Angeles",
+          "state": "CA",
+          "capacity": 3900,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Gersten Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "279": {
+      "school": "Pacific",
+      "records": [
+        {
+          "arena": "Alex G. Spanos Center",
+          "city": "Stockton",
+          "state": "CA",
+          "capacity": 6150,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Alex G. Spanos Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2492": {
+      "school": "Pepperdine",
+      "records": [
+        {
+          "arena": "Firestone Fieldhouse",
+          "city": "Malibu",
+          "state": "CA",
+          "capacity": 3104,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Firestone Fieldhouse"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2501": {
+      "school": "Portland",
+      "records": [
+        {
+          "arena": "Chiles Center",
+          "city": "Portland",
+          "state": "OR",
+          "capacity": 4852,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Chiles Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2608": {
+      "school": "Saint Mary's",
+      "records": [
+        {
+          "arena": "University Credit Union Pavilion",
+          "city": "Moraga",
+          "state": "CA",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "University Credit Union Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "301": {
+      "school": "San Diego",
+      "records": [
+        {
+          "arena": "Jenny Craig Pavilion",
+          "city": "San Diego",
+          "state": "CA",
+          "capacity": 5100,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Jenny Craig Pavilion"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2539": {
+      "school": "San Francisco",
+      "records": [
+        {
+          "arena": "The Sobrato Center",
+          "city": "San Francisco",
+          "state": "CA",
+          "capacity": 3005,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "The Sobrato Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2541": {
+      "school": "Santa Clara",
+      "records": [
+        {
+          "arena": "Leavey Center",
+          "city": "Santa Clara",
+          "state": "CA",
+          "capacity": 4500,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Leavey Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2547": {
+      "school": "Seattle U",
+      "records": [
+        {
+          "arena": "Redhawk Center",
+          "city": "Seattle",
+          "state": "WA",
+          "capacity": 999,
+          "source": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_basketball_arenas",
+          "venues": [
+            "Redhawk Center"
+          ],
+          "seasons": [
+            2026,
+            2027
+          ]
+        }
+      ]
+    },
+    "2598": {
+      "school": "Saint Francis",
+      "records": [
+        {
+          "arena": "DeGol Arena",
+          "city": "Loretto",
+          "state": "PA",
+          "capacity": 3500,
+          "source": "https://en.wikipedia.org/wiki/DeGol_Arena",
+          "venues": [
+            "DeGol Arena"
+          ],
+          "seasons": [
+            2026
+          ],
+          "note": "In the 2025-26 Division I cache and not in the 2026-27 cache. The current arenas list no longer includes Saint Francis. The DeGol Arena article lists a capacity of 3,500."
+        }
+      ]
+    }
+  }
+}
