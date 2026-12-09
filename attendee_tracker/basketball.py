@@ -23,6 +23,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
+from attendee_tracker.basketball_arenas import capacity_percent, resolve_arena
 from attendee_tracker.conferences import conference_key
 from attendee_tracker.config import data_dir
 
@@ -620,10 +621,27 @@ def record_label(wins: int | None, losses: int | None) -> str | None:
     return f"{wins}-{losses}"
 
 
-def _school_summary(team: dict, games: list[dict]) -> dict:
+def _counted_venue(games: list[dict]) -> str | None:
+    names = [game.get("venue") for game in games if game.get("venue")]
+    if not names:
+        return None
+    return Counter(names).most_common(1)[0][0]
+
+
+def _arena_for_team(team: dict, games: list[dict], season: int | None) -> dict | None:
+    return resolve_arena(team.get("id"), season, _counted_venue(games))
+
+
+def _school_summary(team: dict, games: list[dict], season: int | None = None) -> dict:
     ordered = sorted(games, key=lambda game: (game.get("date") or "", game.get("id") or ""))
     reported = [game["attendance"] for game in ordered if isinstance(game.get("attendance"), int) and game["attendance"] > 0]
     unreported = [game for game in ordered if game.get("attendance") is None]
+    arena = _arena_for_team(team, ordered, season)
+    capacity = arena.get("capacity") if arena else None
+    if not isinstance(capacity, int) or capacity <= 0:
+        capacity = None
+    fill = [capacity_percent(crowd, capacity) for crowd in reported]
+    fill = [value for value in fill if value is not None]
     last = ordered[-1] if ordered else None
     last_status = "awaiting"
     last_attendance = None
@@ -667,6 +685,12 @@ def _school_summary(team: dict, games: list[dict]) -> dict:
         "last_home_opponent": last.get("away_school") if last else None,
         "last_home_date": last.get("date") if last else None,
         "off_arena_count": len(team.get("off_arena_games") or []),
+        "arena": arena.get("arena") if arena else None,
+        "city": arena.get("city") if arena else None,
+        "state": arena.get("state") if arena else None,
+        "capacity": capacity,
+        "arena_source": arena.get("source") if arena else None,
+        "avg_capacity_pct": (sum(fill) / len(fill)) if fill else None,
     }
 
 
@@ -778,7 +802,11 @@ def assemble_season(cache: dict) -> dict:
     games_by_home: dict[str, list[dict]] = defaultdict(list)
     for game in cache.get("games") or []:
         games_by_home[game["home_id"]].append(game)
-    schools = [_school_summary(team, games_by_home.get(team["id"], [])) for team in cache.get("teams") or []]
+    season = cache.get("season")
+    schools = [
+        _school_summary(team, games_by_home.get(team["id"], []), season)
+        for team in cache.get("teams") or []
+    ]
     averages = pooled_conference_averages(cache)
     orders = {}
     for sort in ("attendance", "record", "name"):
@@ -809,8 +837,11 @@ def assemble_school(cache: dict, slug: str) -> dict | None:
     if team is None:
         return None
     games = [game for game in cache.get("games") or [] if game.get("home_id") == team["id"]]
-    summary = _school_summary(team, games)
-    summary["home_games"] = [_school_game(game) for game in sorted(games, key=lambda row: (row.get("date") or "", row.get("id") or ""))]
+    summary = _school_summary(team, games, cache.get("season"))
+    summary["home_games"] = [
+        _school_game(game, summary.get("capacity"), summary.get("arena_source"))
+        for game in sorted(games, key=lambda row: (row.get("date") or "", row.get("id") or ""))
+    ]
     summary["off_arena_games"] = list(team.get("off_arena_games") or [])
     return {
         "meta": _meta(cache, None),
@@ -818,14 +849,14 @@ def assemble_school(cache: dict, slug: str) -> dict | None:
     }
 
 
-def _school_game(game: dict) -> dict:
+def _school_game(game: dict, capacity: int | None = None, capacity_source_url: str | None = None) -> dict:
     attendance = game.get("attendance")
     if not isinstance(attendance, int) or attendance <= 0:
         attendance = None
     opponent = game.get("away_school") or "Opponent"
     when = game.get("date") or ""
     status = "reported" if attendance is not None else "not_reported"
-    return {
+    payload = {
         "id": game.get("id"),
         "date": game.get("date"),
         "opponent": opponent,
@@ -841,6 +872,12 @@ def _school_game(game: dict) -> dict:
         "label": opponent,
         "start_date": when,
     }
+    if isinstance(capacity, int) and capacity > 0:
+        payload["capacity"] = capacity
+        payload["capacity_pct"] = capacity_percent(attendance, capacity)
+        payload["capacity_source"] = "home_arena"
+        payload["capacity_source_url"] = capacity_source_url
+    return payload
 
 
 def _meta(cache: dict, team_count: int | None) -> dict:

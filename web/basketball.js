@@ -224,7 +224,7 @@ function paintBasketballHome(payload) {
     h("p", { class: "muted", text: basketballFootLine(meta, payload.attendance) }),
     howItWorks("Which games count", [
       h("p", { text: meta.attendance_note }),
-      h("p", { text: "Arena capacity is not shown. ESPN does not publish it on the scoreboard, and a fill percentage would have to be guessed." }),
+      h("p", { text: "Arena name and maximum capacity are the building those counted home games are played in. Capacities are sourced, most of them from the Wikipedia list of Division I basketball arenas, and from a school athletics site when that list names a different building or an older capacity. A fill percentage is reported attendance divided by that capacity. A figure over 100% is shown as reported. A capacity that could not be verified is left blank." }),
     ]),
   );
   motionLists(view, true);
@@ -254,9 +254,11 @@ function basketballCard(school, seasonYear) {
       h("span", { class: "pill", text: school.record || "Record unavailable" }),
       missing,
     ]),
+    h("p", { class: "capacity", text: basketballCapacityLine(school), title: arenaSourceTitle(school) }),
     h("div", { class: "pins" }, [
       pin("Season avg", avgText, basketballAvgMeta(school), {
         value: avgText === "—" ? null : { key: `${scope}:avg`, value: Number(school.avg_home_attendance), kind: "int" },
+        meta: basketballFillCount(school, scope),
       }),
       pin("Last home", lastText, basketballLastMeta(school), {
         value: lastText === "—" ? null : { key: `${scope}:last`, value: Number(school.last_home_attendance), kind: "int" },
@@ -275,10 +277,37 @@ function basketballAvgMeta(school) {
     if (school.unreported_home_games || school.last_home_attendance_status === "not_reported") return "Not reported";
     return "Awaiting attendance";
   }
+  if (school.avg_capacity_pct != null) return `${formatPct(school.avg_capacity_pct)} full`;
   if (school.unreported_home_games) {
     return `${school.reported_home_games} reported · ${school.unreported_home_games} not reported`;
   }
   return `${school.reported_home_games} reported`;
+}
+
+function basketballFillCount(school, scope) {
+  const meta = basketballAvgMeta(school);
+  if (school.avg_capacity_pct == null || !String(meta).endsWith("% full")) return null;
+  return { key: `${scope}:fill`, value: Number(school.avg_capacity_pct), kind: "pct-full" };
+}
+
+function basketballCapacityLine(school) {
+  if (school.capacity == null) {
+    return school.arena ? `${school.arena} · max capacity not reported` : "Max capacity not reported";
+  }
+  return `Max capacity ${formatInt(school.capacity)}${school.arena ? ` · ${school.arena}` : ""}`;
+}
+
+function basketballArenaLine(school) {
+  const place = [school.city, school.state].filter(Boolean).join(", ");
+  const name = school.arena || "Home arena";
+  if (school.capacity == null) {
+    return `${name} · max capacity not reported${place ? ` · ${place}` : ""}`;
+  }
+  return `${name} · max capacity ${formatInt(school.capacity)}${place ? ` · ${place}` : ""}`;
+}
+
+function arenaSourceTitle(school) {
+  return school.arena_source ? `Source: ${school.arena_source}` : null;
 }
 
 function basketballLastValue(school) {
@@ -347,10 +376,13 @@ function paintBasketballSchool(detail, seasonYear) {
           h("span", { class: "pill", text: school.record || "Record unavailable" }),
           school.mascot ? h("span", { class: "pill quiet", text: school.mascot }) : null,
         ]),
-        h("p", { class: "muted", text: `${meta.label} home games at this team's arena.` }),
+        h("p", { class: "capacity", text: basketballArenaLine(school), title: arenaSourceTitle(school) }),
         school.off_arena_count ? h("p", { class: "muted", text: offArenaNote(school) }) : null,
         h("div", { class: "pins" }, [
-          pin("Season avg", basketballAvgValue(school), basketballAvgMeta(school)),
+          pin("Season avg", basketballAvgValue(school), basketballAvgMeta(school), {
+            value: basketballAvgValue(school) === "—" ? null : { key: `bball-school:${seasonYear}:${school.slug}:avg`, value: Number(school.avg_home_attendance), kind: "int" },
+            meta: basketballFillCount(school, `bball-school:${seasonYear}:${school.slug}`),
+          }),
           pin("Last home", basketballLastValue(school), basketballLastMeta(school)),
         ]),
       ]),
@@ -404,6 +436,7 @@ function basketballGameTable(games) {
       h("th", { text: "Opponent" }),
       h("th", { text: "Result" }),
       h("th", { class: "num", text: "Attendance" }),
+      h("th", { class: "num", text: "Capacity" }),
       h("th", { text: "Status" }),
     ])]),
     h("tbody", {}, games.map((game) => h("tr", {}, [
@@ -411,6 +444,7 @@ function basketballGameTable(games) {
       h("td", { text: game.season_type === "postseason" ? `${game.opponent} · postseason` : game.opponent }),
       h("td", { text: basketballResult(game) }),
       h("td", { class: "num", text: game.attendance_status === "reported" ? formatInt(game.attendance) : "—" }),
+      h("td", { class: "num", text: game.capacity_pct == null ? "—" : formatPct(game.capacity_pct) }),
       h("td", {}, [h("span", {
         class: game.attendance_status === "reported" ? "pill" : "pill warn",
         text: game.attendance_status === "reported" ? "Reported" : "Attendance not reported",
@@ -470,7 +504,8 @@ function drawBasketballChart(school, games) {
             label(context) {
               const game = games[context.dataIndex];
               if (!game || game.attendance_status !== "reported") return "Attendance not reported";
-              return formatInt(game.attendance);
+              const pct = game.capacity_pct == null ? "" : ` · ${formatPct(game.capacity_pct)} of capacity`;
+              return `${formatInt(game.attendance)}${pct}`;
             },
           },
         },
