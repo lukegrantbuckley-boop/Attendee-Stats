@@ -26,6 +26,7 @@ from attendee_tracker.business_news import load_business_news, safe_slug
 from attendee_tracker.config import load_dotenv, season_year
 from attendee_tracker.history import HistoryWindowError, assemble_history, find_school, validate_window
 from attendee_tracker.revenue import UnknownSchool, school_revenue
+from attendee_tracker.sport_lean import SportLeanError, load_comparison
 from attendee_tracker.store import live_path, load_live, load_sample, sample_path
 from attendee_tracker.valuations import ValuationsError, list_valuations
 
@@ -276,6 +277,25 @@ def basketball_school(slug: str, year: int | None = None):
             status_code=404,
         )
     return payload
+
+
+@app.get("/api/analysis/sport-lean")
+def sport_lean(football_year: int | None = None):
+    """Football home fill against the same school's men's basketball fill.
+
+    This season pairs the football year with the basketball season that
+    starts that fall. Sample attendance is not used.
+    """
+    year = season_year() if football_year is None else football_year
+    if year < 1869 or year > 2100:
+        return JSONResponse(
+            {"error": "bad_year", "message": "Season year must be between 1869 and 2100."},
+            status_code=400,
+        )
+    try:
+        return load_comparison(year)
+    except SportLeanError as exc:
+        return JSONResponse({"error": exc.code, "message": exc.message}, status_code=exc.status)
 
 
 @app.get("/api/revenue/{slug}")

@@ -2,7 +2,8 @@
    Business headlines load separately from /api/school/{slug}/business-news.
    Power football valuations load from /api/valuations.
    Men's basketball valuations load from /api/basketball/valuations.
-   Football revenue loads from /api/revenue/{slug} when a school page opens. */
+   Football revenue loads from /api/revenue/{slug} when a school page opens.
+   Football-versus-basketball fill loads from /api/analysis/sport-lean. */
 
 const view = document.querySelector("#view");
 const banner = document.querySelector("#banner");
@@ -1258,6 +1259,7 @@ function renderAnalysis() {
       : null,
     loyaltySection(),
     proStadiumSection(analysis),
+    sportLeanSection(),
     growthSection(meta.season),
     scatterSection(),
     h("section", { class: "panel" }, [
@@ -1291,10 +1293,29 @@ function renderAnalysis() {
   );
   paintLoyalty();
   paintScatter();
+  paintSportLean();
 }
 
 let scatterRange = "this";
 let scatterToken = 0;
+
+let leanRange = "this";
+let leanToken = 0;
+let leanLabel = "all";
+let leanConference = "all";
+let leanSort = { key: "gap", dir: "desc" };
+const leanPayloads = new Map();
+const LEAN_FOOTBALL = "Football School";
+const LEAN_BASKETBALL = "Basketball School";
+const LEAN_BOTH = "Football & Basketball School";
+const LEAN_NEUTRAL = "No clear lean";
+const LEAN_ORDER = [LEAN_FOOTBALL, LEAN_BASKETBALL, LEAN_BOTH, LEAN_NEUTRAL];
+const LEAN_STYLE = {
+  [LEAN_FOOTBALL]: { key: "football", color: "#1f5fa8", shape: "triangle" },
+  [LEAN_BASKETBALL]: { key: "basketball", color: "#b3261e", shape: "rectRot" },
+  [LEAN_BOTH]: { key: "both", color: "#0e7c4a", shape: "circle" },
+  [LEAN_NEUTRAL]: { key: "neutral", color: "#6b7078", shape: "rect" },
+};
 
 function scatterSection() {
   const endYear = Number(payload.meta.season);
@@ -1386,6 +1407,619 @@ function destroyScatter() {
     else kept.push(chart);
   });
   charts = kept;
+}
+
+function sportLeanSection() {
+  const endYear = Number(payload.meta.season);
+  const year = leanRange === RANGE_LAST ? previousSeasonYear(endYear) : endYear;
+  return h("section", { class: "panel", id: "sport-lean" }, [
+    h("div", { class: "range-bar" }, [
+      segment("Comparison season", [
+        ["this", "This season"],
+        [RANGE_LAST, "Last season"],
+      ], leanRange, (value) => {
+        leanRange = value;
+        document.querySelectorAll("#sport-lean .segment button").forEach((button) => {
+          const selected = value === RANGE_LAST ? "Last season" : "This season";
+          button.setAttribute("aria-pressed", button.textContent.trim() === selected ? "true" : "false");
+        });
+        paintSportLean();
+      }),
+      h("p", { class: "muted range-hint", id: "lean-hint", text: leanPayloads.has(year) ? leanHint(leanPayloads.get(year)) : "" }),
+    ]),
+    h("h3", { text: "Football school or basketball school?" }),
+    h("p", { class: "sublede", text: "Average home capacity filled, football against the same school's men's basketball team." }),
+    h("div", { id: "lean-body" }),
+  ]);
+}
+
+function paintSportLean() {
+  const token = ++leanToken;
+  const endYear = Number(payload.meta.season);
+  const year = leanRange === RANGE_LAST ? previousSeasonYear(endYear) : endYear;
+  const hint = document.getElementById("lean-hint");
+  const node = document.getElementById("lean-body");
+  if (!node) return;
+  if (!leanPayloads.has(year)) {
+    if (hint) hint.textContent = `Loading ${year}…`;
+    node.replaceChildren(h("p", { class: "loading", text: "Loading the football and basketball comparison…" }));
+  }
+  loadSportLean(year).then((body) => {
+    if (token !== leanToken) return;
+    renderSportLean(body, true);
+  }).catch((error) => {
+    if (token !== leanToken) return;
+    destroyLeanChart();
+    const hintNode = document.getElementById("lean-hint");
+    if (hintNode) hintNode.textContent = "That comparison is not available.";
+    const current = document.getElementById("lean-body");
+    if (!current) return;
+    current.replaceChildren(h("div", { class: "error" }, [
+      h("h2", { text: "The comparison is not available" }),
+      h("p", { text: error.message || "Football and basketball could not be paired." }),
+    ]));
+  });
+}
+
+async function loadSportLean(year) {
+  if (leanPayloads.has(year)) return leanPayloads.get(year);
+  const response = await fetch(`/api/analysis/sport-lean?football_year=${encodeURIComponent(year)}`);
+  const body = await response.json();
+  if (!response.ok || body.error) {
+    throw new Error(body.message || "The comparison could not be loaded.");
+  }
+  leanPayloads.set(year, body);
+  return body;
+}
+
+function renderSportLean(body, animate) {
+  const hint = document.getElementById("lean-hint");
+  if (hint) hint.textContent = leanHint(body);
+  const node = document.getElementById("lean-body");
+  if (!node) return;
+  destroyLeanChart();
+  if (body.omitted === "covid") {
+    node.replaceChildren(h("p", { text: body.note || "2020 is omitted as the COVID season." }));
+    return;
+  }
+  const schools = body.schools || [];
+  const conferences = body.conferences || [];
+  if (leanConference !== "all" && !conferences.some((row) => row.name === leanConference)) leanConference = "all";
+  if (leanLabel !== "all" && !schools.some((row) => row.label === leanLabel)) leanLabel = "all";
+  const shown = leanFiltered(schools);
+  const thresholds = body.thresholds || {};
+  const minGames = thresholds.min_home_games || 3;
+  fill(node,
+    body.note ? h("p", { class: "lean-early", text: body.note }) : null,
+    h("div", { class: "lean-rules" }, (body.rules || []).map((paragraph) => h("p", { text: paragraph }))),
+    h("div", { class: "stats lean-stats" }, [
+      leanStat(body, "football_school", LEAN_FOOTBALL, "Football schools"),
+      leanStat(body, "basketball_school", LEAN_BASKETBALL, "Basketball schools"),
+      leanStat(body, "both", LEAN_BOTH, "Both sports"),
+      leanStat(body, "no_clear_lean", LEAN_NEUTRAL, "No clear lean"),
+    ]),
+    schools.length
+      ? h("div", { class: "chart-wrap lean-chart" }, [
+        h("canvas", { id: "sport-lean-chart", role: "img", "aria-label": leanChartLabel(body) }),
+      ])
+      : h("p", { text: "No school has enough reported games in both sports to plot yet." }),
+    schools.length ? h("ul", { class: "lean-key" }, LEAN_ORDER.map((label) => leanKeyItem(label))) : null,
+    schools.length ? h("p", { class: "muted lean-zone-note", text: leanZoneNote(body) }) : null,
+    schools.length ? leanToolbar(body, shown.length, schools.length) : null,
+    h("div", { id: "lean-list" }, [leanBoard(shown)]),
+    leanExclusions(body, minGames),
+  );
+  if (schools.length) drawSportLean(shown, schools, thresholds, animate);
+  const list = document.getElementById("lean-list");
+  if (list && animate) afterPartial(list);
+}
+
+function leanHint(body) {
+  if (!body) return "";
+  if (body.omitted === "covid") return body.note || "2020 is omitted as the COVID season.";
+  return body.pairing || "";
+}
+
+function leanStat(body, countKey, label, caption) {
+  const style = LEAN_STYLE[label] || LEAN_STYLE[LEAN_NEUTRAL];
+  const value = (body.counts && body.counts[countKey]) || 0;
+  const year = body.football_season;
+  return h("div", { class: `stat lean-${style.key}` }, [
+    h("b", countProps(String(value), {
+      key: `lean:${year}:${countKey}`,
+      value,
+      kind: "int",
+    })),
+    h("span", { text: caption }),
+  ]);
+}
+
+function leanChartLabel(body) {
+  const counts = body.counts || {};
+  const gap = (body.thresholds && body.thresholds.gap_points) || 15;
+  return [
+    "Scatter plot of football home fill against basketball home fill.",
+    `${counts.football_school || 0} football schools, ${counts.basketball_school || 0} basketball schools,`,
+    `${counts.both || 0} football and basketball schools, and ${counts.no_clear_lean || 0} with no clear lean.`,
+    `Shaded bands use a ${gap} point gap.`,
+  ].join(" ");
+}
+
+function leanZoneNote(body) {
+  const gap = body.thresholds.gap_points;
+  const both = Math.round(body.thresholds.both_min_fill * 100);
+  const cap = Math.round(body.thresholds.fill_cap * 100);
+  return `Blue is a football fill at least ${gap} points higher. Red is a basketball fill at least ${gap} points higher. Green is within ${gap} points and at least ${both}% in both. The dashed line is an equal fill. A dot can sit past ${cap}% when the reported average is over capacity. The label caps each sport at ${cap}%.`;
+}
+
+function leanKeyItem(label) {
+  const style = LEAN_STYLE[label];
+  return h("li", { class: `lean-${style.key}` }, [
+    h("span", { class: "lean-mark", "aria-hidden": "true" }),
+    h("span", { text: label }),
+  ]);
+}
+
+function leanToolbar(body, shown, total) {
+  const counts = body.counts || {};
+  const labelOptions = [["all", `All ${counts.classified || total}`]];
+  const chipCount = {
+    [LEAN_FOOTBALL]: counts.football_school || 0,
+    [LEAN_BASKETBALL]: counts.basketball_school || 0,
+    [LEAN_BOTH]: counts.both || 0,
+    [LEAN_NEUTRAL]: counts.no_clear_lean || 0,
+  };
+  LEAN_ORDER.forEach((label) => {
+    if (chipCount[label]) labelOptions.push([label, `${leanChipLabel(label)} ${chipCount[label]}`]);
+  });
+  const conferenceOptions = [["all", "All conferences"]];
+  (body.conferences || []).forEach((row) => {
+    conferenceOptions.push([row.name, `${row.name} ${row.count}`]);
+  });
+  return h("div", { class: "lean-toolbar" }, [
+    chips("Label", labelOptions, leanLabel, (value) => {
+      leanLabel = value;
+      renderSportLean(body, false);
+    }),
+    chips("Conference", conferenceOptions, leanConference, (value) => {
+      leanConference = value;
+      renderSportLean(body, false);
+    }),
+    h("div", { class: "lean-sort", role: "group", "aria-label": "Sort schools" }, leanSortButtons(body)),
+    h("p", { class: "muted lean-count", text: shown === total ? `${total} schools` : `${shown} of ${total} schools` }),
+  ]);
+}
+
+function leanChipLabel(label) {
+  if (label === LEAN_FOOTBALL) return "Football";
+  if (label === LEAN_BASKETBALL) return "Basketball";
+  if (label === LEAN_BOTH) return "Both";
+  return "No clear lean";
+}
+
+function leanSortButtons(body) {
+  const options = [
+    ["gap", "Gap"],
+    ["football_fill", "Football"],
+    ["basketball_fill", "Basketball"],
+    ["school", "School"],
+    ["conference", "Conference"],
+    ["label", "Label"],
+  ];
+  return options.map(([key, text]) => {
+    const active = leanSort.key === key;
+    const arrow = active ? (leanSort.dir === "asc" ? " ↑" : " ↓") : "";
+    return h("button", {
+      type: "button",
+      text: `${text}${arrow}`,
+      "aria-pressed": active ? "true" : "false",
+      onclick: () => {
+        if (leanSort.key === key) leanSort = { key, dir: leanSort.dir === "asc" ? "desc" : "asc" };
+        else leanSort = { key, dir: key === "school" || key === "conference" || key === "label" ? "asc" : "desc" };
+        renderSportLean(body, false);
+      },
+    });
+  });
+}
+
+function leanFiltered(schools) {
+  return schools.filter((row) => {
+    if (leanLabel !== "all" && row.label !== leanLabel) return false;
+    if (leanConference !== "all" && row.conference !== leanConference) return false;
+    return true;
+  }).sort(leanCompare);
+}
+
+function leanCompare(a, b) {
+  const sign = leanSort.dir === "asc" ? 1 : -1;
+  const key = leanSort.key;
+  let result = 0;
+  if (key === "label") result = leanLabelRank(a.label) - leanLabelRank(b.label);
+  else if (key === "school" || key === "conference") {
+    const left = (a[key] || "").toLowerCase();
+    const right = (b[key] || "").toLowerCase();
+    result = left < right ? -1 : left > right ? 1 : 0;
+  } else {
+    const left = Number(a[key]);
+    const right = Number(b[key]);
+    result = left === right ? 0 : left < right ? -1 : 1;
+  }
+  if (result) return result * sign;
+  return (a.school || "").localeCompare(b.school || "");
+}
+
+function leanLabelRank(label) {
+  const index = LEAN_ORDER.indexOf(label);
+  return index === -1 ? LEAN_ORDER.length : index;
+}
+
+function leanBoard(rows) {
+  if (!rows.length) return h("p", { text: "No schools match those filters." });
+  return h("div", { class: "lean-board" }, [
+    h("div", { class: "lean-head", "aria-hidden": "true" }, [
+      h("span", { text: "" }),
+      h("span", { text: "School" }),
+      h("span", { text: "Conference" }),
+      h("span", { class: "num", text: "Football" }),
+      h("span", { class: "num", text: "Basketball" }),
+      h("span", { class: "num", text: "Gap" }),
+      h("span", { text: "Label" }),
+    ]),
+    ...rows.map(leanRow),
+  ]);
+}
+
+function leanRow(row) {
+  const style = LEAN_STYLE[row.label] || LEAN_STYLE[LEAN_NEUTRAL];
+  return h("a", {
+    class: "lean-row",
+    href: `#/schools/${encodeURIComponent(row.slug)}`,
+  }, [
+    mark(row, 36),
+    h("span", { class: "lean-who" }, [
+      h("strong", { text: row.school }),
+      h("span", { class: "lean-sub", text: row.conference || "—" }),
+    ]),
+    h("span", { class: "lean-confcol", text: row.conference || "—" }),
+    h("span", { class: "lean-metrics" }, [
+      leanMetric("Football", formatPct(row.football_fill), false),
+      leanMetric("Basketball", formatPct(row.basketball_fill), false),
+      leanMetric("Gap", formatGap(row.gap), `lean-gap lean-${style.key}`),
+    ]),
+    h("span", { class: `lean-tag lean-${style.key}` }, [
+      h("span", { class: "lean-mark", "aria-hidden": "true" }),
+      h("span", { text: row.label }),
+    ]),
+  ]);
+}
+
+function leanMetric(label, value, extra) {
+  return h("span", { class: extra ? `lean-metric ${extra}` : "lean-metric" }, [
+    h("span", { class: "lean-k", text: label }),
+    h("strong", { text: value }),
+  ]);
+}
+
+function leanExclusions(body, minGames) {
+  const short = body.not_enough_games || [];
+  const pro = body.pro_shared_stadiums || [];
+  const missing = body.missing_capacity || [];
+  const unmatched = body.unmatched || [];
+  const nodes = [];
+  if (short.length) {
+    nodes.push(h("p", { class: "muted", text: `${short.length} ${short.length === 1 ? "school is" : "schools are"} off the chart until both sports have at least ${minGames} reported home games.` }));
+    nodes.push(h("details", { class: "lean-more" }, [
+      h("summary", { text: `Not enough games yet (${short.length})` }),
+      h("p", { text: short.map((row) => `${row.school} (football ${row.football_games}, basketball ${row.basketball_games})`).join("; ") + "." }),
+    ]));
+  }
+  if (pro.length) {
+    const names = pro.map((row) => row.school).join(", ");
+    nodes.push(h("p", { class: "muted", text: `${pro.length} ${pro.length === 1 ? "school plays" : "schools play"} football in a shared NFL stadium and ${pro.length === 1 ? "is" : "are"} left out: ${names}.` }));
+  }
+  if (missing.length) {
+    nodes.push(h("p", { class: "muted", text: missing.map(leanMissingSentence).join(" ") }));
+  }
+  if (unmatched.length) {
+    const names = unmatched.map((row) => row.school).join(", ");
+    nodes.push(h("p", { class: "muted", text: `${unmatched.length} ${unmatched.length === 1 ? "school has" : "schools have"} no verified men's basketball match and ${unmatched.length === 1 ? "is" : "are"} not classified: ${names}.` }));
+  }
+  return nodes.length ? h("div", { class: "lean-notes" }, nodes) : null;
+}
+
+function leanMissingSentence(row) {
+  if (row.reason === "no_football_capacity") {
+    return `${row.school} has no football capacity percentage, so it is not classified.`;
+  }
+  if (row.reason === "no_capacity") {
+    return `${row.school} has no capacity for either sport, so it is not classified.`;
+  }
+  const arena = row.basketball_arena ? ` (${row.basketball_arena})` : "";
+  return `${row.school} has no listed basketball capacity${arena}, so it is not classified.`;
+}
+
+function formatGap(value) {
+  if (value == null || !Number.isFinite(Number(value))) return "—";
+  const number = Number(value);
+  const text = Math.abs(number).toFixed(1);
+  if (number > 0) return `+${text}`;
+  if (number < 0) return `−${text}`;
+  return "0.0";
+}
+
+function leanRing(color) {
+  const raw = (color || "").replace("#", "");
+  if (raw.length < 6) return "#111418";
+  const r = parseInt(raw.slice(0, 2), 16);
+  const g = parseInt(raw.slice(2, 4), 16);
+  const b = parseInt(raw.slice(4, 6), 16);
+  if (![r, g, b].every((channel) => Number.isFinite(channel))) return "#111418";
+  const luminance = (0.299 * r) + (0.587 * g) + (0.114 * b);
+  return luminance > 200 ? "#111418" : color;
+}
+
+function destroyLeanChart() {
+  const kept = [];
+  charts.forEach((chart) => {
+    if (chart.canvas && chart.canvas.id === "sport-lean-chart") chart.destroy();
+    else kept.push(chart);
+  });
+  charts = kept;
+  const tip = document.getElementById("lean-tip");
+  if (tip) tip.remove();
+}
+
+function drawSportLean(plotRows, allRows, thresholds, animate) {
+  const canvas = document.getElementById("sport-lean-chart");
+  if (!canvas) return;
+  if (typeof Chart === "undefined") {
+    canvas.replaceWith(h("p", { text: "The chart library did not load. The list below still has every school." }));
+    return;
+  }
+  const gap = Number(thresholds.gap_points) || 15;
+  const both = Math.round((Number(thresholds.both_min_fill) || 0.8) * 100);
+  const axisMax = leanAxisMax(allRows);
+  const datasets = LEAN_ORDER.map((label) => {
+    const style = LEAN_STYLE[label];
+    const points = plotRows.filter((row) => row.label === label).map(leanPoint);
+    return {
+      type: "scatter",
+      label,
+      data: points,
+      backgroundColor: style.color,
+      pointStyle: style.shape,
+      pointRadius: 5,
+      pointHoverRadius: 8,
+      pointHitRadius: 8,
+      pointBorderWidth: 1.5,
+      pointBorderColor(ctx) {
+        const raw = ctx.raw || {};
+        return leanRing(raw.color);
+      },
+      pointHoverBorderWidth: 2,
+    };
+  });
+  const chart = new Chart(canvas, {
+    type: "scatter",
+    data: { datasets },
+    plugins: [sportLeanZonePlugin],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: animate ? chartAnimation() : false,
+      clip: false,
+      onHover(event, elements) {
+        const target = event.native && event.native.target;
+        if (target) target.style.cursor = elements.length ? "pointer" : "default";
+      },
+      onClick(_event, elements) {
+        if (!elements.length) return;
+        const item = chart.data.datasets[elements[0].datasetIndex].data[elements[0].index];
+        if (item && item.slug) location.hash = `#/schools/${encodeURIComponent(item.slug)}`;
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false, external: sportLeanTooltip },
+        sportLeanZones: { gap, both },
+      },
+      scales: {
+        x: {
+          min: 0,
+          max: axisMax,
+          title: { display: true, text: "Football fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
+          ticks: { stepSize: 20, color: "#5b616b", callback: (value) => `${value}%` },
+          grid: { color: "rgba(17, 20, 24, 0.06)" },
+        },
+        y: {
+          min: 0,
+          max: axisMax,
+          title: { display: true, text: "Basketball fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
+          ticks: { stepSize: 20, color: "#5b616b", callback: (value) => `${value}%` },
+          border: { display: false },
+          grid: { color: "rgba(17, 20, 24, 0.06)" },
+        },
+      },
+    },
+  });
+  charts.push(chart);
+}
+
+function leanAxisMax(rows) {
+  let high = 100;
+  rows.forEach((row) => {
+    high = Math.max(high, row.football_fill * 100, row.basketball_fill * 100);
+  });
+  return Math.max(110, Math.ceil((high + 4) / 10) * 10);
+}
+
+function leanPoint(row) {
+  return {
+    x: row.football_fill * 100,
+    y: row.basketball_fill * 100,
+    school: row.school,
+    slug: row.slug,
+    conference: row.conference,
+    footballFill: row.football_fill,
+    basketballFill: row.basketball_fill,
+    gap: row.gap,
+    label: row.label,
+    stadium: row.football_stadium,
+    arena: row.basketball_arena,
+    logo: row.logo,
+    color: row.color,
+  };
+}
+
+function sportLeanTooltip(context) {
+  const chart = context.chart;
+  const tooltip = context.tooltip;
+  const parent = chart.canvas && chart.canvas.parentNode;
+  if (!parent) return;
+  let tip = parent.querySelector(".lean-tip");
+  if (!tip) {
+    tip = h("div", { class: "lean-tip", id: "lean-tip" });
+    parent.append(tip);
+  }
+  if (!tooltip || tooltip.opacity === 0) {
+    tip.hidden = true;
+    return;
+  }
+  const point = tooltip.dataPoints && tooltip.dataPoints[0] && tooltip.dataPoints[0].raw;
+  if (!point || !point.school) {
+    tip.hidden = true;
+    return;
+  }
+  const style = LEAN_STYLE[point.label] || LEAN_STYLE[LEAN_NEUTRAL];
+  const over = point.footballFill > 1 || point.basketballFill > 1;
+  const logo = point.logo ? h("img", { alt: "", src: point.logo }) : null;
+  if (logo) logo.addEventListener("error", () => logo.remove());
+  tip.hidden = false;
+  const lines = [
+    h("div", { class: "lean-tip-top" }, [
+      logo,
+      h("div", {}, [
+        h("strong", { text: point.school }),
+        point.conference ? h("span", { class: "lean-tip-conf", text: point.conference }) : null,
+      ]),
+    ]),
+    h("p", { class: `lean-tip-label lean-${style.key}`, text: point.label }),
+    h("p", { text: `Football ${formatPct(point.footballFill)} · ${point.stadium || "Stadium not listed"}` }),
+    h("p", { text: `Basketball ${formatPct(point.basketballFill)} · ${point.arena || "Arena not listed"}` }),
+    h("p", { text: `Gap ${formatGap(point.gap)}` }),
+  ];
+  if (over) lines.push(h("p", { class: "lean-tip-cap", text: "The label caps each fill at 100%." }));
+  tip.replaceChildren(...lines);
+  const width = tip.offsetWidth;
+  const height = tip.offsetHeight;
+  let left = tooltip.caretX + 14;
+  let top = tooltip.caretY - height / 2;
+  if (left + width > parent.clientWidth - 8) left = tooltip.caretX - width - 14;
+  if (left < 8) left = 8;
+  if (top < 8) top = 8;
+  if (top + height > parent.clientHeight - 8) top = Math.max(8, parent.clientHeight - height - 8);
+  tip.style.transform = `translate(${left}px, ${top}px)`;
+}
+
+const sportLeanZonePlugin = {
+  id: "sportLeanZones",
+  beforeDraw(chart, _args, opts) {
+    const xScale = chart.scales.x;
+    const yScale = chart.scales.y;
+    const area = chart.chartArea;
+    if (!xScale || !yScale || !area) return;
+    const gap = Number(opts && opts.gap) || 15;
+    const both = Number(opts && opts.both);
+    const bothMin = Number.isFinite(both) ? both : 80;
+    const x0 = xScale.min;
+    const x1 = xScale.max;
+    const y0 = yScale.min;
+    const y1 = yScale.max;
+    const rect = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    const band = clipHalfPlane(
+      clipHalfPlane(rect, (point) => point[1] >= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap)),
+      (point) => point[1] <= point[0] + gap,
+      (a, b) => crossDiagonal(a, b, gap),
+    );
+    const football = clipHalfPlane(rect, (point) => point[1] <= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap));
+    const basketball = clipHalfPlane(rect, (point) => point[1] >= point[0] + gap, (a, b) => crossDiagonal(a, b, gap));
+    let bothZone = clipHalfPlane(rect, (point) => point[0] >= bothMin, (a, b) => crossVertical(a, b, bothMin));
+    bothZone = clipHalfPlane(bothZone, (point) => point[1] >= bothMin, (a, b) => crossHorizontal(a, b, bothMin));
+    bothZone = clipHalfPlane(bothZone, (point) => point[1] >= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap));
+    bothZone = clipHalfPlane(bothZone, (point) => point[1] <= point[0] + gap, (a, b) => crossDiagonal(a, b, gap));
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(area.left, area.top, area.right - area.left, area.bottom - area.top);
+    ctx.clip();
+    fillPoly(ctx, xScale, yScale, band, "rgba(91, 97, 107, 0.07)");
+    fillPoly(ctx, xScale, yScale, football, "rgba(31, 95, 168, 0.12)");
+    fillPoly(ctx, xScale, yScale, basketball, "rgba(179, 38, 30, 0.12)");
+    fillPoly(ctx, xScale, yScale, bothZone, "rgba(14, 124, 74, 0.22)");
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(17, 20, 24, 0.45)";
+    ctx.moveTo(xScale.getPixelForValue(x0), yScale.getPixelForValue(x0));
+    ctx.lineTo(xScale.getPixelForValue(Math.min(x1, y1)), yScale.getPixelForValue(Math.min(x1, y1)));
+    ctx.stroke();
+    ctx.restore();
+  },
+};
+
+function fillPoly(ctx, xScale, yScale, poly, color) {
+  if (!poly || poly.length < 3) return;
+  ctx.beginPath();
+  poly.forEach((point, index) => {
+    const x = xScale.getPixelForValue(point[0]);
+    const y = yScale.getPixelForValue(point[1]);
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function clipHalfPlane(poly, inside, cross) {
+  if (!poly.length) return [];
+  const output = [];
+  let previous = poly[poly.length - 1];
+  let previousInside = inside(previous);
+  poly.forEach((current) => {
+    const currentInside = inside(current);
+    if (currentInside) {
+      if (!previousInside) output.push(cross(previous, current));
+      output.push(current);
+    } else if (previousInside) {
+      output.push(cross(previous, current));
+    }
+    previous = current;
+    previousInside = currentInside;
+  });
+  return output;
+}
+
+function crossDiagonal(a, b, intercept) {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const denom = dy - dx;
+  if (Math.abs(denom) < 1e-8) return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const t = (a[0] + intercept - a[1]) / denom;
+  return [a[0] + t * dx, a[1] + t * dy];
+}
+
+function crossVertical(a, b, x) {
+  const dx = b[0] - a[0];
+  if (Math.abs(dx) < 1e-8) return [x, (a[1] + b[1]) / 2];
+  const t = (x - a[0]) / dx;
+  return [x, a[1] + t * (b[1] - a[1])];
+}
+
+function crossHorizontal(a, b, y) {
+  const dy = b[1] - a[1];
+  if (Math.abs(dy) < 1e-8) return [(a[0] + b[0]) / 2, y];
+  const t = (y - a[1]) / dy;
+  return [a[0] + t * (b[0] - a[0]), y];
 }
 
 let loyaltyRange = "this";

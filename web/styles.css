@@ -1248,6 +1248,304 @@ a.val-row:hover { background: var(--paper-deep); }
 
 #public-rank-note:empty { display: none; }
 
+/* Football fill versus the same school's basketball fill. Scoped so the rest of Analysis stays as it is. */
+.lean-rules p {
+  max-width: 78ch;
+  margin: 0 0 10px;
+}
+
+.lean-early {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--paper-deep);
+  border-radius: var(--r);
+  max-width: 78ch;
+}
+
+.chart-wrap.lean-chart { height: 480px; }
+
+.lean-stats .stat.lean-football { border-left-color: #1f5fa8; }
+.lean-stats .stat.lean-basketball { border-left-color: #b3261e; }
+.lean-stats .stat.lean-both { border-left-color: #0e7c4a; }
+.lean-stats .stat.lean-neutral { border-left-color: #6b7078; }
+
+.lean-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.lean-key li,
+.lean-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lean-mark {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  flex: none;
+}
+
+.lean-key .lean-football,
+.lean-tag.lean-football,
+.lean-gap.lean-football { color: #1f5fa8; }
+.lean-key .lean-basketball,
+.lean-tag.lean-basketball,
+.lean-gap.lean-basketball { color: #b3261e; }
+.lean-key .lean-both,
+.lean-tag.lean-both,
+.lean-gap.lean-both { color: #0e7c4a; }
+.lean-key .lean-neutral,
+.lean-tag.lean-neutral,
+.lean-gap.lean-neutral { color: #5b616b; }
+
+.lean-football .lean-mark { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lean-basketball .lean-mark { transform: rotate(45deg); }
+.lean-both .lean-mark { border-radius: 50%; }
+.lean-neutral .lean-mark { border-radius: 1px; }
+
+.lean-zone-note { max-width: 78ch; margin-top: 8px; }
+
+#sport-lean .chips {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.lean-toolbar { margin-top: 18px; }
+
+.lean-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.lean-sort button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 7px 10px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.lean-sort button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #f6f1e6;
+  border-color: var(--ink);
+}
+
+.lean-count { margin: 10px 0; }
+
+.lean-board { border-top: 2px solid var(--ink); }
+
+.lean-head,
+.lean-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1.45fr) minmax(88px, 0.85fr) 4.8rem 5.6rem 4.4rem minmax(8.8rem, 1.05fr);
+  column-gap: 10px;
+  align-items: center;
+}
+
+.lean-head {
+  padding: 8px 4px;
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+
+.lean-head .num,
+.lean-metric { text-align: right; }
+
+.lean-row {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.lean-row:hover { background: var(--paper-deep); }
+
+.lean-row .mark {
+  width: 36px;
+  height: 36px;
+  font-size: 0.62rem;
+}
+
+.lean-who strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.lean-sub { display: none; }
+
+.lean-confcol {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.lean-metrics { display: contents; }
+
+.lean-k {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lean-metric strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lean-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lean-notes { margin-top: 14px; }
+.lean-notes p { max-width: 78ch; margin: 0 0 8px; }
+
+.lean-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lean-more p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.lean-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: max-content;
+  max-width: 280px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #f6f1e6;
+  border-radius: var(--r);
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgba(17, 20, 24, 0.22);
+}
+
+.lean-tip[hidden] { display: none; }
+
+.lean-tip-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lean-tip img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 2px;
+  padding: 2px;
+}
+
+.lean-tip strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lean-tip-conf,
+.lean-tip p {
+  display: block;
+  margin: 3px 0 0;
+  color: #d5d8de;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.lean-tip-label {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.lean-tip .lean-football { color: #9ec1e8; }
+.lean-tip .lean-basketball { color: #f3b1ad; }
+.lean-tip .lean-both { color: #8ed4b4; }
+.lean-tip .lean-neutral { color: #d5d8de; }
+
+.lean-tip-cap { color: #a9aeb6; }
+
+@media (max-width: 720px) {
+  .chart-wrap.lean-chart { height: 320px; }
+  .lean-head { display: none; }
+  .lean-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    row-gap: 4px;
+    padding: 12px 0;
+  }
+  .lean-row .mark { grid-row: 1 / span 3; }
+  .lean-who { grid-column: 2; }
+  .lean-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+  .lean-confcol { display: none; }
+  .lean-metrics {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 8px;
+  }
+  .lean-metric { text-align: left; }
+  .lean-k {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .lean-tag { grid-column: 2; }
+  .lean-sort button { min-height: 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
