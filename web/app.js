@@ -1536,20 +1536,18 @@ function leanStat(body, countKey, label, caption) {
 
 function leanChartLabel(body) {
   const counts = body.counts || {};
-  const gap = (body.thresholds && body.thresholds.gap_points) || 15;
   return [
-    "Scatter plot of football home fill against basketball home fill.",
+    "Scatter plot with basketball fill across and football fill up.",
     `${counts.football_school || 0} football schools, ${counts.basketball_school || 0} basketball schools,`,
     `${counts.both || 0} football and basketball schools, and ${counts.no_clear_lean || 0} with no clear lean.`,
-    `Shaded bands use a ${gap} point gap.`,
+    `Quadrants split at ${Math.round((body.thresholds && body.thresholds.both_min_fill) || 0.8) * 100}% on each axis. Dot color still follows the gap label.`,
   ].join(" ");
 }
 
 function leanZoneNote(body) {
-  const gap = body.thresholds.gap_points;
   const both = Math.round(body.thresholds.both_min_fill * 100);
   const cap = Math.round(body.thresholds.fill_cap * 100);
-  return `Blue is a football fill at least ${gap} points higher. Red is a basketball fill at least ${gap} points higher. Green is within ${gap} points and at least ${both}% in both. The dashed line is an equal fill. A dot can sit past ${cap}% when the reported average is over capacity. The label caps each sport at ${cap}%.`;
+  return `The crosshairs sit at ${both}% on each axis. Top-left is a full football stadium and a softer basketball arena. Bottom-right is the reverse. Top-right is both sports at ${both}% or higher. Bottom-left is neither filling up. Dot color and shape still follow the gap label, not the quadrant. A dot can sit past ${cap}% when the reported average is over capacity.`;
 }
 
 function leanKeyItem(label) {
@@ -1776,7 +1774,6 @@ function drawSportLean(plotRows, allRows, thresholds, animate) {
     canvas.replaceWith(h("p", { text: "The chart library did not load. The list below still has every school." }));
     return;
   }
-  const gap = Number(thresholds.gap_points) || 15;
   const both = Math.round((Number(thresholds.both_min_fill) || 0.8) * 100);
   const axisMax = leanAxisMax(allRows);
   const datasets = LEAN_ORDER.map((label) => {
@@ -1820,20 +1817,20 @@ function drawSportLean(plotRows, allRows, thresholds, animate) {
       plugins: {
         legend: { display: false },
         tooltip: { enabled: false, external: sportLeanTooltip },
-        sportLeanZones: { gap, both },
+        sportLeanZones: { cut: both },
       },
       scales: {
         x: {
           min: 0,
           max: axisMax,
-          title: { display: true, text: "Football fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
+          title: { display: true, text: "Basketball fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
           ticks: { stepSize: 20, color: "#5b616b", callback: (value) => `${value}%` },
           grid: { color: "rgba(17, 20, 24, 0.06)" },
         },
         y: {
           min: 0,
           max: axisMax,
-          title: { display: true, text: "Basketball fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
+          title: { display: true, text: "Football fill", color: "#5b616b", font: { family: '"IBM Plex Sans", sans-serif', size: 12 } },
           ticks: { stepSize: 20, color: "#5b616b", callback: (value) => `${value}%` },
           border: { display: false },
           grid: { color: "rgba(17, 20, 24, 0.06)" },
@@ -1845,17 +1842,18 @@ function drawSportLean(plotRows, allRows, thresholds, animate) {
 }
 
 function leanAxisMax(rows) {
-  let high = 100;
+  let high = 0;
   rows.forEach((row) => {
     high = Math.max(high, row.football_fill * 100, row.basketball_fill * 100);
   });
-  return Math.max(110, Math.ceil((high + 4) / 10) * 10);
+  if (high <= 108) return 110;
+  return Math.ceil((high + 2) / 5) * 5;
 }
 
 function leanPoint(row) {
   return {
-    x: row.football_fill * 100,
-    y: row.basketball_fill * 100,
+    x: row.basketball_fill * 100,
+    y: row.football_fill * 100,
     school: row.school,
     slug: row.slug,
     conference: row.conference,
@@ -1923,103 +1921,119 @@ function sportLeanTooltip(context) {
 const sportLeanZonePlugin = {
   id: "sportLeanZones",
   beforeDraw(chart, _args, opts) {
-    const xScale = chart.scales.x;
-    const yScale = chart.scales.y;
-    const area = chart.chartArea;
-    if (!xScale || !yScale || !area) return;
-    const gap = Number(opts && opts.gap) || 15;
-    const both = Number(opts && opts.both);
-    const bothMin = Number.isFinite(both) ? both : 80;
-    const x0 = xScale.min;
-    const x1 = xScale.max;
-    const y0 = yScale.min;
-    const y1 = yScale.max;
-    const rect = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-    const band = clipHalfPlane(
-      clipHalfPlane(rect, (point) => point[1] >= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap)),
-      (point) => point[1] <= point[0] + gap,
-      (a, b) => crossDiagonal(a, b, gap),
-    );
-    const football = clipHalfPlane(rect, (point) => point[1] <= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap));
-    const basketball = clipHalfPlane(rect, (point) => point[1] >= point[0] + gap, (a, b) => crossDiagonal(a, b, gap));
-    let bothZone = clipHalfPlane(rect, (point) => point[0] >= bothMin, (a, b) => crossVertical(a, b, bothMin));
-    bothZone = clipHalfPlane(bothZone, (point) => point[1] >= bothMin, (a, b) => crossHorizontal(a, b, bothMin));
-    bothZone = clipHalfPlane(bothZone, (point) => point[1] >= point[0] - gap, (a, b) => crossDiagonal(a, b, -gap));
-    bothZone = clipHalfPlane(bothZone, (point) => point[1] <= point[0] + gap, (a, b) => crossDiagonal(a, b, gap));
-    const ctx = chart.ctx;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(area.left, area.top, area.right - area.left, area.bottom - area.top);
-    ctx.clip();
-    fillPoly(ctx, xScale, yScale, band, "rgba(91, 97, 107, 0.07)");
-    fillPoly(ctx, xScale, yScale, football, "rgba(31, 95, 168, 0.12)");
-    fillPoly(ctx, xScale, yScale, basketball, "rgba(179, 38, 30, 0.12)");
-    fillPoly(ctx, xScale, yScale, bothZone, "rgba(14, 124, 74, 0.22)");
-    ctx.beginPath();
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(17, 20, 24, 0.45)";
-    ctx.moveTo(xScale.getPixelForValue(x0), yScale.getPixelForValue(x0));
-    ctx.lineTo(xScale.getPixelForValue(Math.min(x1, y1)), yScale.getPixelForValue(Math.min(x1, y1)));
-    ctx.stroke();
-    ctx.restore();
+    paintQuadrantTints(chart, quadrantCut(opts));
+  },
+  afterDatasetsDraw(chart, _args, opts) {
+    paintQuadrantMarks(chart, quadrantCut(opts));
   },
 };
 
-function fillPoly(ctx, xScale, yScale, poly, color) {
-  if (!poly || poly.length < 3) return;
+function quadrantCut(opts) {
+  const cut = Number(opts && opts.cut);
+  return Number.isFinite(cut) ? cut : 80;
+}
+
+function paintQuadrantTints(chart, cut) {
+  const box = quadrantBox(chart, cut);
+  if (!box) return;
+  const { ctx, left, right, top, bottom, xCut, yCut } = box;
+  ctx.save();
+  clipChart(ctx, box);
+  const regions = [
+    [left, top, xCut, yCut, "rgba(31, 95, 168, 0.12)"],
+    [xCut, top, right, yCut, "rgba(14, 124, 74, 0.16)"],
+    [left, yCut, xCut, bottom, "rgba(91, 97, 107, 0.08)"],
+    [xCut, yCut, right, bottom, "rgba(179, 38, 30, 0.12)"],
+  ];
+  regions.forEach(([x, y, x2, y2, color]) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, x2 - x, y2 - y);
+  });
+  ctx.restore();
+}
+
+function paintQuadrantMarks(chart, cut) {
+  const box = quadrantBox(chart, cut);
+  if (!box) return;
+  const { ctx, left, right, top, bottom, xCut, yCut } = box;
+  ctx.save();
+  clipChart(ctx, box);
   ctx.beginPath();
-  poly.forEach((point, index) => {
-    const x = xScale.getPixelForValue(point[0]);
-    const y = yScale.getPixelForValue(point[1]);
-    if (index === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.closePath();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(17, 20, 24, 0.72)";
+  ctx.moveTo(xCut, top);
+  ctx.lineTo(xCut, bottom);
+  ctx.moveTo(left, yCut);
+  ctx.lineTo(right, yCut);
+  ctx.stroke();
+  const narrow = (right - left) < 520;
+  const fontSize = narrow ? 11 : 13;
+  ctx.font = `600 ${fontSize}px "IBM Plex Sans", "Segoe UI", sans-serif`;
+  const pad = narrow ? 6 : 10;
+  drawQuadrantLabel(ctx, "Football School", left + pad, top + pad, "left", "top", xCut - left - pad * 2, "#1f5fa8");
+  drawQuadrantLabel(ctx, "Football & Basketball School", right - pad, top + pad, "right", "top", right - xCut - pad * 2, "#0e7c4a");
+  drawQuadrantLabel(ctx, "Neither fills up", left + pad, bottom - pad, "left", "bottom", xCut - left - pad * 2, "#5b616b");
+  drawQuadrantLabel(ctx, "Basketball School", right - pad, bottom - pad, "right", "bottom", right - xCut - pad * 2, "#b3261e");
+  ctx.restore();
+}
+
+function quadrantBox(chart, cut) {
+  const xScale = chart.scales.x;
+  const yScale = chart.scales.y;
+  const area = chart.chartArea;
+  if (!xScale || !yScale || !area) return null;
+  if (cut <= xScale.min || cut >= xScale.max || cut <= yScale.min || cut >= yScale.max) return null;
+  return {
+    ctx: chart.ctx,
+    left: area.left,
+    right: area.right,
+    top: area.top,
+    bottom: area.bottom,
+    xCut: xScale.getPixelForValue(cut),
+    yCut: yScale.getPixelForValue(cut),
+  };
+}
+
+function clipChart(ctx, box) {
+  ctx.beginPath();
+  ctx.rect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+  ctx.clip();
+}
+
+function drawQuadrantLabel(ctx, text, x, y, align, edge, maxWidth, color) {
+  const width = Math.max(maxWidth, 36);
+  const lines = wrapQuadrantLabel(ctx, text, width);
+  const fontSize = Number((ctx.font.match(/(\d+)px/) || [0, 13])[1]);
+  const lineHeight = fontSize + 3;
+  ctx.textAlign = align;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(246, 246, 243, 0.94)";
   ctx.fillStyle = color;
-  ctx.fill();
-}
-
-function clipHalfPlane(poly, inside, cross) {
-  if (!poly.length) return [];
-  const output = [];
-  let previous = poly[poly.length - 1];
-  let previousInside = inside(previous);
-  poly.forEach((current) => {
-    const currentInside = inside(current);
-    if (currentInside) {
-      if (!previousInside) output.push(cross(previous, current));
-      output.push(current);
-    } else if (previousInside) {
-      output.push(cross(previous, current));
-    }
-    previous = current;
-    previousInside = currentInside;
+  ctx.lineWidth = 4;
+  lines.forEach((line, index) => {
+    const lineY = edge === "top"
+      ? y + index * lineHeight
+      : y - (lines.length - 1 - index) * lineHeight;
+    ctx.textBaseline = edge === "top" ? "top" : "bottom";
+    ctx.strokeText(line, x, lineY);
+    ctx.fillText(line, x, lineY);
   });
-  return output;
 }
 
-function crossDiagonal(a, b, intercept) {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const denom = dy - dx;
-  if (Math.abs(denom) < 1e-8) return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const t = (a[0] + intercept - a[1]) / denom;
-  return [a[0] + t * dx, a[1] + t * dy];
-}
-
-function crossVertical(a, b, x) {
-  const dx = b[0] - a[0];
-  if (Math.abs(dx) < 1e-8) return [x, (a[1] + b[1]) / 2];
-  const t = (x - a[0]) / dx;
-  return [x, a[1] + t * (b[1] - a[1])];
-}
-
-function crossHorizontal(a, b, y) {
-  const dy = b[1] - a[1];
-  if (Math.abs(dy) < 1e-8) return [(a[0] + b[0]) / 2, y];
-  const t = (y - a[1]) / dy;
-  return [a[0] + t * (b[0] - a[0]), y];
+function wrapQuadrantLabel(ctx, text, maxWidth) {
+  const words = text.split(" ");
+  const lines = [];
+  let current = "";
+  words.forEach((word) => {
+    const next = current ? `${current} ${word}` : word;
+    if (ctx.measureText(next).width <= maxWidth) current = next;
+    else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  });
+  if (current) lines.push(current);
+  return lines.length ? lines : [text];
 }
 
 let loyaltyRange = "this";
