@@ -3,7 +3,7 @@
   "synthetic": false,
   "notice": null,
   "season": 2026,
-  "fetched_at": "2026-11-29T23:57:52Z",
+  "fetched_at": "2026-12-20T23:46:29Z",
   "warnings": [
     "CFBD_API_KEY was not available on 2026-10-11, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards for weeks 1-15 matched all 888 stored games: 58 week-6 games (2026-10-07T00:00:00Z through 2026-10-11T02:30:00Z) were newly final, with no earlier-week score changes. 61 incomplete TBD events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 57 completed non-neutral home games. 0 stayed null. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 441. With a reported attendance: 440. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (116 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 7 is dated 2026-10-11T07:00Z. Weeks 1-6 of the stored AP Top 25 were left as they were.",
     "Official attendance overrides replaced the feed figure for Purdue vs Indiana State (49,019), Oklahoma vs UTEP (84,315), UL Monroe vs SE Louisiana (13,211), Sam Houston vs Tulsa (not reported). Published crowds were used where one was reported. No attendance was estimated.",
@@ -13,7 +13,8 @@
     "CFBD_API_KEY was not available on 2026-11-08, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 63 week-10 games (2026-11-04T00:00:00.000Z through 2026-11-08T03:30:00.000Z) were newly final. No earlier-week score changes. 62 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 62 newly final non-neutral home games. ESPN also filled New Mexico State vs Jacksonville State (6,511), which had been left null. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 675. With a reported attendance: 674. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (125 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (1 changed). ESPN AP Top 25 week 11 is dated 2026-11-08T08:00Z. Weeks 1-10 of the stored AP Top 25 were left as they were.",
     "CFBD_API_KEY was not available on 2026-11-15, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 67 week-11 games (2026-11-11T00:00:00.000Z through 2026-11-15T04:59:00.000Z) were newly final. No earlier-week score changes. 82 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 67 newly final non-neutral home games. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 742. With a reported attendance: 741. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. New ESPN zero-attendance games: South Florida vs Memphis and Air Force vs San Jos\u00e9 State. FBS records were recalculated from completed games (134 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN has not published an AP Top 25 for week 12. The stored week 11 AP Top 25 dated 2026-11-08T08:00Z was left as it was.",
     "CFBD_API_KEY was not available on 2026-11-22, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 70 week-12 games (2026-11-18T00:00:00.000Z through 2026-11-22T03:30:00.000Z) were newly final. No earlier-week score changes. 7 incomplete events on ESPN are not in the stored schedule and were not added. ESPN summaries filled attendance for 70 newly final non-neutral home games. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 812. With a reported attendance: 811. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (136 changed) and matched ESPN overall records. Non-FBS records were updated only when ESPN showed more games played (4 changed). ESPN AP Top 25 week 13 is dated 2026-11-22T08:00Z. Week 12, dated 2026-11-16T08:00Z, was also stored. Weeks 1-11 of the stored AP Top 25 were left as they were.",
-    "CFBD_API_KEY was not available on 2026-11-29, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 65 week-13 games (2026-11-24T05:00:00.000Z through 2026-11-29T04:00:00.000Z) were newly final. No earlier-week score changes. 58 incomplete events on ESPN are not in the stored schedule and were not added. 4 completed ESPN events are not in the stored schedule and were not added. ESPN summaries filled attendance for 65 newly final non-neutral home games. 0 stayed without a reported crowd. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 877. With a reported attendance: 876. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (130 changed) and matched ESPN overall records except 8 teams. ESPN has a completed game that is not on the stored schedule for Boise State at Colorado State, San Diego State at Washington State, Texas State at Utah State, and Oregon State at Fresno State. Those four games were not added, and the eight teams' records stay the totals from the stored schedule. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 14 is dated 2026-11-29T08:00Z. Weeks 1-13 of the stored AP Top 25 were left as they were."
+    "CFBD_API_KEY was not available on 2026-11-29, so this refresh did not call CFBD. The stored schedule, teams, and venues were kept. ESPN scoreboards matched 888 of 888 stored games: 65 week-13 games (2026-11-24T05:00:00.000Z through 2026-11-29T04:00:00.000Z) were newly final. No earlier-week score changes. 58 incomplete events on ESPN are not in the stored schedule and were not added. 4 completed ESPN events are not in the stored schedule and were not added. ESPN summaries filled attendance for 65 newly final non-neutral home games. 0 stayed without a reported crowd. No attendance was invented. Neutral-site games were not given a home crowd. Completed non-neutral games: 877. With a reported attendance: 876. Still null: 1. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. No new ESPN zero-attendance games. FBS records were recalculated from completed games (130 changed) and matched ESPN overall records except 8 teams. ESPN has a completed game that is not on the stored schedule for Boise State at Colorado State, San Diego State at Washington State, Texas State at Utah State, and Oregon State at Fresno State. Those four games were not added, and the eight teams' records stay the totals from the stored schedule. Non-FBS records were updated only when ESPN showed more games played (0 changed). ESPN AP Top 25 week 14 is dated 2026-11-29T08:00Z. Weeks 1-13 of the stored AP Top 25 were left as they were.",
+    "CFBD_API_KEY was not available on 2026-12-20, so this refresh did not call CFBD. Teams and venues were kept. ESPN scoreboards for regular-season weeks 1-16 and postseason week 1 were read. Army vs Navy (week 15, 2026-12-12T20:00:00.000Z) is final, Navy 24, Army 27, on a neutral site, so it was not given a home crowd. 10 completed week-14 conference championships were not on the stored schedule and were added from ESPN. ESPN gameInfo.attendance filled 5 new non-neutral home games: Liberty vs Jacksonville State 17,051, Georgia Southern vs Louisiana Tech 26,236, Boise State vs San Diego State 34,460, New Mexico vs North Dakota State 31,155, UTSA vs North Texas 27,725. No new ESPN zero-attendance games. No new home game was left without a crowd. 5 added games are neutral and were not given a home crowd. No attendance was invented. Earlier refreshes left bowl games off the stored schedule, and that policy was kept: 47 scheduled bowl and CFP games were not added. 9 of those are final as of 2026-12-20 and remain off the schedule: Kennesaw State at Tulsa, Buffalo at North Texas, South Alabama at Fresno State, UConn at Florida Atlantic, Cincinnati at Alabama, Indiana at BYU, Iowa at Tennessee, Boise State at Texas, and Texas Tech at Miami. Four completed games already left off the schedule stayed off it: Boise State at Colorado State, San Diego State at Washington State, Texas State at Utah State, and Oregon State at Fresno State. No earlier-week score changes. Official overrides kept Purdue vs Indiana State 49,019, Oklahoma vs UTEP 84,315, and UL Monroe vs SE Louisiana 13,211. Sam Houston vs Tulsa is not reported. Completed non-neutral games: 882. With a reported attendance: 881. Still null: 1 (Sam Houston vs Tulsa). FBS records were recalculated from completed games on the stored schedule (22 changed) and matched ESPN standings except eight teams that still have one completed game left off the schedule: Boise State 10-2 (ESPN 11-2), Colorado State 3-8 (ESPN 3-9), Fresno State 6-5 (ESPN 6-6), Oregon State 6-5 (ESPN 7-5), San Diego State 6-6 (ESPN 6-7), Texas State 7-4 (ESPN 7-5), Utah State 4-7 (ESPN 5-7), and Washington State 2-9 (ESPN 3-9). Those games are Boise State at Colorado State, San Diego State at Washington State, Texas State at Utah State, and Oregon State at Fresno State. Non-FBS records were not changed. ESPN AP Top 25 week 15 is dated 2026-12-06T08:00Z. Top 5: Georgia, Utah, Notre Dame, Wake Forest, Texas. ESPN has not published a later AP poll. Weeks 1-14 of the stored AP Top 25 were left as they were."
   ],
   "calls_this_run": 0,
   "teams": [
@@ -28566,12 +28567,227 @@
       "attendance_source": "espn_summary"
     },
     {
+      "id": 401869535,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-04T23:00:00.000Z",
+      "completed": true,
+      "neutral_site": false,
+      "conference_game": true,
+      "attendance": 17051,
+      "venue_id": 3992,
+      "venue": "Williams Stadium (VA)",
+      "home_id": 2335,
+      "home_team": "Liberty",
+      "home_conference": "Conference USA",
+      "home_points": 17,
+      "away_id": 55,
+      "away_team": "Jacksonville State",
+      "away_conference": "Conference USA",
+      "away_points": 20,
+      "attendance_source": "espn_summary"
+    },
+    {
+      "id": 401869546,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T00:00:00.000Z",
+      "completed": true,
+      "neutral_site": false,
+      "conference_game": true,
+      "attendance": 26236,
+      "venue_id": 3608,
+      "venue": "Allen E. Paulson Stadium",
+      "home_id": 290,
+      "home_team": "Georgia Southern",
+      "home_conference": "Sun Belt",
+      "home_points": 41,
+      "away_id": 2348,
+      "away_team": "Louisiana Tech",
+      "away_conference": "Sun Belt",
+      "away_points": 17,
+      "attendance_source": "espn_summary"
+    },
+    {
+      "id": 401869533,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T01:00:00.000Z",
+      "completed": true,
+      "neutral_site": true,
+      "conference_game": true,
+      "attendance": null,
+      "venue_id": 3687,
+      "venue": "AT&T Stadium",
+      "home_id": 254,
+      "home_team": "Utah",
+      "home_conference": "Big 12",
+      "home_points": 34,
+      "away_id": 2641,
+      "away_team": "Texas Tech",
+      "away_conference": "Big 12",
+      "away_points": 33
+    },
+    {
+      "id": 401869542,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T01:00:00.000Z",
+      "completed": true,
+      "neutral_site": false,
+      "conference_game": true,
+      "attendance": 34460,
+      "venue_id": 3653,
+      "venue": "Albertsons Stadium",
+      "home_id": 68,
+      "home_team": "Boise State",
+      "home_conference": "Pac-12",
+      "home_points": 28,
+      "away_id": 21,
+      "away_team": "San Diego State",
+      "away_conference": "Pac-12",
+      "away_points": 17,
+      "attendance_source": "espn_summary"
+    },
+    {
+      "id": 401874049,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T02:00:00.000Z",
+      "completed": true,
+      "neutral_site": false,
+      "conference_game": true,
+      "attendance": 31155,
+      "venue_id": 3971,
+      "venue": "University Stadium (NM)",
+      "home_id": 167,
+      "home_team": "New Mexico",
+      "home_conference": "Mountain West",
+      "home_points": 30,
+      "away_id": 2449,
+      "away_team": "North Dakota State",
+      "away_conference": "Mountain West",
+      "away_points": 27,
+      "attendance_source": "espn_summary"
+    },
+    {
+      "id": 401858318,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T17:00:00.000Z",
+      "completed": true,
+      "neutral_site": true,
+      "conference_game": true,
+      "attendance": null,
+      "venue_id": 3628,
+      "venue": "Bank of America Stadium",
+      "home_id": 2390,
+      "home_team": "Miami",
+      "home_conference": "ACC",
+      "home_points": 31,
+      "away_id": 154,
+      "away_team": "Wake Forest",
+      "away_conference": "ACC",
+      "away_points": 34
+    },
+    {
+      "id": 401869536,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T17:00:00.000Z",
+      "completed": true,
+      "neutral_site": true,
+      "conference_game": true,
+      "attendance": null,
+      "venue_id": 3727,
+      "venue": "Ford Field",
+      "home_id": 2084,
+      "home_team": "Buffalo",
+      "home_conference": "Mid-American",
+      "home_points": 16,
+      "away_id": 2649,
+      "away_team": "Toledo",
+      "away_conference": "Mid-American",
+      "away_points": 17
+    },
+    {
+      "id": 401869545,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-05T21:00:00.000Z",
+      "completed": true,
+      "neutral_site": true,
+      "conference_game": true,
+      "attendance": null,
+      "venue_id": 5348,
+      "venue": "Mercedes-Benz Stadium",
+      "home_id": 61,
+      "home_team": "Georgia",
+      "home_conference": "SEC",
+      "home_points": 34,
+      "away_id": 251,
+      "away_team": "Texas",
+      "away_conference": "SEC",
+      "away_points": 17
+    },
+    {
+      "id": 401869534,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-06T01:00:00.000Z",
+      "completed": true,
+      "neutral_site": true,
+      "conference_game": true,
+      "attendance": null,
+      "venue_id": 3812,
+      "venue": "Lucas Oil Stadium",
+      "home_id": 84,
+      "home_team": "Indiana",
+      "home_conference": "Big Ten",
+      "home_points": 31,
+      "away_id": 26,
+      "away_team": "UCLA",
+      "away_conference": "Big Ten",
+      "away_points": 21
+    },
+    {
+      "id": 401869532,
+      "season": 2026,
+      "week": 14,
+      "season_type": "regular",
+      "start_date": "2026-12-06T01:00:00.000Z",
+      "completed": true,
+      "neutral_site": false,
+      "conference_game": true,
+      "attendance": 27725,
+      "venue_id": 3604,
+      "venue": "Alamodome",
+      "home_id": 2636,
+      "home_team": "UTSA",
+      "home_conference": "American Athletic",
+      "home_points": 39,
+      "away_id": 249,
+      "away_team": "North Texas",
+      "away_conference": "American Athletic",
+      "away_points": 38,
+      "attendance_source": "espn_summary"
+    },
+    {
       "id": 401862844,
       "season": 2026,
       "week": 15,
       "season_type": "regular",
       "start_date": "2026-12-12T20:00:00.000Z",
-      "completed": false,
+      "completed": true,
       "neutral_site": true,
       "conference_game": true,
       "attendance": null,
@@ -28580,11 +28796,11 @@
       "home_id": 349,
       "home_team": "Army",
       "home_conference": "American Athletic",
-      "home_points": null,
+      "home_points": 27,
       "away_id": 2426,
       "away_team": "Navy",
       "away_conference": "American Athletic",
-      "away_points": null
+      "away_points": 24
     }
   ],
   "records": [
@@ -28724,9 +28940,9 @@
       "team": "San Diego State",
       "conference": "Pac-12",
       "wins": 6,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -28764,9 +28980,9 @@
       "team": "UCLA",
       "conference": "Big Ten",
       "wins": 10,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -28923,10 +29139,10 @@
       "team_id": 55,
       "team": "Jacksonville State",
       "conference": "Conference USA",
-      "wins": 9,
+      "wins": 10,
       "losses": 3,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -28983,10 +29199,10 @@
       "team_id": 61,
       "team": "Georgia",
       "conference": "SEC",
-      "wins": 11,
+      "wins": 12,
       "losses": 1,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -29043,10 +29259,10 @@
       "team_id": 68,
       "team": "Boise State",
       "conference": "Pac-12",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -29143,10 +29359,10 @@
       "team_id": 84,
       "team": "Indiana",
       "conference": "Big Ten",
-      "wins": 10,
+      "wins": 11,
       "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -29613,10 +29829,10 @@
       "team_id": 154,
       "team": "Wake Forest",
       "conference": "ACC",
-      "wins": 11,
+      "wins": 12,
       "losses": 1,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -29703,10 +29919,10 @@
       "team_id": 167,
       "team": "New Mexico",
       "conference": "Mountain West",
-      "wins": 10,
+      "wins": 11,
       "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -30194,9 +30410,9 @@
       "team": "North Texas",
       "conference": "American Athletic",
       "wins": 8,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -30204,9 +30420,9 @@
       "team": "Texas",
       "conference": "SEC",
       "wins": 10,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -30233,10 +30449,10 @@
       "team_id": 254,
       "team": "Utah",
       "conference": "Big 12",
-      "wins": 12,
+      "wins": 13,
       "losses": 0,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -30453,10 +30669,10 @@
       "team_id": 290,
       "team": "Georgia Southern",
       "conference": "Sun Belt",
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -30753,10 +30969,10 @@
       "team_id": 349,
       "team": "Army",
       "conference": "American Athletic",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -31624,9 +31840,9 @@
       "team": "Buffalo",
       "conference": "Mid-American",
       "wins": 9,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -32674,9 +32890,9 @@
       "team": "Liberty",
       "conference": "Conference USA",
       "wins": 11,
-      "losses": 1,
+      "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -32714,9 +32930,9 @@
       "team": "Louisiana Tech",
       "conference": "Sun Belt",
       "wins": 9,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -32844,9 +33060,9 @@
       "team": "Miami",
       "conference": "ACC",
       "wins": 11,
-      "losses": 1,
+      "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -33024,9 +33240,9 @@
       "team": "Navy",
       "conference": "American Athletic",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
-      "games": 11
+      "games": 12
     },
     {
       "year": 2026,
@@ -33144,9 +33360,9 @@
       "team": "North Dakota State",
       "conference": "Mountain West",
       "wins": 10,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -33763,10 +33979,10 @@
       "team_id": 2636,
       "team": "UTSA",
       "conference": "American Athletic",
-      "wins": 10,
+      "wins": 11,
       "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -33804,9 +34020,9 @@
       "team": "Texas Tech",
       "conference": "Big 12",
       "wins": 11,
-      "losses": 1,
+      "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -33843,10 +34059,10 @@
       "team_id": 2649,
       "team": "Toledo",
       "conference": "Mid-American",
-      "wins": 10,
+      "wins": 11,
       "losses": 2,
       "ties": 0,
-      "games": 12
+      "games": 13
     },
     {
       "year": 2026,
@@ -37619,6 +37835,164 @@
           "team_id": 2,
           "school": "Auburn",
           "conference": "SEC"
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "season_type": "regular",
+      "week": 15,
+      "poll": "AP Top 25",
+      "ranks": [
+        {
+          "rank": 1,
+          "team_id": 61,
+          "school": "Georgia",
+          "conference": "SEC"
+        },
+        {
+          "rank": 2,
+          "team_id": 254,
+          "school": "Utah",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 3,
+          "team_id": 87,
+          "school": "Notre Dame",
+          "conference": "FBS Independents"
+        },
+        {
+          "rank": 4,
+          "team_id": 154,
+          "school": "Wake Forest",
+          "conference": "ACC"
+        },
+        {
+          "rank": 5,
+          "team_id": 251,
+          "school": "Texas",
+          "conference": "SEC"
+        },
+        {
+          "rank": 6,
+          "team_id": 2390,
+          "school": "Miami",
+          "conference": "ACC"
+        },
+        {
+          "rank": 7,
+          "team_id": 2633,
+          "school": "Tennessee",
+          "conference": "SEC"
+        },
+        {
+          "rank": 8,
+          "team_id": 84,
+          "school": "Indiana",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 9,
+          "team_id": 2641,
+          "school": "Texas Tech",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 10,
+          "team_id": 252,
+          "school": "BYU",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 11,
+          "team_id": 2294,
+          "school": "Iowa",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 12,
+          "team_id": 30,
+          "school": "USC",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 13,
+          "team_id": 333,
+          "school": "Alabama",
+          "conference": "SEC"
+        },
+        {
+          "rank": 14,
+          "team_id": 12,
+          "school": "Arizona",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 15,
+          "team_id": 26,
+          "school": "UCLA",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 16,
+          "team_id": 248,
+          "school": "Houston",
+          "conference": "Big 12"
+        },
+        {
+          "rank": 17,
+          "team_id": 201,
+          "school": "Oklahoma",
+          "conference": "SEC"
+        },
+        {
+          "rank": 18,
+          "team_id": 57,
+          "school": "Florida",
+          "conference": "SEC"
+        },
+        {
+          "rank": 19,
+          "team_id": 264,
+          "school": "Washington",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 20,
+          "team_id": 2483,
+          "school": "Oregon",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 21,
+          "team_id": 68,
+          "school": "Boise State",
+          "conference": "Pac-12"
+        },
+        {
+          "rank": 22,
+          "team_id": 194,
+          "school": "Ohio State",
+          "conference": "Big Ten"
+        },
+        {
+          "rank": 23,
+          "team_id": 2,
+          "school": "Auburn",
+          "conference": "SEC"
+        },
+        {
+          "rank": 24,
+          "team_id": 145,
+          "school": "Ole Miss",
+          "conference": "SEC"
+        },
+        {
+          "rank": 25,
+          "team_id": 167,
+          "school": "New Mexico",
+          "conference": "Mountain West"
         }
       ]
     }
