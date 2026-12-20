@@ -9,7 +9,16 @@ const basketballSchools = new Map();
 let basketballIndex = null;
 let basketballToken = 0;
 
-const basketballFilters = { query: "", tier: "all", sort: "attendance" };
+const basketballFilters = {
+  query: "",
+  tier: "all",
+  sort: "attendance",
+  grouping: "conference",
+  view: "table",
+  conference: "all",
+  boardSort: "crowd",
+  boardDir: "desc",
+};
 
 const BASKETBALL_TIERS = [
   ["all", "All D1"],
@@ -79,7 +88,7 @@ function renderBasketballRoute(route) {
   const cachedSeason = basketballIndex ? basketballSeasonRow(route.season) : null;
   if (route.name === "basketball-school") {
     const cached = cachedSeason && basketballSchools.get(`${route.slug}:${cachedSeason.season}`);
-    if (cached) paintBasketballSchool(cached, cachedSeason.season);
+    if (cached && basketballPayloads.has(cachedSeason.season)) paintBasketballSchool(cached, cachedSeason.season);
     else {
       fill(view, h("p", { class: "loading", text: "Loading home games…" }));
       loadBasketballSchool(route, token);
@@ -128,79 +137,44 @@ async function loadBasketballHome(route, token) {
   paintBasketballHome(payload);
 }
 
+function basketballVisibleSchools(payload) {
+  const query = basketballQuery();
+  return payload.schools
+    .filter((school) => basketballFilters.tier === "all" || school.tier === basketballFilters.tier)
+    .filter((school) => basketballFilters.conference === "all" || school.conference === basketballFilters.conference)
+    .filter((school) => !query || schoolMatches(school, query))
+    .map((school) => ({ ...school, _season: payload.meta.season }));
+}
+
+function basketballConferenceOptions(payload) {
+  const names = [];
+  payload.schools.forEach((school) => {
+    if (school.conference && !names.includes(school.conference)) names.push(school.conference);
+  });
+  names.sort((a, b) => a.localeCompare(b));
+  return [["all", "All conferences"], ...names.map((name) => [name, name])];
+}
+
 function paintBasketballHome(payload) {
   const meta = payload.meta;
-  const schools = Object.fromEntries(payload.schools.map((school) => [school.slug, school]));
-  const sections = (payload.orders[basketballFilters.sort] || payload.orders.attendance)
-    .map((section) => {
-      const visible = section.slugs
-        .map((slug) => schools[slug])
-        .filter(Boolean)
-        .filter((school) => basketballFilters.tier === "all" || school.tier === basketballFilters.tier)
-        .filter((school) => !basketballQuery() || schoolMatches(school, basketballQuery()));
-      return { ...section, schools: visible };
-    })
-    .filter((section) => section.schools.length);
+  const visible = basketballVisibleSchools(payload);
 
   document.title = `NCAA Attendance Tracker · Men's basketball · ${meta.label}`;
   seasonLabel.textContent = basketballChromeLine(meta, payload.attendance);
 
-  const tierSeen = new Set();
-  const blocks = [];
-  sections.forEach((section) => {
-    if (!tierSeen.has(section.tier)) {
-      tierSeen.add(section.tier);
-      const copy = BASKETBALL_TIER_COPY[section.tier] || [section.tier, ""];
-      blocks.push(h("div", { class: "tier-block" }, [
-        h("h2", { text: copy[0] }),
-        h("p", { class: "tier-note", text: copy[1] }),
-      ]));
-    }
-    const anchor = "bball-" + slugify(section.conference);
-    const count = `${section.schools.length} school${section.schools.length === 1 ? "" : "s"}`;
-    const showAvg = !basketballQuery() && section.avg_home_attendance != null;
-    const aside = showAvg ? `${count} · avg ${formatInt(Math.round(section.avg_home_attendance))}` : count;
-    blocks.push(h("section", { class: "conference", id: anchor }, [
-      h("h3", {}, [
-        document.createTextNode(section.conference),
-        h("span", { text: aside }),
-      ]),
-      h("div", { class: "grid" }, section.schools.map((school) => basketballCard(school, meta.season))),
-    ]));
-  });
-
-  const jumps = sections.map((section) => h("button", {
-    type: "button",
-    text: section.conference,
-    onclick: () => document.getElementById("bball-" + slugify(section.conference))?.scrollIntoView({ behavior: "smooth", block: "start" }),
-  }));
-
-  const sortLine = basketballFilters.sort === "record"
-    ? "Sorted by season record, then school."
-    : basketballFilters.sort === "name"
-      ? "Sorted by school name."
-      : "Sorted by average home attendance. A dash means ESPN did not report a crowd.";
-
   fill(view,
-    kicker("Men's basketball"),
-    h("h1", { class: "lede", text: "Home crowds for every Division I program." }),
-    h("p", { class: "sublede", text: `${meta.label}. ${sortLine}` }),
-    h("div", { class: "toolbar" }, [
+    kpiStrip(visible, { fill: true }),
+    h("div", { class: "filter-bar" }, [
       h("input", {
         class: "search",
         type: "search",
-        placeholder: "Search schools",
+        placeholder: "Search school, arena, conference",
         value: basketballFilters.query,
-        "aria-label": "Search schools",
+        "aria-label": "Search school, arena, or conference",
         oninput: (event) => {
           basketballFilters.query = event.target.value;
           paintBasketballHome(payload);
-          const field = view.querySelector(".search");
-          if (field) {
-            field.focus();
-            const end = field.value.length;
-            field.setSelectionRange(end, end);
-          }
+          restoreSearchFocus();
         },
       }),
       segment("Season", basketballSeasonChoices(), meta.season, (value) => {
@@ -210,18 +184,35 @@ function paintBasketballHome(payload) {
         basketballFilters.tier = value;
         paintBasketballHome(payload);
       }),
-      segment("Sort", [
-        ["attendance", "Attendance"],
-        ["record", "Record"],
-        ["name", "Name"],
-      ], basketballFilters.sort, (value) => {
-        basketballFilters.sort = value;
+      conferenceSelect(basketballConferenceOptions(payload), basketballFilters.conference, (value) => {
+        basketballFilters.conference = value;
         paintBasketballHome(payload);
       }),
+      segment("Grouping", [
+        ["conference", "By Conference"],
+        ["national", "National Rank"],
+      ], basketballFilters.grouping, (value) => {
+        basketballFilters.grouping = value;
+        paintBasketballHome(payload);
+      }),
+      segment("View", [
+        ["table", "Table"],
+        ["cards", "Cards"],
+      ], basketballFilters.view, (value) => {
+        basketballFilters.view = value;
+        paintBasketballHome(payload);
+      }),
+      h("button", {
+        class: "export-btn",
+        type: "button",
+        text: "Export CSV",
+        onclick: () => exportBasketballCsv(visible, meta.season),
+      }),
     ]),
-    jumps.length ? h("nav", { class: "jumps", "aria-label": "Conferences" }, jumps) : null,
-    blocks.length ? h("div", {}, blocks) : h("p", { class: "empty", text: "No schools match that search." }),
-    h("p", { class: "muted", text: basketballFootLine(meta, payload.attendance) }),
+    visible.length
+      ? (basketballFilters.view === "cards" ? basketballCardsView(visible, meta.season) : basketballTableView(visible))
+      : h("p", { class: "empty", text: "No schools match that search." }),
+    h("p", { class: "count-line", text: basketballFootLine(meta, payload.attendance) }),
     howItWorks("Which games count", [
       h("p", { text: meta.attendance_note }),
       h("p", { text: "Arena name and maximum capacity are the building those counted home games are played in. Capacities are sourced, most of them from the Wikipedia list of Division I basketball arenas, and from a school athletics site when that list names a different building or an older capacity. A fill percentage is reported attendance divided by that capacity. A figure over 100% is shown as reported. A capacity that could not be verified is left blank." }),
@@ -231,6 +222,49 @@ function paintBasketballHome(payload) {
   motionCounts(view);
 }
 
+function basketballCardsView(schools, seasonYear) {
+  const grouped = groupSchoolsByConference(sortBoardSchools(schools, "crowd", "desc"));
+  const blocks = [];
+  let lastTier = null;
+  grouped.forEach((section) => {
+    if (section.tier !== lastTier) {
+      lastTier = section.tier;
+      const copy = BASKETBALL_TIER_COPY[section.tier] || [section.tier, ""];
+      blocks.push(h("div", { class: "tier-block" }, [
+        h("h2", { text: copy[0] }),
+        h("p", { class: "tier-note", text: copy[1] }),
+      ]));
+    }
+    blocks.push(h("section", { class: "conference" }, [
+      h("h3", {}, [
+        document.createTextNode(section.conference),
+        h("span", { text: `${section.schools.length} schools` }),
+      ]),
+      h("div", { class: "grid" }, section.schools.map((school) => basketballCard(school, seasonYear))),
+    ]));
+  });
+  return h("div", {}, blocks);
+}
+
+function basketballTableView(schools) {
+  const rows = sortBoardSchools(schools, basketballFilters.boardSort, basketballFilters.boardDir);
+  if (basketballFilters.grouping === "conference") {
+    const grouped = groupSchoolsByConference(rows);
+    return h("div", { class: "leaderboard" }, [
+      leaderboardTable(grouped.flatMap((section, index) => {
+        const ranked = sortBoardSchools(section.schools, basketballFilters.boardSort, basketballFilters.boardDir);
+        return [
+          { group: section.conference, count: ranked.length, key: `g-${index}` },
+          ...ranked.map((school, rank) => ({ school, rank: rank + 1 })),
+        ];
+      }), { football: false, grouped: true }),
+    ]);
+  }
+  return h("div", { class: "leaderboard" }, [
+    leaderboardTable(rows.map((school, index) => ({ school, rank: index + 1 })), { football: false, grouped: false }),
+  ]);
+}
+
 function basketballCard(school, seasonYear) {
   const missing = school.unreported_home_games
     ? h("span", { class: "pill warn", text: `${school.unreported_home_games} not reported` })
@@ -238,10 +272,11 @@ function basketballCard(school, seasonYear) {
   const avgText = basketballAvgValue(school);
   const lastText = basketballLastValue(school);
   const scope = `bball:${seasonYear}:${school.slug}`;
+  const heat = fillHeatStyle(school.avg_capacity_pct);
   return h("a", {
     class: "card",
     href: `#/basketball/schools/${encodeURIComponent(school.slug)}/${seasonYear}`,
-    style: `--rail:${school.color}`,
+    style: `--rail:${school.color}; --meter:${heat.bg}`,
   }, [
     h("div", { class: "card-head" }, [
       mark(school, 48),
@@ -252,9 +287,11 @@ function basketballCard(school, seasonYear) {
     ]),
     h("div", { class: "pills" }, [
       h("span", { class: "pill", text: school.record || "Record unavailable" }),
+      school.avg_capacity_pct == null ? null : fillHeatBadge(school.avg_capacity_pct),
       missing,
     ]),
     h("p", { class: "capacity", text: basketballCapacityLine(school), title: arenaSourceTitle(school) }),
+    fillMeter(school.avg_capacity_pct),
     h("div", { class: "pins" }, [
       pin("Season avg", avgText, basketballAvgMeta(school), {
         value: avgText === "—" ? null : { key: `${scope}:avg`, value: Number(school.avg_home_attendance), kind: "int" },
@@ -355,6 +392,14 @@ async function loadBasketballSchool(route, token) {
     if (token !== basketballToken) return;
     basketballSchools.set(key, detail);
   }
+  if (!basketballPayloads.has(season.season)) {
+    try {
+      const seasonPayload = await fetchBasketball(`/api/basketball/season?year=${season.season}`);
+      basketballPayloads.set(season.season, seasonPayload);
+    } catch (_error) {
+      // Percentiles stay blank if the season list cannot be loaded. Game rows still render.
+    }
+  }
   paintBasketballSchool(detail, season.season);
 }
 
@@ -366,7 +411,7 @@ function paintBasketballSchool(detail, seasonYear) {
   const games = school.home_games || [];
   const gaps = games.filter((game) => game.attendance_status !== "reported");
   fill(view,
-    h("a", { class: "back", href: `#/basketball/${seasonYear}`, text: "All schools" }),
+    h("a", { class: "back", href: `#/basketball/${seasonYear}`, text: "Leaderboard" }),
     h("div", { class: "school-head", style: `--rail:${school.color}` }, [
       mark(school, 84),
       h("div", {}, [
@@ -387,6 +432,7 @@ function paintBasketballSchool(detail, seasonYear) {
         ]),
       ]),
     ]),
+    basketballPercentilePanel(school, seasonYear),
     h("div", { class: "range-bar" }, [
       segment("Season", basketballSeasonChoices(), seasonYear, (value) => {
         location.hash = `#/basketball/schools/${encodeURIComponent(school.slug)}/${value}`;
@@ -436,7 +482,7 @@ function basketballGameTable(games) {
       h("th", { text: "Opponent" }),
       h("th", { text: "Result" }),
       h("th", { class: "num", text: "Attendance" }),
-      h("th", { class: "num", text: "Capacity" }),
+      h("th", { class: "num", text: "% Full" }),
       h("th", { text: "Status" }),
     ])]),
     h("tbody", {}, games.map((game) => h("tr", {}, [
@@ -444,7 +490,7 @@ function basketballGameTable(games) {
       h("td", { text: game.season_type === "postseason" ? `${game.opponent} · postseason` : game.opponent }),
       h("td", { text: basketballResult(game) }),
       h("td", { class: "num", text: game.attendance_status === "reported" ? formatInt(game.attendance) : "—" }),
-      h("td", { class: "num", text: game.capacity_pct == null ? "—" : formatPct(game.capacity_pct) }),
+      h("td", { class: "num" }, [fillHeatCell(game.capacity_pct)]),
       h("td", {}, [h("span", {
         class: game.attendance_status === "reported" ? "pill" : "pill warn",
         text: game.attendance_status === "reported" ? "Reported" : "Attendance not reported",
@@ -485,23 +531,24 @@ function drawBasketballChart(school, games) {
         backgroundColor: school.color,
         borderWidth: 2,
         pointBackgroundColor: school.color,
-        pointBorderColor: "#f6f6f3",
+        pointBorderColor: "#ffffff",
         pointBorderWidth: 2,
         pointRadius: 4,
         pointHoverRadius: 6,
         spanGaps: false,
         tension: 0,
-      }],
+      }, capacityDataset(school.capacity, games.length)],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       animation: chartAnimation(),
       plugins: {
-        legend: { display: false },
+        legend: { display: Boolean(school.capacity) },
         tooltip: {
           callbacks: {
             label(context) {
+              if (context.dataset.label === "Capacity") return `Capacity ${formatInt(school.capacity)}`;
               const game = games[context.dataIndex];
               if (!game || game.attendance_status !== "reported") return "Attendance not reported";
               const pct = game.capacity_pct == null ? "" : ` · ${formatPct(game.capacity_pct)} of capacity`;
@@ -573,11 +620,31 @@ function basketballQuery() {
   return basketballFilters.query.trim().toLowerCase();
 }
 
+function basketballPercentilePanel(school, seasonYear) {
+  const payload = basketballPayloads.get(seasonYear);
+  if (!payload || !payload.schools) return null;
+  return percentilePanel(school, payload.schools);
+}
+
+function basketballRevenueMax() {
+  const schools = (basketballValuationsPayload && basketballValuationsPayload.schools) || [];
+  return schools.reduce((max, row) => Math.max(max, Number(row.revenue_usd) || 0), 0);
+}
+
+function valuationBar(value, max) {
+  if (!Number.isFinite(Number(value)) || !max) return null;
+  const width = Math.max(4, Math.min(100, (Number(value) / max) * 100));
+  return h("span", { class: "val-bar", "aria-hidden": "true" }, [
+    h("span", { style: `width:${width}%` }),
+  ]);
+}
+
 function basketballChromeLine(meta, attendance) {
   const through = meta.through_date ? `through ${formatBasketballDate(meta.through_date)}` : "no completed games yet";
   const state = meta.in_progress ? "in progress" : "completed";
   const crowds = attendance ? ` · ${formatInt(attendance.reported)} reported` : "";
-  return `Men's basketball · ${meta.label} · ${state} · ${through}${crowds} · ESPN`;
+  seasonLabel.title = `Men's basketball · ${meta.label} · ${state} · ${through}${crowds} · ESPN`;
+  return `MBB ${meta.label} · ESPN`;
 }
 
 function basketballFootLine(meta, attendance) {
@@ -636,14 +703,14 @@ function renderBasketballValuations() {
   lastShellKey = page;
   lastMotionKey = page;
   document.title = "NCAA Attendance Tracker · Basketball valuations";
-  seasonLabel.textContent = "Men's basketball · Power, Big East, Atlantic 10 · valuations";
+  seasonLabel.textContent = "MBB valuations";
+  seasonLabel.title = "Men's basketball · Power, Big East, Atlantic 10 · valuations";
   if (basketballValuationsPayload) {
     paintBasketballValuations();
   } else {
     const token = ++basketballValuationsToken;
     fill(view,
-      kicker("Valuations"),
-      h("h1", { class: "lede", text: "What each listed men's basketball program is worth." }),
+      h("h1", { class: "page-title", text: "Men's basketball valuations" }),
       h("p", { class: "loading", text: "Loading valuations…" })
     );
     loadBasketballValuations(token);
@@ -696,10 +763,9 @@ function paintBasketballValuations() {
     .filter((row) => conference === "all" || row.conference === conference);
 
   fill(view,
-    kicker("Valuations"),
-    h("h1", { class: "lede", text: "What each listed men's basketball program is worth." }),
-    h("p", { class: "sublede", text: basketballValuationSublede(sort) }),
-    h("div", { class: "toolbar val-toolbar val-mbb-toolbar" }, [
+    h("h1", { class: "page-title", text: "Men's basketball valuations" }),
+    h("p", { class: "page-note", text: basketballValuationSublede(sort) }),
+    h("div", { class: "filter-bar val-toolbar val-mbb-toolbar" }, [
       segment("Sort", BASKETBALL_VALUATION_SORTS, sort, (value) => {
         basketballValuationView.sort = value;
         basketballValuationReorder = true;
@@ -716,6 +782,12 @@ function paintBasketballValuations() {
         if (value !== "all") basketballValuationView.tier = "all";
         basketballValuationReorder = true;
         paintBasketballValuations();
+      }),
+      h("button", {
+        class: "export-btn",
+        type: "button",
+        text: "Export CSV",
+        onclick: () => exportBasketballValuationsCsv(ordered),
       }),
     ]),
     h("p", { class: "muted val-count", "aria-live": "polite", text: basketballValuationCount(ordered, tier, conference) }),
@@ -813,7 +885,7 @@ function basketballValuationMoney(row) {
   if (!hasValuation) strong.class = "val-missing";
   const children = [
     h("span", { class: "val-k", text: "Valuation" }),
-    h("strong", strong),
+    hasValuation ? h("strong", strong) : h("span", { class: "val-badge missing", text: "No public valuation" }),
   ];
   if (hasValuation) children.push(h("span", { class: "val-meta", text: "WSJ" }));
   return h("div", {
@@ -831,6 +903,7 @@ function basketballRevenueMoney(row) {
     h("span", { class: "val-k", text: "Revenue" }),
     h("strong", { text: exact }),
     h("span", { class: "val-meta", text: "EADA" }),
+    valuationBar(row.revenue_usd, basketballRevenueMax()),
   ];
   if (allocated) {
     children.push(h("span", { class: "val-meta", text: "rev = exp" }));
@@ -850,7 +923,7 @@ function basketballNilMoney(row) {
     : `CBS Sports 2026-27 NIL roster-cost range via nil-ncaa.com, ${text}.`;
   const meta = modeled
     ? h("span", { class: "val-meta" }, [
-        h("span", { class: "val-est", text: "modeled" }),
+        h("span", { class: "val-badge", text: "modeled" }),
         document.createTextNode(" · RosterIndex"),
       ])
     : h("span", { class: "val-meta", text: "CBS Sports" });

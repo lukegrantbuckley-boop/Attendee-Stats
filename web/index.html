@@ -12,25 +12,27 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta name="theme-color" content="#111418">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0f172a">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
   <a class="skip" href="#view">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="#/">NCAA Attendance Tracker</a>
-    <div class="sport-switch" role="group" aria-label="Sport">
-      <a href="#/" data-sport="football" aria-current="page">Football</a>
-      <a href="#/basketball" data-sport="basketball">Basketball</a>
+    <div class="header-bar">
+      <a class="wordmark" href="#/">NCAA Attendance Tracker</a>
+      <div class="sport-switch" role="group" aria-label="Sport">
+        <a href="#/" data-sport="football" aria-current="page">Football</a>
+        <a href="#/basketball" data-sport="basketball">Basketball</a>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#/" data-nav="home">Leaderboard</a>
+        <a href="#/analysis" data-nav="analysis">Analysis</a>
+        <a href="#/valuations" data-nav="valuations">Valuations</a>
+      </nav>
+      <p class="season-pill" id="season-label">FBS home crowds</p>
     </div>
-    <nav class="header-nav" aria-label="Primary">
-      <a href="#/" data-nav="home">Schools</a>
-      <a href="#/analysis" data-nav="analysis">Analysis</a>
-      <a href="#/valuations" data-nav="valuations">Valuations</a>
-    </nav>
   </header>
-  <p class="header-season" id="season-label">FBS home crowds</p>
   <div id="banner" class="banner" hidden></div>
   <main id="view" tabindex="-1">
     <p class="loading">Loading the season…</p>
