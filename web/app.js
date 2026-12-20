@@ -18,7 +18,17 @@ let newsToken = 0;
 let growthToken = 0;
 const businessNewsBySlug = new Map();
 const seasonPayloads = new Map();
-const filters = { query: "", tier: "all", sort: "ap", span: 1 };
+const filters = {
+  query: "",
+  tier: "all",
+  sort: "ap",
+  span: 1,
+  grouping: "conference",
+  view: "table",
+  conference: "all",
+  boardSort: "fill",
+  boardDir: "desc",
+};
 const valuationView = { sort: "valuation", conference: "all" };
 let valuationsPayload = null;
 let valuationsToken = 0;
@@ -65,11 +75,11 @@ const RANGE_OPTIONS = [
 // One chart look on every page: Plex type, muted axis text, hairline grid, ink tooltips.
 // The hex values mirror the --ink-soft, --line, --line-strong and --ink tokens in styles.css.
 if (window.Chart) {
-  Object.assign(Chart.defaults, { color: "#5b616b", borderColor: "#e1e2dd" });
-  Object.assign(Chart.defaults.font, { family: '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif', size: 12 });
-  Chart.defaults.scale.border.color = "#b9bbb5";
+  Object.assign(Chart.defaults, { color: "#64748b", borderColor: "#e2e8f0" });
+  Object.assign(Chart.defaults.font, { family: '"Inter", "IBM Plex Sans", "Segoe UI", system-ui, sans-serif', size: 12 });
+  Chart.defaults.scale.border.color = "#cbd5e1";
   Object.assign(Chart.defaults.plugins.tooltip, {
-    backgroundColor: "#111418",
+    backgroundColor: "#0f172a",
     padding: 10,
     cornerRadius: 2,
     displayColors: false,
@@ -131,7 +141,8 @@ function applyChrome() {
   const meta = payload.meta;
   const poll = pollLabel(meta);
   const source = meta.synthetic ? "Sample data" : "College Football Data";
-  seasonLabel.textContent = `${meta.season} season · ${poll} · ${source}`;
+  seasonLabel.textContent = `${meta.season} · ${source === "Sample data" ? "Sample" : "CFBD"}`;
+  seasonLabel.title = `${meta.season} season · ${poll} · ${source}`;
   document.title = `NCAA Attendance Tracker · ${meta.season}`;
   if (meta.banner) {
     banner.hidden = false;
@@ -230,100 +241,15 @@ function setNav(name) {
 
 function renderHome() {
   const meta = payload.meta;
-  const sections = payload.orders[filters.sort] || payload.orders.ap;
-  const query = filters.query.trim().toLowerCase();
-  const visibleSections = sections
-    .map((section) => {
-      const schools = section.slugs
-        .map((slug) => schoolsBySlug[slug])
-        .filter(Boolean)
-        .filter((school) => filters.tier === "all" || school.tier === filters.tier)
-        .filter((school) => !query || schoolMatches(school, query));
-      return { ...section, schools };
-    })
-    .filter((section) => section.schools.length);
-
-  const rankName = meta.public_poll === "CFP" ? "CFP" : "AP";
-  const intro = filters.sort === "record"
-    ? `Sorted by season record, then ${rankName} ranking.`
-    : `Sorted by ${rankName} ranking, then record.`;
-
-  const tierSeen = new Set();
-  const blocks = [];
-  visibleSections.forEach((section) => {
-    if (!tierSeen.has(section.tier)) {
-      tierSeen.add(section.tier);
-      const note = section.tier === "Power 4"
-        ? "SEC, Big Ten, Big 12, and ACC."
-        : "Every other FBS conference, including independents when the feed lists them.";
-      const title = section.tier === "Power 4" ? "Power 4" : "Group of 5 and other FBS";
-      blocks.push(h("div", { class: "tier-block" }, [
-        h("h2", { text: title }),
-        h("p", { class: "tier-note", text: note }),
-      ]));
-    }
-    const anchor = "conf-" + slugify(section.conference);
-    blocks.push(h("section", { class: "conference", id: anchor }, [
-      h("h3", {}, [
-        document.createTextNode(section.conference),
-        h("span", { text: `${section.schools.length} schools` }),
-      ]),
-      h("div", { class: "grid" }, section.schools.map(schoolCard)),
-    ]));
-  });
-
-  const jumpLinks = visibleSections.map((section) => {
-    const anchor = "conf-" + slugify(section.conference);
-    return h("button", {
-      type: "button",
-      text: section.conference,
-      onclick: () => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" }),
-    });
-  });
-
+  const visible = footballVisibleSchools();
+  const conferences = footballConferenceOptions();
   fill(view,
-    kicker("Schools"),
-    h("h1", { class: "lede", text: "Home crowds for every FBS program, grouped by conference." }),
-    h("p", { class: "sublede", text: `${intro} A dash means no reported figure.` }),
-    h("div", { class: "toolbar" }, [
-      h("input", {
-        class: "search",
-        type: "search",
-        placeholder: "Search schools",
-        value: filters.query,
-        "aria-label": "Search schools",
-        oninput: (event) => {
-          filters.query = event.target.value;
-          renderHome();
-          const field = view.querySelector(".search");
-          if (field) {
-            field.focus();
-            const end = field.value.length;
-            field.setSelectionRange(end, end);
-          }
-        },
-      }),
-      segment("Tier", [
-        ["all", "All FBS"],
-        ["Power 4", "Power 4"],
-        ["Group of 5", "Group of 5"],
-      ], filters.tier, (value) => {
-        filters.tier = value;
-        render();
-      }),
-      segment("Sort", [
-        ["ap", meta.public_poll === "CFP" ? "CFP rank" : "AP rank"],
-        ["record", "Record"],
-      ], filters.sort, (value) => {
-        filters.sort = value;
-        render();
-      }),
-    ]),
-    jumpLinks.length ? h("nav", { class: "jumps", "aria-label": "Conferences" }, jumpLinks) : null,
-    blocks.length
-      ? h("div", {}, blocks)
+    kpiStrip(visible, { fill: true }),
+    footballFilterBar(conferences, meta),
+    visible.length
+      ? (filters.view === "cards" ? footballCardsView(visible) : footballTableView(visible))
       : h("p", { class: "empty", text: "No schools match that search." }),
-    h("p", { class: "muted", text: `${meta.team_count} schools in the ${meta.season} cache.` })
+    h("p", { class: "count-line", text: `${visible.length} of ${meta.team_count} schools in the ${meta.season} cache. A dash means no reported figure.` })
   );
   if (!motionFromRender) {
     motionLists(view, true);
@@ -331,15 +257,219 @@ function renderHome() {
   }
 }
 
+function footballVisibleSchools() {
+  const query = filters.query.trim().toLowerCase();
+  return payload.schools
+    .filter((school) => filters.tier === "all" || school.tier === filters.tier)
+    .filter((school) => filters.conference === "all" || school.conference === filters.conference)
+    .filter((school) => !query || schoolMatches(school, query));
+}
+
+function footballConferenceOptions() {
+  const names = [];
+  payload.schools.forEach((school) => {
+    if (school.conference && !names.includes(school.conference)) names.push(school.conference);
+  });
+  names.sort((a, b) => a.localeCompare(b));
+  return [["all", "All conferences"], ...names.map((name) => [name, name])];
+}
+
+function footballFilterBar(conferences, meta) {
+  return h("div", { class: "filter-bar" }, [
+    h("input", {
+      class: "search",
+      type: "search",
+      placeholder: "Search school, stadium, conference",
+      value: filters.query,
+      "aria-label": "Search school, stadium, or conference",
+      oninput: (event) => {
+        filters.query = event.target.value;
+        renderHome();
+        restoreSearchFocus();
+      },
+    }),
+    segment("Tier", [
+      ["all", "All"],
+      ["Power 4", "Power 4"],
+      ["Group of 5", "Group of 5"],
+    ], filters.tier, (value) => {
+      filters.tier = value;
+      render();
+    }),
+    conferenceSelect(conferences, filters.conference, (value) => {
+      filters.conference = value;
+      render();
+    }),
+    segment("Grouping", [
+      ["conference", "By Conference"],
+      ["national", "National Rank"],
+    ], filters.grouping, (value) => {
+      filters.grouping = value;
+      render();
+    }),
+    segment("View", [
+      ["table", "Table"],
+      ["cards", "Cards"],
+    ], filters.view, (value) => {
+      filters.view = value;
+      render();
+    }),
+    h("button", {
+      class: "export-btn",
+      type: "button",
+      text: "Export CSV",
+      onclick: () => exportFootballCsv(footballVisibleSchools(), meta.season),
+    }),
+  ]);
+}
+
+function footballCardsView(schools) {
+  const grouped = groupSchoolsByConference(sortBoardSchools(schools, "rank", "asc"));
+  const blocks = [];
+  let lastTier = null;
+  grouped.forEach((section) => {
+    if (section.tier !== lastTier) {
+      lastTier = section.tier;
+      const title = section.tier === "Power 4" ? "Power 4" : "Group of 5 and other FBS";
+      const note = section.tier === "Power 4"
+        ? "SEC, Big Ten, Big 12, and ACC."
+        : "Every other FBS conference, including independents when the feed lists them.";
+      blocks.push(h("div", { class: "tier-block" }, [
+        h("h2", { text: title }),
+        h("p", { class: "tier-note", text: note }),
+      ]));
+    }
+    blocks.push(h("section", { class: "conference" }, [
+      h("h3", {}, [
+        document.createTextNode(section.conference),
+        h("span", { text: `${section.schools.length} schools` }),
+      ]),
+      h("div", { class: "grid" }, section.schools.map(schoolCard)),
+    ]));
+  });
+  return h("div", {}, blocks);
+}
+
+function footballTableView(schools) {
+  const rows = sortBoardSchools(schools, filters.boardSort, filters.boardDir);
+  if (filters.grouping === "conference") {
+    const grouped = groupSchoolsByConference(rows);
+    return h("div", { class: "leaderboard" }, [
+      leaderboardTable(grouped.flatMap((section, index) => {
+        const ranked = sortBoardSchools(section.schools, filters.boardSort, filters.boardDir);
+        return [
+          { group: section.conference, count: ranked.length, key: `g-${index}` },
+          ...ranked.map((school, rank) => ({ school, rank: rank + 1 })),
+        ];
+      }), { football: true, grouped: true }),
+    ]);
+  }
+  return h("div", { class: "leaderboard" }, [
+    leaderboardTable(rows.map((school, index) => ({ school, rank: index + 1 })), { football: true, grouped: false }),
+  ]);
+}
+
+function leaderboardTable(entries, options) {
+  const football = options.football;
+  const columns = football
+    ? [
+        ["rank", "Rk"],
+        ["team", "Team"],
+        ["conf", "Conf"],
+        ["record", "Record"],
+        ["venue", "Venue"],
+        ["crowd", "Avg Crowd"],
+        ["fill", "% Full"],
+        ["last", "Last Home"],
+      ]
+    : [
+        ["rank", "Rk"],
+        ["team", "Team"],
+        ["conf", "Conf"],
+        ["record", "Record"],
+        ["venue", "Venue"],
+        ["crowd", "Avg Crowd"],
+        ["fill", "% Full"],
+        ["last", "Last Home"],
+      ];
+  return h("table", {}, [
+    h("thead", {}, [h("tr", {}, columns.map(([key, label]) => h("th", {
+      class: `${numericBoardCol(key) ? "num" : ""}${boardSortKey() === key ? " sorted" : ""}`.trim(),
+      text: `${label}${boardSortKey() === key ? (boardSortDir() === "asc" ? " ↑" : " ↓") : ""}`,
+      onclick: key === "rank" ? null : () => toggleBoardSort(key, football),
+    })))]),
+    h("tbody", {}, entries.map((entry) => {
+      if (entry.group) {
+        return h("tr", { class: "group-row" }, [
+          h("td", { colspan: "8", text: `${entry.group} · ${entry.count} team${entry.count === 1 ? "" : "s"}` }),
+        ]);
+      }
+      return football ? footballBoardRow(entry.school, entry.rank) : basketballBoardRow(entry.school, entry.rank);
+    })),
+  ]);
+}
+
+function footballBoardRow(school, rank) {
+  const href = `#/schools/${encodeURIComponent(school.slug)}`;
+  return h("tr", {}, [
+    h("td", { class: boardSortKey() === "rank" ? "num sorted" : "num", text: String(rank) }),
+    h("td", { class: boardSortKey() === "team" ? "sorted" : "" }, [teamCell(school, href, publicRankLabel(school))]),
+    h("td", { class: boardSortKey() === "conf" ? "sorted" : "", text: school.conference || "—" }),
+    h("td", { class: boardSortKey() === "record" ? "sorted" : "", text: school.record || "—" }),
+    h("td", { class: boardSortKey() === "venue" ? "sorted" : "" }, [
+      h("div", { text: school.stadium || "—" }),
+      h("div", { class: "muted", text: school.capacity == null ? "Capacity —" : `Max ${formatInt(school.capacity)}` }),
+    ]),
+    h("td", { class: `num${boardSortKey() === "crowd" ? " sorted" : ""}`, text: seasonAvgValue(school) }),
+    h("td", { class: `num${boardSortKey() === "fill" ? " sorted" : ""}` }, [fillHeatCell(school.avg_capacity_pct)]),
+    h("td", { class: boardSortKey() === "last" ? "sorted" : "" }, [
+      h("div", { text: lastHomeValue(school) }),
+      h("div", { class: "muted", text: lastHomeMeta(school) }),
+    ]),
+  ]);
+}
+
+function basketballBoardRow(school, rank) {
+  const seasonYear = school._season;
+  const href = `#/basketball/schools/${encodeURIComponent(school.slug)}/${seasonYear}`;
+  return h("tr", {}, [
+    h("td", { class: "num", text: String(rank) }),
+    h("td", {}, [teamCell(school, href, null)]),
+    h("td", { text: school.conference || "—" }),
+    h("td", { text: school.record || "—" }),
+    h("td", {}, [
+      h("div", { text: school.arena || "—" }),
+      h("div", { class: "muted", text: school.capacity == null ? "Capacity —" : `Max ${formatInt(school.capacity)}` }),
+    ]),
+    h("td", { class: "num", text: basketballAvgValue(school) }),
+    h("td", { class: "num" }, [fillHeatCell(school.avg_capacity_pct)]),
+    h("td", {}, [
+      h("div", { text: basketballLastValue(school) }),
+      h("div", { class: "muted", text: basketballLastMeta(school) }),
+    ]),
+  ]);
+}
+
+function teamCell(school, href, rankLabel) {
+  return h("a", { class: "team-link", href, style: `--rail:${school.color || "#0f172a"}` }, [
+    h("span", { class: "team-pip", "aria-hidden": "true" }),
+    mark(school, 28),
+    h("span", { class: "team-name", text: school.school }),
+    rankLabel ? h("span", { class: "rank-badge", text: rankLabel }) : null,
+    school.pro_shared_stadium ? h("span", { class: "pill pro", text: "NFL" }) : null,
+  ]);
+}
+
 function schoolCard(school) {
   const rank = rankPill(school);
   const missing = school.missing_attendance_games
     ? h("span", { class: "pill warn", text: `${school.missing_attendance_games} attendance missing` })
     : null;
+  const heat = fillHeatStyle(school.avg_capacity_pct);
   return h("a", {
     class: "card",
     href: `#/schools/${encodeURIComponent(school.slug)}`,
-    style: `--rail:${school.color}`,
+    style: `--rail:${school.color}; --meter:${heat.bg}`,
   }, [
     h("div", { class: "card-head" }, [
       mark(school, 48),
@@ -351,10 +481,12 @@ function schoolCard(school) {
     h("div", { class: "pills" }, [
       h("span", { class: "pill", text: school.record || "Record unavailable" }),
       rank,
+      school.avg_capacity_pct == null ? null : fillHeatBadge(school.avg_capacity_pct),
       school.pro_shared_stadium ? h("span", { class: "pill pro", text: "NFL stadium" }) : null,
       missing,
     ]),
     h("p", { class: "capacity", text: capacityLine(school) }),
+    fillMeter(school.avg_capacity_pct),
     attendancePins(school),
   ]);
 }
@@ -429,7 +561,7 @@ function renderSchool(slug, pageView) {
   const school = schoolsBySlug[slug];
   if (!school) {
     fill(view,
-      h("a", { class: "back", href: "#/", text: "All schools" }),
+      h("a", { class: "back", href: "#/", text: "Leaderboard" }),
       h("div", { class: "error" }, [
         h("h2", { text: "School not in this cache" }),
         h("p", { text: "That program is not in the loaded season." }),
@@ -445,8 +577,9 @@ function renderSchool(slug, pageView) {
   const token = ++historyToken;
   const endYear = Number(payload.meta.season);
   const nodes = [
-    h("a", { class: "back", href: "#/", text: "All schools" }),
+    h("a", { class: "back", href: "#/", text: "Leaderboard" }),
     schoolIdentity(school),
+    footballPercentilePanel(school),
     schoolViewToggle(slug, "attendance"),
     h("div", { class: "range-bar" }, [
       segment("Attendance range", RANGE_OPTIONS, filters.span, (value) => {
@@ -505,6 +638,11 @@ function schoolIdentity(school) {
     ]);
 }
 
+function footballPercentilePanel(school) {
+  if (!payload || !payload.schools) return null;
+  return percentilePanel(school, payload.schools);
+}
+
 function revenuePageRequested(slug, pageView) {
   if (pageView !== "revenue") return false;
   if (revenueBySlug.has(slug) && !revenueBySlug.get(slug)) {
@@ -518,8 +656,9 @@ function revenuePageRequested(slug, pageView) {
 function renderRevenue(school, slug) {
   const data = revenueBySlug.get(slug);
   const nodes = [
-    h("a", { class: "back", href: "#/", text: "All schools" }),
+    h("a", { class: "back", href: "#/", text: "Leaderboard" }),
     schoolIdentity(school),
+    footballPercentilePanel(school),
     schoolViewToggle(slug, "revenue"),
   ];
   if (!data) {
@@ -1248,15 +1387,28 @@ function renderAnalysis() {
   const analysis = payload.analysis;
   const meta = payload.meta;
   fill(view,
-    kicker("Analysis"),
-    h("h1", { class: "lede", text: "Does a weaker record come with a thinner crowd?" }),
-    h("p", { class: "sublede", text: analysis.relationship }),
-    meta.synthetic
-      ? h("p", { class: "muted", text: "These figures are computed from the sample fixture. They are not a finding about the 2026 season." })
-      : null,
-    analysis.slope_capacity_points_per_10_win_points
-      ? h("p", { text: analysis.slope_capacity_points_per_10_win_points })
-      : null,
+    h("h1", { class: "page-title", text: "Record vs. home fill" }),
+    h("div", { class: "kpi-callouts" }, [
+      kpiCallout(formatStat(analysis.pearson_r), "Pearson r, win % vs capacity %"),
+      kpiCallout(String(analysis.n_teams), "Teams analyzed"),
+      kpiCallout(slopeCallout(analysis), "Win-% to fill-% slope"),
+      kpiCallout(formatStat(analysis.recent_form_pearson_r), `Recent form r (last ${analysis.methodology.recent_form_window})`),
+    ]),
+    h("details", { class: "method-note" }, [
+      h("summary", { text: "Methodology & Definitions" }),
+      h("p", { text: analysis.relationship }),
+      meta.synthetic
+        ? h("p", { text: "These figures are computed from the sample fixture. They are not a finding about the 2026 season." })
+        : null,
+      h("p", { class: "muted", text: analysis.raw_attendance_pearson_r == null
+        ? "Raw attendance correlation is not estimated."
+        : `Secondary check against raw crowd size: Pearson r ${formatStat(analysis.raw_attendance_pearson_r)} across ${analysis.raw_attendance_n} teams. Stadium size dominates that number, so capacity percentage stays the primary measure.` }),
+      ...analysis.methodology.paragraphs.map((paragraph) => h("p", { text: paragraph })),
+      h("p", { class: "muted", text: analysis.pregame.note }),
+      analysis.omitted.length
+        ? h("p", { class: "muted", text: `${analysis.n_omitted} teams were left out. ${omittedSummary(analysis.omitted)}` })
+        : null,
+    ]),
     loyaltySection(),
     proStadiumSection(analysis),
     sportLeanSection(),
@@ -1273,22 +1425,6 @@ function renderAnalysis() {
       analysis.points.length
         ? h("div", { class: "fit-table table-wrap" }, [fitTable(analysis.points)])
         : h("p", { text: "No teams qualified for the fit." }),
-    ]),
-    howItWorks("How this is calculated", [
-      h("div", { class: "stats" }, [
-        stat(formatStat(analysis.pearson_r), "Pearson r, win % vs capacity %"),
-        stat(String(analysis.n_teams), "Teams in the fit"),
-        stat(formatStat(analysis.recent_form_pearson_r), `Recent form r (last ${analysis.methodology.recent_form_window})`),
-        stat(formatStat(analysis.pregame.pearson_r), `Pregame form r (${analysis.pregame.n_games} games)`),
-      ]),
-      h("p", { class: "muted", text: analysis.raw_attendance_pearson_r == null
-        ? "Raw attendance correlation is not estimated."
-        : `Secondary check against raw crowd size: Pearson r ${formatStat(analysis.raw_attendance_pearson_r)} across ${analysis.raw_attendance_n} teams. Stadium size dominates that number, so capacity percentage stays the primary measure.` }),
-      ...analysis.methodology.paragraphs.map((paragraph) => h("p", { text: paragraph })),
-      h("p", { class: "muted", text: analysis.pregame.note }),
-      analysis.omitted.length
-        ? h("p", { class: "muted", text: `${analysis.n_omitted} teams were left out. ${omittedSummary(analysis.omitted)}` })
-        : null,
     ])
   );
   paintLoyalty();
@@ -2134,7 +2270,7 @@ function loyaltyIntro(loyalty, year, covid) {
 function loyaltyPanel(id, title, blurb, rows, covid, partial) {
   let body;
   if (covid) body = h("p", { text: "Omitted · COVID" });
-  else if (rows && rows.length) body = h("div", { class: "loyal-list" }, rows.map((row) => loyaltyRow(row, partial)));
+  else if (rows && rows.length) body = loyaltyTable(rows, partial);
   else body = h("p", { text: "No qualifying team has a below-median record in this cache." });
   return h("section", { class: "panel", id }, [
     h("h3", { text: title }),
@@ -2143,24 +2279,29 @@ function loyaltyPanel(id, title, blurb, rows, covid, partial) {
   ]);
 }
 
-function loyaltyRow(row, partial) {
-  const games = row.reported_home_games == null ? "" : `${row.reported_home_games} reported`;
-  const meta = [row.record || "Record unavailable", `${formatPct(row.win_pct)} wins`, games].filter(Boolean).join(" · ");
-  const crowd = row.avg_home_attendance == null ? null : `Avg crowd ${formatMaybeInt(row.avg_home_attendance)}`;
-  const played = partial && row.games_played != null
-    ? h("span", { class: "loyal-played", text: `${row.games_played} played` })
-    : null;
-  return h("a", { class: "loyal-row", href: `#/schools/${encodeURIComponent(row.slug)}` }, [
-    h("span", { class: "loyal-rank", text: String(row.rank) }),
-    mark(row, 42),
-    h("div", { class: "loyal-name" }, [
-      h("strong", {}, [document.createTextNode(row.school), played]),
-      h("p", { text: meta }),
-    ]),
-    h("div", { class: "loyal-fill" }, [
-      h("strong", { text: formatPct(row.avg_capacity_pct) }),
-      h("span", { text: "full" }),
-      crowd ? h("span", { text: crowd }) : null,
+function loyaltyTable(rows, partial) {
+  return h("div", { class: "table-wrap" }, [
+    h("table", {}, [
+      h("thead", {}, [h("tr", {}, [
+        h("th", { class: "num", text: "Rk" }),
+        h("th", { text: "Team" }),
+        h("th", { text: "Record" }),
+        h("th", { class: "num", text: "Avg Crowd" }),
+        h("th", { class: "num", text: "% Full" }),
+      ])]),
+      h("tbody", {}, rows.map((row) => h("tr", {}, [
+        h("td", { class: "num", text: String(row.rank) }),
+        h("td", {}, [
+          h("a", { class: "team-link", href: `#/schools/${encodeURIComponent(row.slug)}` }, [
+            mark(row, 28),
+            h("span", { class: "team-name", text: row.school }),
+            partial && row.games_played != null ? h("span", { class: "loyal-played", text: `${row.games_played} played` }) : null,
+          ]),
+        ]),
+        h("td", { text: row.record || "—" }),
+        h("td", { class: "num", text: formatMaybeInt(row.avg_home_attendance) }),
+        h("td", { class: "num" }, [fillHeatCell(row.avg_capacity_pct)]),
+      ]))),
     ]),
   ]);
 }
@@ -2330,7 +2471,7 @@ function gameTable(games) {
       h("th", { text: "Opponent" }),
       h("th", { text: "Result" }),
       h("th", { class: "num", text: "Attendance" }),
-      h("th", { class: "num", text: "Capacity" }),
+      h("th", { class: "num", text: "% Full" }),
       h("th", { text: "Status" }),
     ])]),
     h("tbody", {}, games.map((game) => h("tr", {}, [
@@ -2339,7 +2480,7 @@ function gameTable(games) {
       h("td", { text: game.opponent }),
       h("td", { text: resultText(game) }),
       h("td", { class: "num", text: game.attendance_status === "reported" ? formatInt(game.attendance) : "—" }),
-      h("td", { class: "num", text: game.capacity_pct == null ? "—" : formatPct(game.capacity_pct) }),
+      h("td", { class: "num" }, [fillHeatCell(game.capacity_pct)]),
       h("td", {}, [h("span", {
         class: game.attendance_status === "not_reported" ? "pill warn" : game.attendance_status === "reported" ? "pill" : "pill quiet",
         text: statusLabel(game.attendance_status),
@@ -2360,7 +2501,7 @@ function fitTable(points) {
       h("td", { text: point.record || "—" }),
       h("td", { text: point.recent_record || "—" }),
       h("td", { class: "num", text: formatMaybeInt(point.avg_home_attendance) }),
-      h("td", { class: "num", text: formatPct(point.avg_capacity_pct) }),
+      h("td", { class: "num" }, [fillHeatCell(point.avg_capacity_pct)]),
       h("td", { class: "num", text: point.residual == null ? "—" : signedPoints(point.residual) }),
       h("td", { text: flagLabel(point.kind), class: point.kind === "draws_above_record" ? "flag-high" : point.kind === "soft_crowd_for_record" ? "flag-low" : "" }),
     ]))),
@@ -2390,23 +2531,24 @@ function drawAttendanceChart(school, games) {
         backgroundColor: school.color,
         borderWidth: 2,
         pointBackgroundColor: school.color,
-        pointBorderColor: "#f6f6f3",
+        pointBorderColor: "#ffffff",
         pointBorderWidth: 2,
         pointRadius: 5,
         pointHoverRadius: 7,
         spanGaps: false,
         tension: 0,
-      }],
+      }, capacityDataset(school.capacity, games.length)],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       animation: chartAnimation(),
       plugins: {
-        legend: { display: false },
+        legend: { display: Boolean(school.capacity) },
         tooltip: {
           callbacks: {
             label(context) {
+              if (context.dataset.label === "Capacity") return `Capacity ${formatInt(school.capacity)}`;
               const game = games[context.dataIndex];
               if (game.attendance_status !== "reported") return statusLabel(game.attendance_status);
               const pct = game.capacity_pct == null ? "" : ` · ${formatPct(game.capacity_pct)} of capacity`;
@@ -2557,8 +2699,7 @@ function renderValuations() {
   }
   const token = ++valuationsToken;
   fill(view,
-    kicker("Valuations"),
-    h("h1", { class: "lede", text: "What each Power football program is worth." }),
+    h("h1", { class: "page-title", text: "Power football valuations" }),
     h("p", { class: "loading", text: "Loading valuations…" })
   );
   loadValuations(token);
@@ -2604,10 +2745,9 @@ function paintValuations() {
     : "Sorted by The Athletic's July 2026 valuation. Arrows show how many spots a school moved from their July 2025 ranking.";
 
   fill(view,
-    kicker("Valuations"),
-    h("h1", { class: "lede", text: "What each Power football program is worth." }),
-    h("p", { class: "sublede", text: sublede }),
-    h("div", { class: "toolbar val-toolbar" }, [
+    h("h1", { class: "page-title", text: "Power football valuations" }),
+    h("p", { class: "page-note", text: sublede }),
+    h("div", { class: "filter-bar val-toolbar" }, [
       segment("Sort", [
         ["valuation", "Valuation"],
         ["nil", "NIL budget"],
@@ -2620,6 +2760,12 @@ function paintValuations() {
         valuationView.conference = value;
         valuationReorder = true;
         paintValuations();
+      }),
+      h("button", {
+        class: "export-btn",
+        type: "button",
+        text: "Export CSV",
+        onclick: () => exportFootballValuationsCsv(ordered),
       }),
     ]),
     h("p", { class: "muted val-count", "aria-live": "polite", text: valuationCount(ordered, conference) }),
@@ -3156,7 +3302,7 @@ function omittedSummary(omitted) {
 }
 
 function schoolMatches(school, query) {
-  return [school.school, school.mascot, school.conference, school.abbreviation]
+  return [school.school, school.mascot, school.conference, school.abbreviation, school.stadium, school.arena]
     .filter(Boolean)
     .some((value) => value.toLowerCase().includes(query));
 }
@@ -3419,6 +3565,364 @@ function kicker(text) {
 // Technical detail stays one click away instead of in the reading path.
 function howItWorks(title, children) {
   return h("details", { class: "how" }, [h("summary", { text: title }), ...children]);
+}
+
+function kpiStrip(schools, options) {
+  const withFill = schools.filter((school) => school.avg_capacity_pct != null);
+  const withCrowd = schools.filter((school) => school.avg_home_attendance != null);
+  const avgFill = withFill.length
+    ? withFill.reduce((sum, school) => sum + Number(school.avg_capacity_pct), 0) / withFill.length
+    : null;
+  const topFill = withFill.slice().sort((a, b) => b.avg_capacity_pct - a.avg_capacity_pct)[0];
+  const topCrowd = withCrowd.slice().sort((a, b) => b.avg_home_attendance - a.avg_home_attendance)[0];
+  const pills = [
+    kpiPill(String(schools.length), "Programs tracked"),
+    kpiPill(avgFill == null ? "—" : formatPct(avgFill), "Avg fill %"),
+    kpiPill(topFill ? `${formatPct(topFill.avg_capacity_pct)} · ${topFill.school}` : "—", "Highest fill %"),
+    kpiPill(topCrowd ? `${formatInt(Math.round(topCrowd.avg_home_attendance))} · ${topCrowd.school}` : "—", "Biggest avg crowd"),
+  ];
+  if (options && options.fill === false) {
+    pills[1] = kpiPill(withCrowd.length ? formatInt(Math.round(withCrowd.reduce((sum, school) => sum + school.avg_home_attendance, 0) / withCrowd.length)) : "—", "Avg crowd");
+  }
+  return h("div", { class: "kpi-strip" }, pills);
+}
+
+function kpiPill(value, label) {
+  return h("div", { class: "kpi-pill" }, [
+    h("span", { text: label }),
+    h("strong", { text: value }),
+  ]);
+}
+
+function kpiCallout(value, label) {
+  return h("div", { class: "kpi-callout" }, [
+    h("b", { text: value }),
+    h("span", { text: label }),
+  ]);
+}
+
+function slopeCallout(analysis) {
+  const text = analysis.slope_capacity_points_per_10_win_points || "";
+  const match = /([0-9]+(?:\.[0-9]+)?)\s+percentage points/.exec(text);
+  if (match) return `${match[1]} pts / 10 win pts`;
+  return text || "—";
+}
+
+function conferenceSelect(options, current, onPick) {
+  const select = h("select", {
+    class: "filter-select",
+    "aria-label": "Conference",
+    onchange: (event) => onPick(event.target.value),
+  }, options.map(([value, text]) => h("option", { value, text })));
+  select.value = current;
+  return select;
+}
+
+function restoreSearchFocus() {
+  const field = view.querySelector(".search");
+  if (!field) return;
+  field.focus();
+  const end = field.value.length;
+  field.setSelectionRange(end, end);
+}
+
+function groupSchoolsByConference(schools) {
+  const order = [];
+  const map = new Map();
+  schools.forEach((school) => {
+    const name = school.conference || "Independent";
+    if (!map.has(name)) {
+      map.set(name, { conference: name, tier: school.tier, schools: [] });
+      order.push(name);
+    }
+    map.get(name).schools.push(school);
+  });
+  order.sort((a, b) => {
+    const left = map.get(a);
+    const right = map.get(b);
+    const rank = conferenceBoardRank(left) - conferenceBoardRank(right);
+    if (rank) return rank;
+    return a.localeCompare(b);
+  });
+  return order.map((name) => map.get(name));
+}
+
+function conferenceBoardRank(section) {
+  const name = String(section.conference || "");
+  const football = ["SEC", "Big Ten", "Big 12", "ACC"];
+  const fi = football.indexOf(name);
+  if (fi !== -1) return fi;
+  if (section.tier === "Power 4" || section.tier === "Power") {
+    if (/southeastern|SEC/i.test(name)) return 0;
+    if (/big ten/i.test(name)) return 1;
+    if (/big 12/i.test(name)) return 2;
+    if (/atlantic coast|ACC/i.test(name)) return 3;
+    return 8;
+  }
+  if (section.tier === "Big East / A-10" || /big east/i.test(name) || /atlantic 10/i.test(name)) return 12;
+  return 40;
+}
+
+function sortBoardSchools(schools, key, dir) {
+  const sign = dir === "asc" ? 1 : -1;
+  return schools.slice().sort((a, b) => {
+    const result = compareBoard(a, b, key);
+    if (result) return result * sign;
+    return String(a.school || "").localeCompare(String(b.school || ""));
+  });
+}
+
+function compareBoard(a, b, key) {
+  if (key === "team") return String(a.school || "").localeCompare(String(b.school || ""));
+  if (key === "conf") return String(a.conference || "").localeCompare(String(b.conference || ""));
+  if (key === "record") return (b.win_pct || 0) - (a.win_pct || 0) > 0 ? -1 : (a.win_pct || 0) === (b.win_pct || 0) ? 0 : 1;
+  if (key === "venue") {
+    const av = a.capacity == null ? -1 : a.capacity;
+    const bv = b.capacity == null ? -1 : b.capacity;
+    return av === bv ? 0 : av < bv ? -1 : 1;
+  }
+  if (key === "crowd") return compareNullable(a.avg_home_attendance, b.avg_home_attendance);
+  if (key === "fill") return compareNullable(a.avg_capacity_pct, b.avg_capacity_pct);
+  if (key === "last") return compareNullable(a.last_home_attendance, b.last_home_attendance);
+  if (key === "rank") {
+    const ar = a.public_rank == null ? 999 : a.public_rank;
+    const br = b.public_rank == null ? 999 : b.public_rank;
+    return ar === br ? 0 : ar < br ? -1 : 1;
+  }
+  return 0;
+}
+
+function compareNullable(a, b) {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+  return a === b ? 0 : a < b ? -1 : 1;
+}
+
+function boardSortKey() {
+  if (document.body.dataset.sport === "basketball") return basketballFilters.boardSort || "crowd";
+  return filters.boardSort || "fill";
+}
+
+function boardSortDir() {
+  if (document.body.dataset.sport === "basketball") return basketballFilters.boardDir || "desc";
+  return filters.boardDir || "desc";
+}
+
+function toggleBoardSort(key, football) {
+  const state = football ? filters : basketballFilters;
+  if (state.boardSort === key) state.boardDir = state.boardDir === "asc" ? "desc" : "asc";
+  else {
+    state.boardSort = key;
+    state.boardDir = key === "team" || key === "conf" ? "asc" : "desc";
+  }
+  if (football) renderHome();
+  else if (typeof paintBasketballHome === "function") {
+    const season = basketballSeasonRow && basketballSeasonRow(currentRoute().season);
+    const cached = season && basketballPayloads.get(season.season);
+    if (cached) paintBasketballHome(cached);
+  }
+}
+
+function numericBoardCol(key) {
+  return key === "rank" || key === "crowd" || key === "fill" || key === "last";
+}
+
+function fillHeatStyle(fraction) {
+  if (fraction == null || !Number.isFinite(Number(fraction))) {
+    return { bg: "transparent", fg: "#64748b", pct: 0 };
+  }
+  const pct = Number(fraction) * (Number(fraction) > 1.5 ? 1 : 100);
+  const stops = [
+    [40, [59, 130, 246]],
+    [55, [103, 169, 207]],
+    [65, [197, 216, 234]],
+    [75, [232, 237, 242]],
+    [85, [243, 211, 196]],
+    [92, [239, 138, 98]],
+    [100, [217, 72, 72]],
+    [110, [185, 28, 28]],
+  ];
+  let rgb = stops[0][1];
+  if (pct <= stops[0][0]) rgb = stops[0][1];
+  else if (pct >= stops[stops.length - 1][0]) rgb = stops[stops.length - 1][1];
+  else {
+    for (let i = 1; i < stops.length; i += 1) {
+      if (pct <= stops[i][0]) {
+        const [p0, c0] = stops[i - 1];
+        const [p1, c1] = stops[i];
+        const t = (pct - p0) / (p1 - p0);
+        rgb = c0.map((channel, index) => Math.round(channel + (c1[index] - channel) * t));
+        break;
+      }
+    }
+  }
+  const bg = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+  const lum = (0.299 * rgb[0]) + (0.587 * rgb[1]) + (0.114 * rgb[2]);
+  return { bg, fg: lum > 160 ? "#0f172a" : "#ffffff", pct };
+}
+
+function fillHeatBadge(fraction) {
+  const heat = fillHeatStyle(fraction);
+  return h("span", {
+    class: "heat-badge",
+    style: `background:${heat.bg};color:${heat.fg}`,
+    text: fraction == null ? "—" : formatPct(fraction),
+  });
+}
+
+function fillHeatCell(fraction) {
+  if (fraction == null) return h("span", { class: "muted", text: "—" });
+  const heat = fillHeatStyle(fraction);
+  const width = Math.max(4, Math.min(100, heat.pct));
+  return h("div", { class: "heat-cell" }, [
+    h("span", { class: "heat-bar", "aria-hidden": "true" }, [
+      h("span", { style: `width:${width}%;background:${heat.bg}` }),
+    ]),
+    fillHeatBadge(fraction),
+  ]);
+}
+
+function fillMeter(fraction) {
+  if (fraction == null) return h("span", { class: "fill-meter", "aria-hidden": "true" });
+  const heat = fillHeatStyle(fraction);
+  const width = Math.max(4, Math.min(100, heat.pct));
+  return h("span", { class: "fill-meter", "aria-hidden": "true" }, [
+    h("span", { style: `width:${width}%` }),
+  ]);
+}
+
+function percentileRank(value, values) {
+  const pool = values.filter((item) => item != null && Number.isFinite(Number(item))).map(Number);
+  if (value == null || !pool.length) return null;
+  if (pool.length === 1) return 50;
+  const below = pool.filter((item) => item < Number(value)).length;
+  return Math.max(1, Math.min(99, Math.round((below / (pool.length - 1)) * 98) + 1));
+}
+
+function percentilePanel(school, schools) {
+  const nationalFill = percentileRank(school.avg_capacity_pct, schools.map((row) => row.avg_capacity_pct));
+  const conferenceFill = percentileRank(
+    school.avg_capacity_pct,
+    schools.filter((row) => row.conference === school.conference).map((row) => row.avg_capacity_pct)
+  );
+  const nationalCrowd = percentileRank(school.avg_home_attendance, schools.map((row) => row.avg_home_attendance));
+  return h("section", { class: "percentile-panel" }, [
+    h("h3", { text: "Percentile ranks from this season's loaded programs" }),
+    percentileRow("National fill %", nationalFill),
+    percentileRow("Conference fill %", conferenceFill),
+    percentileRow("National avg attendance", nationalCrowd),
+  ]);
+}
+
+function percentileRow(label, value) {
+  const tone = value == null ? "mid" : value >= 80 ? "hot" : value <= 34 ? "cold" : "mid";
+  const width = value == null ? 0 : value;
+  return h("div", { class: "pct-row" }, [
+    h("span", { class: "pct-label", text: label }),
+    h("div", { class: "pct-track" }, [
+      h("span", { class: "pct-fill", style: `width:${width}%` }),
+    ]),
+    h("span", { class: `pct-circle ${tone}`, text: value == null ? "—" : String(value) }),
+  ]);
+}
+
+function capacityDataset(capacity, length) {
+  if (capacity == null || !length) {
+    return { label: "Capacity", data: [], borderColor: "transparent", pointRadius: 0 };
+  }
+  return {
+    label: "Capacity",
+    data: Array.from({ length }, () => capacity),
+    borderColor: "#94a3b8",
+    borderDash: [5, 4],
+    borderWidth: 1.5,
+    pointRadius: 0,
+    fill: false,
+    tension: 0,
+  };
+}
+
+function csvEscape(value) {
+  const text = value == null ? "" : String(value);
+  if (/[",\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
+  return text;
+}
+
+function downloadCsv(filename, rows) {
+  const csv = rows.map((row) => row.map(csvEscape).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportFootballCsv(schools, season) {
+  const rows = [["Rk", "Team", "Conference", "Record", "Venue", "Capacity", "Avg Crowd", "Fill %", "Last Home", "Last Opponent", "Last Date"]];
+  sortBoardSchools(schools, filters.boardSort, filters.boardDir).forEach((school, index) => {
+    rows.push([
+      index + 1,
+      school.school,
+      school.conference,
+      school.record,
+      school.stadium,
+      school.capacity,
+      school.avg_home_attendance == null ? "" : Math.round(school.avg_home_attendance),
+      school.avg_capacity_pct == null ? "" : (school.avg_capacity_pct * 100).toFixed(1),
+      school.last_home_attendance_status === "reported" ? school.last_home_attendance : "",
+      school.last_home_opponent || "",
+      school.last_home_date || "",
+    ]);
+  });
+  downloadCsv(`ncaa-football-attendance-${season}.csv`, rows);
+}
+
+function exportBasketballCsv(schools, season) {
+  const rows = [["Rk", "Team", "Conference", "Record", "Venue", "Capacity", "Avg Crowd", "Fill %", "Last Home", "Last Opponent", "Last Date"]];
+  sortBoardSchools(schools, basketballFilters.boardSort, basketballFilters.boardDir).forEach((school, index) => {
+    rows.push([
+      index + 1,
+      school.school,
+      school.conference,
+      school.record,
+      school.arena,
+      school.capacity,
+      school.avg_home_attendance == null ? "" : Math.round(school.avg_home_attendance),
+      school.avg_capacity_pct == null ? "" : (school.avg_capacity_pct * 100).toFixed(1),
+      school.last_home_attendance_status === "reported" ? school.last_home_attendance : "",
+      school.last_home_opponent || "",
+      school.last_home_date || "",
+    ]);
+  });
+  downloadCsv(`ncaa-basketball-attendance-${season}.csv`, rows);
+}
+
+function exportFootballValuationsCsv(rows) {
+  const csv = [["School", "Conference", "Valuation USD", "NIL USD", "Valuation rank"]];
+  rows.forEach((row) => {
+    csv.push([row.school, row.conference, row.valuation_usd, row.nil_budget_usd, row.valuation_rank]);
+  });
+  downloadCsv("ncaa-football-valuations.csv", csv);
+}
+
+function exportBasketballValuationsCsv(rows) {
+  const csv = [["School", "Conference", "Valuation USD", "Revenue USD", "NIL", "NIL kind"]];
+  rows.forEach((row) => {
+    csv.push([
+      row.school,
+      row.conference,
+      Number.isFinite(row.valuation_usd) ? row.valuation_usd : "",
+      Number.isFinite(row.revenue_usd) ? row.revenue_usd : "",
+      row.nil_kind === "cbs_range" ? row.cbs_range : (row.nil_budget_usd || ""),
+      row.nil_kind || "",
+    ]);
+  });
+  downloadCsv("ncaa-basketball-valuations.csv", csv);
 }
 
 function h(tag, props, children) {
