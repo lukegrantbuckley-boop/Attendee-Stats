@@ -284,7 +284,7 @@ def test_2020_stays_omitted_and_2026_cache_has_real_attendance():
     assert raw["source"] == "cfbd"
     assert raw["synthetic"] is False
     completed = [game for game in raw["games"] if game["completed"] and not game["neutral_site"]]
-    assert len(completed) == 877
+    assert len(completed) == 882
     assert sum(game["attendance"] is None for game in completed) == 1
     zero_games = {
         (game["home_team"], game["away_team"])
