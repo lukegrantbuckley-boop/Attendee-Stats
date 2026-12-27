@@ -3733,33 +3733,36 @@ function fillHeatStyle(fraction) {
     return { bg: "transparent", fg: "#64748b", pct: 0 };
   }
   const pct = Number(fraction) * (Number(fraction) > 1.5 ? 1 : 100);
-  const stops = [
-    [40, [59, 130, 246]],
-    [55, [103, 169, 207]],
-    [65, [197, 216, 234]],
-    [75, [232, 237, 242]],
-    [85, [243, 211, 196]],
-    [92, [239, 138, 98]],
-    [100, [217, 72, 72]],
-    [110, [185, 28, 28]],
-  ];
-  let rgb = stops[0][1];
-  if (pct <= stops[0][0]) rgb = stops[0][1];
-  else if (pct >= stops[stops.length - 1][0]) rgb = stops[stops.length - 1][1];
-  else {
-    for (let i = 1; i < stops.length; i += 1) {
-      if (pct <= stops[i][0]) {
-        const [p0, c0] = stops[i - 1];
-        const [p1, c1] = stops[i];
-        const t = (pct - p0) / (p1 - p0);
-        rgb = c0.map((channel, index) => Math.round(channel + (c1[index] - channel) * t));
-        break;
-      }
-    }
+  // High fill is green; mid fill is sage then amber; low fill darkens toward maroon.
+  // Text colors are chosen so each tier meets WCAG AA on the badge.
+  let bg = "#7f1d1d";
+  let fg = "#ffffff";
+  if (pct >= 100) {
+    bg = "#166534";
+    fg = "#ffffff";
+  } else if (pct >= 90) {
+    bg = "#15803d";
+    fg = "#ffffff";
+  } else if (pct >= 80) {
+    bg = "#22c55e";
+    fg = "#0f172a";
+  } else if (pct >= 70) {
+    bg = "#bbf7d0";
+    fg = "#14532d";
+  } else if (pct >= 60) {
+    bg = "#fef3c7";
+    fg = "#78350f";
+  } else if (pct >= 50) {
+    bg = "#f87171";
+    fg = "#0f172a";
+  } else if (pct >= 35) {
+    bg = "#dc2626";
+    fg = "#ffffff";
+  } else if (pct >= 20) {
+    bg = "#991b1b";
+    fg = "#ffffff";
   }
-  const bg = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
-  const lum = (0.299 * rgb[0]) + (0.587 * rgb[1]) + (0.114 * rgb[2]);
-  return { bg, fg: lum > 160 ? "#0f172a" : "#ffffff", pct };
+  return { bg, fg, pct };
 }
 
 function fillHeatBadge(fraction) {
@@ -3816,14 +3819,20 @@ function percentilePanel(school, schools) {
 }
 
 function percentileRow(label, value) {
-  const tone = value == null ? "mid" : value >= 80 ? "hot" : value <= 34 ? "cold" : "mid";
+  const heat = value == null
+    ? { bg: "#94a3b8", fg: "#ffffff" }
+    : fillHeatStyle(Number(value) / 100);
   const width = value == null ? 0 : value;
   return h("div", { class: "pct-row" }, [
     h("span", { class: "pct-label", text: label }),
     h("div", { class: "pct-track" }, [
-      h("span", { class: "pct-fill", style: `width:${width}%` }),
+      h("span", { class: "pct-fill", style: `width:${width}%;background:${heat.bg}` }),
     ]),
-    h("span", { class: `pct-circle ${tone}`, text: value == null ? "—" : String(value) }),
+    h("span", {
+      class: "pct-circle",
+      style: `background:${heat.bg};color:${heat.fg}`,
+      text: value == null ? "—" : String(value),
+    }),
   ]);
 }
 

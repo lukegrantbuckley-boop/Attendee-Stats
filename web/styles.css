@@ -15,13 +15,13 @@
   --down: #b91c1c;
   --above: #1d4ed8;
   --below: #b91c1c;
-  --heat-elite: #d94848;
-  --heat-hot: #ef8a62;
-  --heat-warm: #f3d3c4;
-  --heat-mid: #e8edf2;
-  --heat-cool: #c5d8ea;
-  --heat-thin: #67a9cf;
-  --heat-cold: #3b82f6;
+  --heat-elite: #166534;
+  --heat-hot: #22c55e;
+  --heat-warm: #bbf7d0;
+  --heat-mid: #fef3c7;
+  --heat-cool: #f87171;
+  --heat-thin: #dc2626;
+  --heat-cold: #7f1d1d;
   --sort: #e8eef8;
   --note: #ecfdf3;
   --note-line: #86efac;
@@ -704,9 +704,9 @@ body[data-sport="basketball"] [data-nav="analysis"] {
   background: #94a3b8;
 }
 
-.pct-circle.hot { background: #d94848; }
-.pct-circle.mid { background: #94a3b8; }
-.pct-circle.cold { background: #3b82f6; }
+.pct-circle.hot { background: #166534; }
+.pct-circle.mid { background: #fef3c7; color: #78350f; }
+.pct-circle.cold { background: #7f1d1d; }
 
 .panel {
   margin: 0 0 12px;
